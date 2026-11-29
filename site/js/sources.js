@@ -37,7 +37,7 @@ function sourceNote(t) {
 // reference list fetches the full records.
 let SOURCES_FULL;
 async function pageSources(id) {
-  if (!SOURCES_FULL) SOURCES_FULL = Object.fromEntries((await json("data/sources_full.json")).sources.map(s => [s.id, s]));
+  if (!SOURCES_FULL) SOURCES_FULL = Object.fromEntries((await pageJson("data/sources_full.json")).sources.map(s => [s.id, s]));
   if (id && !SOURCES_FULL[id]) throw new Error(`No source ${id}`);
   // The reference as the build wrote it, in the Unified Style Sheet for Linguistics.
   const ref = s => (s.reference || []).map(([t, i]) => i ? `<i>${esc(t)}</i>` : esc(t)).join("")
@@ -64,9 +64,9 @@ async function pageSources(id) {
     <ol class="bib">${list.map(s => `<li id="${esc(s.id)}"${used(s) ? "" : ' class="idle"'}><div class="bibentry">${ref(s)}</div>
       <div class="bibmeta">${usedFor(s, false)} · <a href="#/sources/${esc(s.id)}/">details</a></div></li>`).join("")}</ol>`;
   const q = app.querySelector("#bq"), items = [...app.querySelectorAll("ol.bib > li")], count = app.querySelector("#bcount");
-  const text = items.map(li => li.textContent.toLowerCase());
+  const text = items.map(li => foldText(li.textContent));
   const apply = () => {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = foldText(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
     items.forEach((li, i) => { const on = words.every(w => text[i].includes(w)); li.hidden = !on; n += on; });
     count.textContent = words.length ? `${n} of ${items.length}` : "";

@@ -28,6 +28,7 @@ function setTitle() {
 }
 
 async function route() {
+  const no = ++routeNo;
   if (shownHash !== null) SCROLL[shownHash] = window.scrollY;
   const hash = location.hash.replace(/^#/, "") || "/lects/";
   shownHash = hash;
@@ -45,8 +46,16 @@ async function route() {
     else if (parts.length === 2) await pageLect(decodeURIComponent(parts[1]), new URLSearchParams(query || ""));
     else await pagePhoneme(decodeURIComponent(parts[1]), parts[2]);
   } catch (e) {
-    app.innerHTML = `<h1>Not found</h1><p class="muted">${esc(e.message)}</p><p><a href="#/lects/">Back to all lects</a></p>`;
+    // A page the reader has already left draws nothing and changes nothing.
+    if (e === STALE || no !== routeNo) return;
+    // "Not found" is for an address the site does not have; a request that failed says so and can be tried again.
+    const lost = /could not be loaded|: 5\d\d$/.test(e.message);
+    app.innerHTML = lost
+      ? `<h1>Could not load this page</h1><p class="muted">${esc(e.message)}</p><p><button type="button" class="more" id="retry">Try again</button> · <a href="#/lects/">Back to all lects</a></p>`
+      : `<h1>Not found</h1><p class="muted">${esc(e.message)}</p><p><a href="#/lects/">Back to all lects</a></p>`;
+    app.querySelector("#retry")?.addEventListener("click", route);
   }
+  if (no !== routeNo) return;
   setTitle();
   document.querySelectorAll(".top nav a").forEach(a => {
     const on = a.getAttribute("href") === `#/${parts[0] || "lects"}/`;

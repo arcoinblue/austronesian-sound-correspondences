@@ -537,7 +537,10 @@ def validate_and_derive(t, rep: Report):
             cls, place, manner, voicing, rnd = (got[k] for k in ("class", "place", "manner", "voicing", "rounding"))
         else:
             cls, place, manner, voicing, rnd = reading(L, s)
-            if cls == "other":
+            if cls == "other" and looks_vocalic(s):
+                # A diphthong is a vowel, whatever it continues (Merap ae̯ from a rime with a consonant).
+                cls = "V"
+            elif cls == "other":
                 # Not a symbol the chart knows: at least say consonant or vowel,
                 # from what it continues, so it lands in the right unclassified group.
                 votes = [inventory[r["parent_lect_id"]][r["parent_phoneme"]]["class"] for r in corrs

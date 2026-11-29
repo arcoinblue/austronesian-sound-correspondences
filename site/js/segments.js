@@ -42,7 +42,7 @@ function segLink(L, p, hit) {
 }
 
 async function pageSegments(params) {
-  const raw = await json("data/segments.json");
+  const raw = await pageJson("data/segments.json");
   // Each distinct phoneme is written once in raw.seg; a lect lists indexes, or [index, flags].
   const data = { lects: raw.lects.map(r => ({ ...r, p: r.p.map(x => Array.isArray(x) ? [...raw.seg[x[0]], x[1]] : [...raw.seg[x], ""]) })) };
   const S = SEG_STATE;
@@ -70,12 +70,12 @@ async function pageSegments(params) {
     // Symbols are matched as typed: s and S are different phonemes. Only feature
     // words and lect names ignore case.
     const words = S.q.trim().split(/[\s,]+/).filter(Boolean);
-    const lectQ = S.q.trim().toLowerCase();
+    const lectQ = foldText(S.q.trim());
     const segHit = p => words.length > 0 && words.every(w => untied(normSeg(w)) === untied(p[0])
       || segFeatures(p).split(" ").includes(w.toLowerCase()));
     const lectHit = L => {
       const l = LECTS[L]; if (!l || !lectQ) return false;
-      return [l.name, ...(l.alt_names || []), l.glottocode, l.clade, L].some(x => x && String(x).toLowerCase().includes(lectQ));
+      return [l.name, ...(l.alt_names || []), l.glottocode, l.clade, L].some(x => x && foldText(x).includes(lectQ));
     };
     const kindOk = L => S.kind === "all" || (S.kind === "proto") === isProto(L);
     const lects = data.lects.filter(r => kindOk(r.l))

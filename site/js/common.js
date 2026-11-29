@@ -15,7 +15,7 @@ const PLACES = ["bilabial", "labiodental", "labial-velar", "dental", "alveolar",
   .flatMap(p => [p, "velarized-" + p, "labialized-" + p]);
 
 const MANNERS = ["plosive", "prenasalized-plosive", "implosive", "affricate", "prenasalized-affricate",
-  "nasal", "trill", "prenasalized-trill", "tap", "fricative", "lateral-fricative", "approximant",
+  "nasal", "trill", "prenasalized-trill", "tap", "fricative", "prenasalized-fricative", "lateral-fricative", "approximant",
   "lateral-approximant"];
 
 const BACKNESS = ["front", "central", "back"];
@@ -73,18 +73,36 @@ document.addEventListener("click", e => {
 // the data again after each deploy instead of using its cached copy.
 const BUILD = document.querySelector('meta[name="asc-build"]')?.content || "";
 async function json(path) {
+  // A request that fails is not kept: the next visit asks again. A file the site does not
+  // have (404) is "not found"; anything else (the network, a server error) is "not loaded".
   if (!cache[path]) cache[path] = fetch(BUILD ? `${path}?v=${BUILD}` : path).then(r => {
-    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    if (!r.ok) throw Object.assign(new Error(`${path}: ${r.status}`), { missing: r.status === 404 });
     return r.json();
-  });
+  }, e => { throw new Error(`${path} could not be loaded (${e.message})`); })
+    .catch(e => { delete cache[path]; throw e; });
   return cache[path];
 }
 
+// For matching what a reader types: case and diacritics do not count (aiwoo finds Äiwoo).
+const foldText = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 // A lect's own file: its record and inventory. A phoneme's history (notation,
 // ancestry, descent) is in a file of its own, named on the phoneme as "file".
-const lectData = id => json(`data/${encodeURIComponent(id)}.json`);
+// Each call of route() (main.js) has a number. A page that was still waiting for its data when
+// the reader moved on must not draw over the page opened after it: the data a page asks for
+// through pageJson() arrives only while that page is still the one wanted; otherwise the page
+// stops there (STALE), and route() says nothing about it.
+let routeNo = 0;
+const STALE = new Error("the reader has moved to another page");
+function pageJson(path) {
+  const no = routeNo;
+  return json(path).then(d => { if (no !== routeNo) throw STALE; return d; },
+    e => { if (no !== routeNo) throw STALE; throw e; });
+}
 
-const phonemeData = p => json(`data/${p.file}`);
+const lectData = id => pageJson(`data/${encodeURIComponent(id)}.json`);
+
+const phonemeData = p => pageJson(`data/${p.file}`);
 
 // A phoneme id is "lect:symbol", or "lect:symbol@System" for a phoneme of a
 // reconstruction system other than the lect's default one.

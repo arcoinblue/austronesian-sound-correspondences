@@ -210,6 +210,19 @@ Hand-kept.
 - A proto-language's e is always read as the schwa (`PROTO_ORTHO`); a mid front e (PSEB, PMLG, Pre-Tamanic) needs an `override` phoneme row, and each attested daughter an e > e row, or it is respelled ə. A per-lect reading (or a `default_system` with its own e) would be cleaner.
 - An attested lect's reflex j of POc *j is charted as POc *j (the reading of `unchanged` symbols in `validate.reading`), not as IPA j: Medebur (Ross 1988) shows j as a palatal plosive.
 
+## Audit of 29 November 2026
+
+Hand-kept. The audit is in the Project (`audits/ASC_full_audit_2026-11-29.md`). Done with it: the router no longer lets a slow page draw over the next one, and a failed request is retried; lects with consonants only say that their vowels are not stated (decision `vowels-not-stated`); ⁿr, ⁿs, ʈ͡ʂ and the other prenasalised and doubly articulated symbols have a chart cell, and a diphthong is never an unclassified consonant; name filters ignore diacritics; `decisions` in the sheet has the `applied` column, with the dates of the 48 reversals already carried out; Proto-New Ireland is listed under the Meso-Melanesian Linkage (`pni-under-mm`); the sheet's dropdowns and plain-text format cover the current schema; author names are spelled one way.
+
+Still owed:
+
+- The reverted decisions with `applied` blank (the table above): `landdayak-tables`, `malayic-glottal`, `malayic-phonetic`, `malayic-r`, `kayanic-held` (Smith 2017a); `rivierre1993-tones`; `ozannerivierre1995-north` and `bril2020-pnnc`; `bril2020-vowels`; `rehg1984-dialects`; what is left of `barlowross2025-tree`. The PDFs are in `Downloads/austdic`.
+- Open question `inherit-respelling-stated`: *y stays y in six Malayic lects that inherit as stated-unchanged; Ketagalan has an implied Q.
+- Two sources still lack a field their type needs: `sagart2026` (pages) and `allison1979` (editors: the volume names none). The other five of the audit's seven were filled in the sheet on 29 November 2026.
+- 76 branches on GitHub are fully merged and can be deleted (the session's delete was refused); `decisions-2026-11-24`, `e2e-batch-test`, `reverts-2026-11-23`, `smith2017-borneo` and `tree-order-alt-nodes-2026-11-24` have commits that are not in main.
+- No licence file, and the About page's citation names no author: the user's to choose.
+- The scheduled sync runs about three times a day. A menu item in the sheet that starts the workflow (Apps Script) would publish an edit at once; it needs a token of the user's.
+
 ## Housekeeping
 
 - "TEMP import" 1-12 in Google Drive can be deleted.

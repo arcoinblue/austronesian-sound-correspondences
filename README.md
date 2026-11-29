@@ -159,7 +159,9 @@ One row per phoneme that a source states or that you corrected by hand. Generate
 
 **Blank and unknown features.** If a sourced row leaves place or manner blank, the build fills it from the symbol and the site shows the phoneme in italics, with "inferred from the symbol" on hover (see *Marks in the charts* under *Output*). In a proto-language the reconstruction orthography is read first (`y` palatal glide, `e` schwa, `c z j ñ N C S R` with the ACD values), then IPA. Two readings come before these tables. Where a lect writes both `y` and `j`, `y` is the palatal glide and `j` a palatal (or palatalised coronal) stop or affricate, in proto-languages and attested languages alike. And a letter that is not plain IPA and is continued unchanged from the parent is read as the parent reads it, so the `y` of the Micronesian languages is the glide of PMc \*y. Write `unknown` where the source deliberately leaves the value open (place of PAn \*R): it is never inferred. A phoneme with only a place or only a manner sits in an *unspecified* row or column of the chart; with neither, it is listed as unclassified.
 
-**Chart position of generated phonemes.** A generated phoneme is placed from its symbol. The build reads through length, aspiration and secondary-articulation marks, so `t̪ʰ` is a dental plosive and `n̥` a voiceless nasal. Where that is wrong or impossible, add a row with origin `override`, a `reason`, and the class, place, manner or voicing you want; blank cells keep the inferred value. (A `manual-add` row for a phoneme that is already generated does the same.) A symbol the build cannot read is still put with the consonants or the vowels, according to the proto-phonemes it continues, and is listed under the chart as *unclassified consonants* or *unclassified vowels*.
+**Chart position of generated phonemes.** A generated phoneme is placed from its symbol. The build reads through length, aspiration and secondary-articulation marks, so `t̪ʰ` is a dental plosive and `n̥` a voiceless nasal. Where that is wrong or impossible, add a row with origin `override`, a `reason`, and the class, place, manner or voicing you want; blank cells keep the inferred value. (A `manual-add` row for a phoneme that is already generated does the same.) A symbol the build cannot read is still put with the consonants or the vowels, according to the proto-phonemes it continues, and is listed under the chart as *unclassified consonants* or *unclassified vowels*; a vowel sequence the chart does not know (`ae̯`, `ej`, `i͡a`) is a vowel, whatever it continues. The symbol table (`IPA` in `asc/schema.py`) has the prenasalised and doubly articulated consonants that sources give as single phonemes (`ⁿr`, `ⁿs`, `ⁿd͡ʒ`, `ᶮɟ`, `ʈ͡ʂ`, `k͡p`, `ŋ͡m`); `prenasalized-fricative` is a manner.
+
+**Vowels not stated.** A lect with consonants and fewer than three vowels has no vowel system stated: its sources tabulate consonants only (Ross 1988), and a vowel that turns up as a reflex (`*w > u`) is not an inventory. The lect's file has `vowels_stated: false`; the page draws no vowel chart and says "Not stated", naming any vowels the rows give as reflexes. (The user's decision of 29 November 2026.)
 
 A lect's rows are either all `sourced` or all `manual-add`/`suppressed`/`override`, never a mix. Leave place/manner blank when the phonetics of a proto-phoneme are unknown.
 
@@ -422,18 +424,19 @@ python3 build.py --data tests/fixtures/example && python3 -m http.server 8765 --
 
 Then open http://localhost:8765.
 
+**Moving between pages.** A page that is still waiting for its data when the reader opens another one draws nothing (`pageJson` and `routeNo` in `site/js/common.js`). A request that fails is not cached: the page says "Could not load this page" with a *Try again* button, and "Not found" is kept for an address the site does not have. Filters on names (Lects, Segments' lect box, Sources) ignore case and diacritics (`foldText`); searches on phoneme symbols stay exact.
+
 ## Editing in Google Sheets
 
 The data is entered in the Google Sheet [Austronesian Sound Correspondences — data](https://docs.google.com/spreadsheets/d/1mzL8wYSb73PeuJShX-Xor7y6iIFDS991F9CV2AZD7mk/edit). It has one tab per table (`sources`, `lects`, `phonemes`, `correspondences`, `notation_map`, `allophones`, `decisions`), with the same headers, dropdowns for every fixed vocabulary, and every cell set to plain text. **The sheet is the source of truth: direct edits to `cldf/*.csv` are overwritten by the next sync.**
 
-- `.github/workflows/sync-sheet.yml` runs every hour, or immediately from **Actions → Sync from Google Sheets → Run workflow**.
+- `.github/workflows/sync-sheet.yml` runs on a schedule (in practice a few times a day, see below), or immediately from **Actions → Sync from Google Sheets → Run workflow**.
 - It downloads the sheet (`tools/sync_sheet.py`), runs `build.py --check --status STATUS.md`, and, if the data passes and anything changed, commits `cldf/` and `STATUS.md` and redeploys the site.
 - If a check fails, nothing is committed and the run fails. Errors read `tab.csv:ROW`, where ROW is the row in that tab of the sheet.
 - The sheet must stay shared as "anyone with the link can view". Its id is stored in the repository variable `SHEET_ID` (Settings → Secrets and variables → Actions → Variables).
 - `tools/make_sheet_template.py` regenerates the workbook (tabs, dropdowns, help tab) from `build.py`'s vocabularies, should the schema change. Re-upload it, or copy the changed dropdowns by hand.
 - The sync also checks every Glottocode and ISO code against a pinned Glottolog release (`tools/check_glottolog.py`): a code Glottolog does not have, or an ISO code that belongs to a different languoid, stops the sync.
-- GitHub often delays or skips scheduled runs, so "every hour" is a best case. Run the workflow by hand when an edit should appear at once.
-- The sync is scheduled three times an hour (minutes 7, 27, 47), because GitHub delays and drops scheduled runs: with one slot an hour it ran 5 to 10 hours apart. After a sheet edit that should show at once, run **Actions → Sync from Google Sheets** by hand.
+- The sync is scheduled three times an hour (minutes 7, 27, 47), because GitHub delays and drops scheduled runs: with one slot an hour it ran 5 to 10 hours apart, and with three it still runs only about three times a day (19 to 29 November 2026: 30 runs, 5 to 11 hours apart). After a sheet edit that should show at once, run **Actions → Sync from Google Sheets** by hand.
 - GitHub pauses hourly schedules in repositories with no activity for 60 days. If that happens, re-enable the workflow in the Actions tab.
 
 ## Adding data in batches

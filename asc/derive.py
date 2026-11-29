@@ -317,6 +317,11 @@ def lect_full(L, D):
         "inventory_sources": used_sources,
         "correspondence_sources": corr_sources,
         "phonemes": phonemes,
+        # False when the lect has consonants and fewer than three vowels: its sources tabulate
+        # consonants only (Ross 1988), and a vowel or two that turn up as reflexes (*w > u) are not
+        # a vowel system. The page then says that the vowels are not stated and draws no vowel chart.
+        "vowels_stated": not (any(p["class"] == "C" for p in phonemes)
+                              and sum(p["class"] == "V" for p in phonemes) < VOWELS_STATED_MIN),
         # Reflexes outside the inventory (not in the source's list, or suppressed by hand).
         "stray_phonemes": stray_phonemes(L, D),
         "inventory_diff": [
