@@ -303,7 +303,7 @@ async function lectMap(box, mem, hooks = {}) {
     const n = {};
     for (const p of pts) n[p.grp || ""] = (n[p.grp || ""] || 0) + 1;
     const nested = MAP_NESTED[mode], outside = n[""] || 0;
-    legend.innerHTML = `<span class="muted">${esc(LECTS[mode].clade || groupName(mode))}:</span> `
+    legend.innerHTML = `<span class="muted" title="The numbers count the lects with a place on the map, not every lect of the group">${esc(LECTS[mode].clade || groupName(mode))}, lects on the map:</span> `
       + Object.keys(styles).map(g => `<button type="button" class="mapleg${pinned === g ? " on" : ""}${n[g] ? "" : " none"}" data-g="${esc(g)}" aria-pressed="${pinned === g}" title="${g === MAP_ETC ? "Single languages, not subgroups: " + esc(etc.map(d => LECTS[d].name).join(", ")) : "Show only " + esc(groupName(g)) + " in colour"}">${swatch(g)} ${esc(groupName(g))} <span class="muted">${n[g] || 0}</span></button>`).join("")
       + (nested && n[nested] ? `<span class="mapleg plain">${swatch(null)} ${esc(groupName(nested))} <span class="muted">${n[nested]}</span></span>` : "")
       + (outside ? `<span class="mapleg plain">${swatch(null)} outside ${esc(LECTS[mode].clade || groupName(mode))} <span class="muted">${outside}</span></span>` : "");

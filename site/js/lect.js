@@ -64,12 +64,16 @@ function vowelChart(L, vs) {
     sort: (x, y) => (x.rounding === "rounded") - (y.rounding === "rounded") });
 }
 
-function inventoryHtml(L, phonemes) {
+// vowelsStated false: the sources give this lect's consonants only (lect.vowels_stated). No vowel
+// chart is drawn; a vowel or two that correspondence rows give as reflexes are named in a line.
+function inventoryHtml(L, phonemes, vowelsStated = true) {
   const C = phonemes.filter(p => p.class === "C");
   const V = phonemes.filter(p => p.class === "V");
   const O = phonemes.filter(p => p.class !== "C" && p.class !== "V");
+  const noVowels = `<h2>Vowels</h2><p class="muted notstated">Not stated: the sources entered give only the consonants.${V.length
+    ? ` As ${V.length === 1 ? "a reflex" : "reflexes"} of other sounds they give ${V.map(p => `<span class="chart">${cellLink(L, p)}</span>`).join(" ")}.` : ""}</p>`;
   return `${C.length ? `<h2>Consonants</h2>${consonantChart(L, C)}` : ""}
-    ${V.length ? `<h2>Vowels</h2>${vowelChart(L, V)}` : ""}
+    ${!vowelsStated ? noVowels : V.length ? `<h2>Vowels</h2>${vowelChart(L, V)}` : ""}
     ${O.length ? `<h2>Other</h2><p>${O.map(p => `<span class="chart">${cellLink(L, p)}</span>`).join(" ")}</p>` : ""}`;
 }
 
@@ -172,7 +176,7 @@ async function pageLect(L, params) {
     ${notImplied ? `<p class="lede small">${notImplied}</p>` : ""}
     ${changesView && !d.changes_only ? changesTable : ""}
     ${d.systems.length ? `<h2>Reconstruction system</h2>${tabsHtml(systemTabs, "")}` : ""}
-    ${changesView && !d.changes_only ? "" : `<div id="inv">${inventoryHtml(L, own)}</div>`}
+    ${changesView && !d.changes_only ? "" : `<div id="inv">${inventoryHtml(L, own, d.vowels_stated !== false)}</div>`}
     ${d.phonemes.length ? `<details class="about"><summary>How to read ${changesView && !d.changes_only ? "the symbols" : "these charts"}</summary><p class="muted">${legend}</p></details>` : ""}
     ${(d.stray_phonemes || []).length ? `<h3>Reflexes outside this inventory</h3>
       <p class="muted">Given as reflexes by correspondence rows, but not in the inventory above: ${d.stray_phonemes.map(p => `<span class="chart stray">${cellLink(L, p)}</span>`).join(" ")}</p>` : ""}
@@ -216,7 +220,7 @@ async function pageLect(L, params) {
       ? `<p class="muted">${esc(sys.name)}'s phonemes, as entered in the notation table. A symbol with a descent of its own opens its own page; any other opens the matching ${esc(d.default_label)} phoneme.</p>`
         + (sys.phonemes.some(p => p.class === "V") ? "" : `<div class="notice">${esc(sys.name)}'s reconstruction is compared for consonants only: the source gives no vowels for it.</div>`)
         + inventoryHtml(L, sys.phonemes)
-      : inventoryHtml(L, own);
+      : inventoryHtml(L, own, d.vowels_stated !== false);
   }));
   const wantSystem = params && params.get("system");
   if (wantSystem) [...app.querySelectorAll(".tabs button")].find(b => b.dataset.tab === wantSystem)?.click();

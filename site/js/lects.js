@@ -69,7 +69,9 @@ async function pageIndex(params) {
   try { if (localStorage.getItem("asc-map") === "0") state.map = false; } catch (e) {}
   // The address can carry the filter, the view and the reflex table's box (?q=tetun&view=flat&only=1).
   if (params.get("q") !== null) state.q = params.get("q");
-  if (params.get("view")) state.view = views.includes(params.get("view")) ? params.get("view") : "tree";
+  // The A–Z view's value is "flat"; "az" is read as the same.
+  const askedView = params.get("view") === "az" ? "flat" : params.get("view");
+  if (askedView) state.view = views.includes(askedView) ? askedView : "tree";
   if (pivot && params.get("only")) state.only = params.get("only") === "1";
 
   // The tree: daughters under their nearest ancestor. In a reflex table the
@@ -166,8 +168,8 @@ async function pageIndex(params) {
     app.querySelectorAll(".treeish").forEach(x => { x.hidden = !tree && !asGraph; });
     app.querySelectorAll(".graphonly").forEach(x => { x.hidden = !asGraph; });
     if (!pivot) { app.querySelector("#graph").hidden = !asGraph; app.querySelector(".scroll").hidden = asGraph; }
-    const q = state.q.toLowerCase();
-    const hit = l => !q || [l.name, ...(l.alt_names || []), ...(l.overlap_groups || [])].some(n => n.toLowerCase().includes(q));
+    const q = foldText(state.q);
+    const hit = l => !q || [l.name, ...(l.alt_names || []), ...(l.overlap_groups || [])].some(n => foldText(n).includes(q));
     // A lect with no rows and no daughters with rows says nothing yet.
     // An alternative node says something through the lects proposed for it.
     const hasData = l => l.index_status !== "empty" || (kids[l.id] || []).some(hasData)
@@ -286,7 +288,7 @@ async function pageIndex(params) {
       : pivot ? `${q ? `${shown} of ` : ""}${lectsAll} lects, ${withReflex} with a reflex`
       : `${shown === lectsAll ? "" : `${shown} of `}${lectsAll} lects${hidden ? ` (${hidden} with no data hidden)` : ""}`;
     remember();
-    app.querySelector("#t").innerHTML = head + (body || `<tr><td colspan="${cols}" class="muted">${INDEX.lects.length ? "No lects match." : "No lects entered yet. Add rows to cldf/lects.csv."}</td></tr>`);
+    app.querySelector("#t").innerHTML = head + (body || `<tr><td colspan="${cols}" class="muted">${INDEX.lects.length ? "No lects match." : "No lects entered yet."}</td></tr>`);
   };
   app.querySelector("#q").value = state.q;
   app.querySelector("#hideempty").checked = state.hideEmpty;

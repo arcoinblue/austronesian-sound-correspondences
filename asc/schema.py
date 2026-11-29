@@ -23,6 +23,8 @@ GROUP_TYPES = {GROUP, LINKAGE}
 # A lect with fewer phonemes known than this inherits the rest from its immediate ancestor
 # (as assumed-unchanged) when its `inherit` is blank.
 SMALL_INVENTORY = 13
+# A lect with consonants and fewer vowels than this has no vowel system stated (lect.vowels_stated).
+VOWELS_STATED_MIN = 3
 PUB_TYPES = {"book", "article", "chapter", "thesis", "presentation", "dataset", "other"}
 PUB_COLUMNS = ["pub_type", "container_title", "editors", "volume", "issue", "pages",
                "place", "publisher", "series", "edition"]
@@ -62,7 +64,7 @@ def secondary_column(place, sym):
 MANNERS_C = {
     "plosive", "prenasalized-plosive", "implosive", "affricate",
     "prenasalized-affricate", "nasal", "trill", "prenasalized-trill", "tap",
-    "fricative", "lateral-fricative", "approximant", "lateral-approximant",
+    "fricative", "prenasalized-fricative", "lateral-fricative", "approximant", "lateral-approximant",
 }
 VOICING = {"voiced", "voiceless"}
 PLACES_V = {"front", "central", "back"}  # backness
@@ -140,6 +142,17 @@ _c("ʔ", "glottal", "plosive", "voiceless")
 _c("ᵐb", "bilabial", "prenasalized-plosive", "voiced"); _c("ⁿd", "alveolar", "prenasalized-plosive", "voiced")
 _c("ᵑɡ ᵑg", "velar", "prenasalized-plosive", "voiced"); _c("ᵐp", "bilabial", "prenasalized-plosive", "voiceless")
 _c("ⁿt", "alveolar", "prenasalized-plosive", "voiceless"); _c("ᵑk", "velar", "prenasalized-plosive", "voiceless")
+# Prenasalised and doubly articulated consonants that sources give as single phonemes
+# (audit of 29 November 2026: without these, ⁿr alone left 50 lects with an "Unclassified" line).
+_c("ᶮɟ", "palatal", "prenasalized-plosive", "voiced"); _c("ᶮc", "palatal", "prenasalized-plosive", "voiceless")
+_c("ⁿr", "alveolar", "prenasalized-trill", "voiced")
+_c("ⁿs", "alveolar", "prenasalized-fricative", "voiceless"); _c("ⁿz", "alveolar", "prenasalized-fricative", "voiced")
+_c("ⁿd͡ʒ", "postalveolar", "prenasalized-affricate", "voiced"); _c("ⁿt͡ʃ", "postalveolar", "prenasalized-affricate", "voiceless")
+_c("ⁿd͡z", "alveolar", "prenasalized-affricate", "voiced"); _c("ⁿt͡s", "alveolar", "prenasalized-affricate", "voiceless")
+_c("ʈ͡ʂ", "retroflex", "affricate", "voiceless"); _c("ɖ͡ʐ", "retroflex", "affricate", "voiced")
+_c("c͡ç", "palatal", "affricate", "voiceless"); _c("ɟ͡ʝ", "palatal", "affricate", "voiced")
+_c("k͡p", "labial-velar", "plosive", "voiceless"); _c("ɡ͡b", "labial-velar", "plosive", "voiced")
+_c("ŋ͡m", "labial-velar", "nasal", "voiced")
 _c("ɓ", "bilabial", "implosive", "voiced"); _c("ɗ", "alveolar", "implosive", "voiced")
 _c("t͡s ts", "alveolar", "affricate", "voiceless"); _c("d͡z dz", "alveolar", "affricate", "voiced")
 _c("t͡ʃ tʃ", "postalveolar", "affricate", "voiceless"); _c("d͡ʒ dʒ", "postalveolar", "affricate", "voiced")
@@ -283,6 +296,16 @@ def ipa_features(sym: str):
             voicing = "voiceless"
         return (cls, place, manner, voicing, rnd)
     return ("other", "", "", "", "")
+
+
+def looks_vocalic(sym):
+    """Is a symbol the chart does not know a vowel sequence (a diphthong such as ae̯, ej, əw, i͡a)?
+    It starts with a vowel letter and has only vowel letters and glides after it."""
+    base = "".join(ch for ch in unicodedata.normalize("NFD", sym)
+                   if not unicodedata.combining(ch) and ch not in MODIFIERS)
+    if len(base) < 2 or IPA.get(base[0], ("",))[0] != "V":
+        return False
+    return all(IPA.get(ch, ("",))[0] == "V" or ch in "jwy" for ch in base[1:])
 
 
 # ---------------------------------------------------------------- loading
