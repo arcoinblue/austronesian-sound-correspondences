@@ -29,6 +29,31 @@ class Report:
         return "\n".join(lines)
 
 
+class Rows(list):
+    """The correspondence rows in the order entered, with the rows of each lect (and of each
+    reflex of a lect) at hand: the build asks for them once per lect and once per phoneme, and
+    going through the whole list each time took most of the build (audit of 6 Dec 2026).
+    Rows are added with append() only; a row's child_lect_id and child_phoneme do not change
+    after that."""
+
+    def __init__(self):
+        super().__init__()
+        self._lect, self._reflex = {}, {}
+
+    def append(self, r):
+        super().append(r)
+        self._lect.setdefault(r["child_lect_id"], []).append(r)
+        self._reflex.setdefault((r["child_lect_id"], r["child_phoneme"]), []).append(r)
+
+    def of(self, lect_id):
+        """The rows into a lect, in the order entered."""
+        return self._lect.get(lect_id, ())
+
+    def of_reflex(self, lect_id, child_phoneme):
+        """The rows that give a lect this reflex."""
+        return self._reflex.get((lect_id, child_phoneme), ())
+
+
 def load(data_dir: Path, rep: Report):
     tables = {}
     for name, cols in TABLES.items():

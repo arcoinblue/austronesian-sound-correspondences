@@ -16,9 +16,9 @@ asc/                     the build, in modules:
   schema.py              vocabularies, table columns, what a symbol means (IPA, proto orthography)
   load.py                reading the CSV tables; the report
   cite.py                citation labels, USS references, works cited in notes
-  validate.py            every check, and the inventories, retentions, notation and systems
+  validate.py            every check, and the inventories, retentions, notation and systems: one function per pass (sources, lects, entered phonemes, correspondences, inventories, links, notation and systems, allophones, citations), called in turn by validate_and_derive
   derive.py              edges, ancestry, descent, the lect and phoneme records
-  export.py              writing build/data/ and STATUS.md
+  export.py              writing build/data/ (packed: a row once, see "Data files as written") and STATUS.md
 site/                    the viewer: index.html, style.css, js/ (one script per page type)
 tools/                   sync, batches, migrations, sheet template
 tests/                   constraint tests + a FICTIONAL example dataset
@@ -336,6 +336,8 @@ Restructuring plan, phase 3:
 
 A migration reaches the sheet through **Actions → Apply a migration to the sheet** (`sheet-apply.yml`, `tools/sheet_apply.py`): run it with `dry-run` to see the plan, then with `apply` and the number of rows to delete. It renames and adds columns, creates missing tabs, changes cells and deletes rows (each deleted correspondence must be in the archive file), never reorders rows, and fails unless a sync afterwards finds the sheet equal to `cldf/`. With `allow_append` (and an empty `archive`) it also appends the rows that follow the last matched row of each table, if their keys are new to the sheet: this is how a data edit that changes, deletes and adds rows at once reaches the sheet (`tools/batch_scripts/reverts_2026_11_23/`). Run it straight after merging such a pull request, before the hourly sync copies the sheet back over `cldf/`, and check that the dry run's counts are the ones expected.
 
+Before a cell is edited by hand or through the connector, `python3 tools/sheet_row.py <tab> column=value …` gives the sheet row of the record with that key (`phonemes lect_id=pmc ipa=k`) and what column A of that row should hold; `phonemes`, `notation_map` and `allophones` have no id, so a row is found by its key, never by counting.
+
 ## What the build checks
 
 **Errors** (the build fails):
@@ -401,6 +403,15 @@ The site loads a small file per lect, and a phoneme's history only when the phon
 - `build/data/map.json`: `points`, one `[lect id, latitude, longitude]` per mapped lect, with a fourth item `1` when the place is Glottolog's and not the lect's own; loaded only by the lect list.
 - `build/data/sources.json`: what a citation link needs (id, label, author, year), loaded by every page; `build/data/sources_full.json`: the full bibliography with `reference` and `cited_by`, fetched only by the Sources page. `build/report.txt` keeps the last report.
 
+**Data files as written (packed, 6 Dec 2026).** The records above are what the pages read. On disk a correspondence row is written once:
+
+- `build/data/<lect_id>/rows.json`: `{row id: row}` for every row into that lect (entered, composed and implied), each as its lect page shows it.
+- `build/data/rows.json`: the same for all lects, `{lect: {row id: row}}`, for a page that draws on more than 40 lects (the phonemes of PAn, PMP, POc).
+- Everywhere else that a file lists a row (a phoneme's `ancestry_graph` and `descendants`, a lect's `changes`), the row is `{"$r": "<child lect>|<row id>"}` with whatever that place adds to it (`via`, `conflict`, `alt_via`). A lect file refers only to its own rows.
+- A phoneme record in a lect file's `phonemes` is written without its blank fields.
+
+`site/js/data.js` unpacks a file (`unpackRows`, `unpackLect`); `lectData` and `phonemeData` in `common.js` fetch the rows files a page needs first, so the page code reads full records. `asc/export.py` packs (`pack_files`), and `build.site_files()` still gives the files in full, which is what the tests read. A test (`tests/test_audit_2026_12_06.py`, with `tests/unpack_check.js` in Node) unpacks every file of the real data and compares it with the full one. Before this, each row was written out ten times on average (one 2,474 times): 182 MB of data, now 74 MB, and the build went from 64 s to 10 s once the rows of a lect were looked up (`Rows` in `asc/load.py`) instead of searched for in the whole list.
+
 ### Marks in the charts
 
 The inventory charts on lect pages use four marks, each for one thing, and the legend under a chart names those it uses:
@@ -431,7 +442,7 @@ Then open http://localhost:8765.
 The data is entered in the Google Sheet [Austronesian Sound Correspondences — data](https://docs.google.com/spreadsheets/d/1mzL8wYSb73PeuJShX-Xor7y6iIFDS991F9CV2AZD7mk/edit). It has one tab per table (`sources`, `lects`, `phonemes`, `correspondences`, `notation_map`, `allophones`, `decisions`), with the same headers, dropdowns for every fixed vocabulary, and every cell set to plain text. **The sheet is the source of truth: direct edits to `cldf/*.csv` are overwritten by the next sync.**
 
 - `.github/workflows/sync-sheet.yml` runs on a schedule (in practice a few times a day, see below), or immediately from **Actions → Sync from Google Sheets → Run workflow**.
-- It downloads the sheet (`tools/sync_sheet.py`), runs `build.py --check --status STATUS.md`, and, if the data passes and anything changed, commits `cldf/` and `STATUS.md` and redeploys the site.
+- It downloads the sheet (`tools/sync_sheet.py`), runs `build.py --check --status STATUS.md`, and, if the data passes and anything changed, commits `cldf/` and `STATUS.md` and redeploys the site. The redeploy it starts (and any run of the deploy started by hand) skips the unit tests: only the data changed, and the build checks it. A push or a pull request runs them.
 - If a check fails, nothing is committed and the run fails. Errors read `tab.csv:ROW`, where ROW is the row in that tab of the sheet.
 - The sheet must stay shared as "anyone with the link can view". Its id is stored in the repository variable `SHEET_ID` (Settings → Secrets and variables → Actions → Variables).
 - `tools/make_sheet_template.py` regenerates the workbook (tabs, dropdowns, help tab) from `build.py`'s vocabularies, should the schema change. Re-upload it, or copy the changed dropdowns by hand.

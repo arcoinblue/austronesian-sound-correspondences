@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install openpyxl==3.1.5
+      # Not on a run started by hand or by the sheet sync (workflow_dispatch): there only the
+      # data changed, and the build below checks it. The code is tested on its push or pull request.
       - name: Test constraints
+        if: github.event_name != 'workflow_dispatch'
         run: python -m unittest discover tests
       - name: Check batches in data/incoming against the sheet
         run: python tools/batches.py check

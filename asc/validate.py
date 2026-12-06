@@ -9,9 +9,10 @@ from urllib.parse import quote
 from .schema import *  # noqa: F401,F403
 from .schema import _c, _v  # noqa: F401
 from .cite import citation_label, reference, cited_works
-from .load import Report
+from .load import Report, Rows
 
-def validate_and_derive(t, rep: Report):
+def _sources(rep, t):
+    """The sources table, and the checks of a citation that every later pass uses."""
     sources = {}
     for r in t["sources"]:
         w = r["_where"]
@@ -75,7 +76,11 @@ def validate_and_derive(t, rep: Report):
             return
         if sid not in sources:
             rep.error(w, f"source_id {sid!r} is not in sources.csv (add the citation first)")
+    return check_source, check_via, decisions, sources, via_of
 
+
+def _lects(rep, t, sources):
+    """The lects table: types, codes, the tree (parent_id, tree_parent, alt_parents), inherit."""
     # --- lects
     lects = {}
     for r in t["lects"]:
@@ -298,7 +303,11 @@ def validate_and_derive(t, rep: Report):
     if same_as_derived:
         rep.note("lects.csv", f"{len(same_as_derived)} lect(s) have a subgroup_path equal to the one derived "
                               "from parent_id and clade; it can be left blank")
+    return lects
 
+
+def _entered_phonemes(rep, t, check_source, check_via, lects):
+    """The phonemes table as entered: one record per lect and symbol."""
     # --- entered phonemes
     entered = defaultdict(dict)  # lect -> sym -> row
     for r in t["phonemes"]:
@@ -349,9 +358,13 @@ def validate_and_derive(t, rep: Report):
             rep.error(f"phonemes.csv ({L})",
                       "a sourced inventory cannot also have manual-add/suppressed/override rows; "
                       "either the source gives the inventory or it is generated")
+    return entered
 
+
+def _correspondence_shape(rep, t, check_source, check_via, decisions, lects):
+    """Correspondences, first pass: each row by itself (vocabularies, ids, splits)."""
     # --- correspondences (first pass: shape)
-    corrs = []
+    corrs = Rows()
     for r in t["correspondences"]:
         w = r["_where"]
         L = r["child_lect_id"]
@@ -485,7 +498,12 @@ def validate_and_derive(t, rep: Report):
                 r["split"] = n
             rep.note(rows[0]["_where"], f"{key[0]}: {n} regular reflexes of {key[1]} in {key[2]!r} "
                                         f"({key[5]}) with no condition: shown as an unconditioned split")
+    return corrs, unmarked_splits
 
+
+def _inventories(rep, corrs, decisions, entered, lects, via_of):
+    """Inference. Each lect's inventory, parents before daughters: the source's list, or the
+    reflexes of its rows with what `inherit` and the vowel default carry down (the implied rows)."""
     # --- inventories, resolved top-down so a generated parent exists before its children
     inventory = {}   # lect -> sym -> phoneme dict
     inv_status = {}
@@ -601,7 +619,7 @@ def validate_and_derive(t, rep: Report):
         Cited to inherit_source_id / inherit_page, else to the source and page the
         lect's rows cite most."""
         rec = lects[L]
-        mine = [r for r in corrs if r["child_lect_id"] == L and not r["system"] and not r.get("other_predecessor")]
+        mine = [r for r in corrs.of(L) if not r["system"] and not r.get("other_predecessor")]
         cites = Counter((r["source_id"], r["page"]) for r in mine).most_common(1)
         source_id = rec["inherit_source_id"] or (cites[0][0][0] if cites else "")
         page = rec["inherit_page"] if rec["inherit_source_id"] or rec["inherit_page"] \
@@ -773,7 +791,7 @@ def validate_and_derive(t, rep: Report):
                 inv[s] = phoneme_record(L, s, None, "generated")
                 # Only implied by an assumed-unchanged source: shown, but not as a stated phoneme.
                 inv[s]["implied"] = all(r.get("derivation") == "implied-retention"
-                                        for r in corrs if r["child_lect_id"] == L and r["child_phoneme"] == s)
+                                        for r in corrs.of_reflex(L, s))
             suppressed = []
             for s, row in rows.items():
                 if row["origin"] == "override" or (row["origin"] == "manual-add" and s in inv):
@@ -830,7 +848,11 @@ def validate_and_derive(t, rep: Report):
     # lacks them, or a hand edit suppressed them). They are not phonemes of the inventory, but
     # every row links to its reflex, so each still gets a page: lect -> sym -> phoneme dict.
     stray = defaultdict(dict)
+    return inv_status, inventory, phoneme_record, stray
 
+
+def _correspondence_links(rep, corrs, inv_status, inventory, lects, phoneme_record, stray):
+    """Correspondences, second pass: every row against the inventories; fusions paired."""
     # --- correspondences (second pass: referential integrity)
     for g in {g for r in lects.values() for g in r["overlap_list"]}:
         members = [L for L, r in lects.items() if g in r["overlap_list"]]
@@ -902,6 +924,9 @@ def validate_and_derive(t, rep: Report):
         if rec["type"] == "proto-language" and not rec["parent_id"] and inv_status[L] != "sourced":
             rep.error(rec["_where"], f"root proto-language {L} needs a sourced inventory")
 
+
+def _notation_and_systems(rep, t, check_source, check_via, corrs, inventory, lects, via_of):
+    """The notation map, the phonemes of the other reconstruction systems, and their rows."""
     # --- notation map, and the phonemes of every non-default reconstruction system
     # A lect's default canonical row stands for one row per phoneme that has no
     # canonical row of its own. The rows it stands for are made here, ahead of the
@@ -1040,7 +1065,11 @@ def validate_and_derive(t, rep: Report):
             else:
                 rep.error(r["_where"], f"{r['system']} phoneme {P}:{r['parent_phoneme']} is not in notation_map "
                                        f"(add a row with system {r['system']}, symbol {r['parent_phoneme']})")
+    return notation, sysph
 
+
+def _allophones(rep, t, check_source, check_via, inventory, lects, sysph, via_of):
+    """The allophones table, and the notes that describe a realisation with no row for it."""
     # --- allophones: how a phoneme is realised, as the source describes it. Every
     # allophone a source gives belongs here, so that the phoneme's page explains it.
     allophones = defaultdict(list)   # phoneme id (lect:sym or lect:sym@System) -> rows
@@ -1109,7 +1138,11 @@ def validate_and_derive(t, rep: Report):
             if r not in has:
                 rep.warn(r["_where"], f"the notes of {L}:{r['ipa']} describe allophones; give each in the "
                                       "allophones tab so the phoneme's page lists it")
+    return allophones
 
+
+def _citations_and_conventions(rep, t, lects, sources):
+    """Who cites what; IPA in attested lects; ɡ; works cited in running text."""
     # --- who cites what
     cited = {sid: {"phonemes": 0, "correspondences": 0, "notation": 0, "allophones": 0, "lects": set(),
                    "read_via": defaultdict(int), "relays": defaultdict(int)} for sid in sources}
@@ -1234,6 +1267,9 @@ def validate_and_derive(t, rep: Report):
         rep.warn(where, f"{who} ({year}) is cited in notes but has no sources row"
                         + (f" ({n} mentions; this is the first)" if n > 1 else ""))
 
+
+def _assemble(rep, t, allophones, corrs, decisions, inv_status, inventory, lects, notation, sources, stray, sysph, unmarked_splits):
+    """The build's reports, and the record the site is derived from (asc/derive.py)."""
     # --- build reports
     by_parent = defaultdict(list)   # parent_phoneme_id -> rows
     by_child = defaultdict(list)    # child_phoneme_id -> rows
@@ -1303,6 +1339,22 @@ def validate_and_derive(t, rep: Report):
         "competing": {L for L, r in lects.items() if r["competes_list"]}
                      | {c for r in lects.values() for c in r["competes_list"]},
     }
+
+
+def validate_and_derive(t, rep: Report):
+    """Validate the tables and work out what the site shows, one pass after another. Each pass
+    takes what the earlier ones made and reports to rep; the last returns the record that
+    asc/derive.py reads. (One function of 1,292 lines until 6 Dec 2026.)"""
+    check_source, check_via, decisions, sources, via_of = _sources(rep, t)
+    lects = _lects(rep, t, sources)
+    entered = _entered_phonemes(rep, t, check_source, check_via, lects)
+    corrs, unmarked_splits = _correspondence_shape(rep, t, check_source, check_via, decisions, lects)
+    inv_status, inventory, phoneme_record, stray = _inventories(rep, corrs, decisions, entered, lects, via_of)
+    _correspondence_links(rep, corrs, inv_status, inventory, lects, phoneme_record, stray)
+    notation, sysph = _notation_and_systems(rep, t, check_source, check_via, corrs, inventory, lects, via_of)
+    allophones = _allophones(rep, t, check_source, check_via, inventory, lects, sysph, via_of)
+    _citations_and_conventions(rep, t, lects, sources)
+    return _assemble(rep, t, allophones, corrs, decisions, inv_status, inventory, lects, notation, sources, stray, sysph, unmarked_splits)
 
 
 def find_conflicts(corrs, sysph):
