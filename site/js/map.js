@@ -147,12 +147,15 @@ async function lectMap(box, mem, hooks = {}) {
     pending = false;
     if (!W || !view) return;
     const dpr = window.devicePixelRatio || 1;
-    const bg = css("--bg"), line = css("--line"), accent = css("--accent"), fg = css("--fg");
+    const bg = css("--bg"), accent = css("--accent"), fg = css("--fg");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    // As on a sea chart: a band of shallows along every coast, the land in buff, a fine coastline.
     ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * (W / 2 - view.cx * view.k), dpr * (H / 2 - view.cy * view.k));
-    ctx.fillStyle = bg; ctx.strokeStyle = line; ctx.lineWidth = 1 / view.k; ctx.lineJoin = "round";
-    ctx.fill(land); ctx.stroke(land);
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = css("--shoal"); ctx.lineWidth = 5 / view.k; ctx.stroke(land);
+    ctx.fillStyle = css("--land"); ctx.fill(land);
+    ctx.strokeStyle = css("--edge"); ctx.lineWidth = 0.8 / view.k; ctx.stroke(land);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const r = view.k > 40 ? 5 : 4, seen = [], muted = css("--muted"), dark = mapDark();
     // Grey points first, then the coloured; in each, Glottolog's places under the lects' own.
@@ -185,6 +188,47 @@ async function lectMap(box, mem, hooks = {}) {
         ctx.lineWidth = 3; ctx.strokeStyle = bg; ctx.strokeText(p.name, x + 8, y);
         ctx.fillStyle = fg; ctx.fillText(p.name, x + 8, y);
       }
+    }
+    border(bg, fg);
+  }
+
+  // The chart's graduated border: bands of alternating black and white, one per step of longitude
+  // (top and bottom) and of latitude (left and right), with the degrees written inside every other
+  // band's end. The step grows as the map zooms out, so that a band is never narrower than ~22 px.
+  const LAT = y => (2 * Math.atan(Math.exp(-y * Math.PI / 180)) - Math.PI / 2) * 180 / Math.PI;
+  const STEPS = [0.5, 1, 2, 5, 10, 15, 30];
+  function border(bg, fg) {
+    const B = 6, step = STEPS.find(d => d * view.k >= 22) || 30;
+    const lonL = view.cx - W / 2 / view.k, lonR = view.cx + W / 2 / view.k;
+    const latT = LAT(view.cy - H / 2 / view.k), latB = LAT(view.cy + H / 2 / view.k);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, B); ctx.fillRect(0, H - B, W, B); ctx.fillRect(0, 0, B, H); ctx.fillRect(W - B, 0, B, H);
+    ctx.fillStyle = fg;
+    const lonName = d => { const v = ((d % 360) + 360) % 360; return v === 0 || v === 180 ? `${v}°` : v < 180 ? `${v}°E` : `${360 - v}°W`; };
+    const latName = d => d === 0 ? "0°" : d > 0 ? `${d}°N` : `${-d}°S`;
+    const fmt = d => String(+d.toFixed(1));
+    ctx.font = `10.5px ${getComputedStyle(document.body).fontFamily}`;
+    const labels = [];
+    for (let d = Math.floor(lonL / step) * step; d < lonR; d += step) {
+      const x0 = Math.max(B, sx(d)), x1 = Math.min(W - B, sx(d + step));
+      if (Math.round(d / step) % 2 === 0 && x1 > x0) { ctx.fillRect(x0, 0, x1 - x0, B); ctx.fillRect(x0, H - B, x1 - x0, B); }
+      if (Math.round(d / step) % 2 === 0) labels.push(["x", sx(d), lonName(+fmt(d))]);
+    }
+    for (let d = Math.floor(latB / step) * step; d < latT; d += step) {
+      const y0 = Math.min(H - B, sy(MAP_Y(d))), y1 = Math.max(B, sy(MAP_Y(d + step)));
+      if (Math.round(d / step) % 2 === 0 && y0 > y1) { ctx.fillRect(0, y1, B, y0 - y1); ctx.fillRect(W - B, y1, B, y0 - y1); }
+      if (Math.round(d / step) % 2 === 0) labels.push(["y", sy(MAP_Y(d)), latName(+fmt(d))]);
+    }
+    // the neatline inside the bands, and one round the outside is the box's own border
+    ctx.strokeStyle = fg; ctx.lineWidth = 1; ctx.strokeRect(B + 0.5, B + 0.5, W - 2 * B - 1, H - 2 * B - 1);
+    ctx.textBaseline = "top"; ctx.lineWidth = 3; ctx.strokeStyle = bg;
+    let lastX = -Infinity, lastY = Infinity;   // a label closer than this to the last one is left out
+    for (const [axis, v, t] of labels) {
+      const w = ctx.measureText(t).width;
+      if (axis === "x") { if (v - w / 2 < B + 30 || v + w / 2 > W - B - 52 || v - lastX < w + 34) continue;
+        lastX = v; ctx.strokeText(t, v - w / 2, B + 3); ctx.fillText(t, v - w / 2, B + 3); }
+      else { if (v < B + 22 || v > H - B - 8 || lastY - v < 40) continue;
+        lastY = v;
+        ctx.textBaseline = "middle"; ctx.strokeText(t, B + 4, v); ctx.fillText(t, B + 4, v); ctx.textBaseline = "top"; }
     }
   }
 
