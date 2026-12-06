@@ -64,8 +64,9 @@ class TestSiteScripts(unittest.TestCase):
 
     def test_pages_load_through_pagejson_and_route_drops_a_stale_page(self):
         common, main = self.read("common.js"), self.read("main.js")
-        self.assertIn("const lectData = id => pageJson(", common)
-        self.assertIn("const phonemeData = p => pageJson(", common)
+        self.assertIn("const lectData = id => pageData(", common)
+        self.assertIn("const phonemeData = p => pageData(", common)
+        self.assertIn("return unpackedJson(path, lect).then(d => { if (no !== routeNo) throw STALE; return d; }", common)
         self.assertIn("const no = ++routeNo;", main)
         self.assertIn("if (e === STALE || no !== routeNo) return;", main)
         for name in ("segments.js", "sources.js", "lect.js", "phoneme.js", "lects.js"):

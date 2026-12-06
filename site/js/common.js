@@ -100,9 +100,29 @@ function pageJson(path) {
     e => { if (no !== routeNo) throw STALE; throw e; });
 }
 
-const lectData = id => pageJson(`data/${encodeURIComponent(id)}.json`);
+// A lect's or a phoneme's file as the pages read it. The files are packed (data.js): a row is a
+// reference to the rows file of its lect, fetched here (one file per lect, or the file of all rows
+// when the page draws on many lects), and a phoneme record has no blank fields.
+const unpacked = {};
+function unpackedJson(path, lect) {
+  if (!unpacked[path]) unpacked[path] = json(path).then(async d => {
+    const need = [...rowLects(d)], rows = {};
+    if (need.length > ROWS_ALL_ABOVE) Object.assign(rows, await json("data/rows.json"));
+    else await Promise.all(need.map(async l => { rows[l] = await json(`data/${encodeURIComponent(l)}/rows.json`); }));
+    d = unpackRows(d, rows);
+    return lect ? unpackLect(d) : d;
+  }).catch(e => { delete unpacked[path]; throw e; });
+  return unpacked[path];
+}
+function pageData(path, lect) {
+  const no = routeNo;
+  return unpackedJson(path, lect).then(d => { if (no !== routeNo) throw STALE; return d; },
+    e => { if (no !== routeNo) throw STALE; throw e; });
+}
 
-const phonemeData = p => pageJson(`data/${p.file}`);
+const lectData = id => pageData(`data/${encodeURIComponent(id)}.json`, true);
+
+const phonemeData = p => pageData(`data/${p.file}`);
 
 // A phoneme id is "lect:symbol", or "lect:symbol@System" for a phoneme of a
 // reconstruction system other than the lect's default one.

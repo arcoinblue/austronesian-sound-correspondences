@@ -55,7 +55,12 @@ async function landPath() {
 // lects among the points shown (the others are drawn faint; null for none), as the graph does
 // for the node under the pointer; choose(mode): what a click on a *Colour by subgroup* button
 // does. hooks.onMode(mode) is called after the mode is first set and after every change.
+// The listeners a map puts on the document (Escape, the colour scheme) end when the next map is
+// made: before 6 Dec 2026 each visit to the lect list added two more and kept its canvas alive.
+let mapListeners = null;
 async function lectMap(box, mem, hooks = {}) {
+  mapListeners?.abort();
+  const live = mapListeners = new AbortController();
   const modes = MAP_MODES.filter(([id]) => LECTS[id]);
   box.innerHTML = `${modes.length ? `<div class="mapmodes"><span class="muted">Colour by subgroup</span>
       <span class="seg" role="group" aria-label="Colour by subgroup"><button type="button" data-m="">Off</button>${modes.map(([id, name]) => `<button type="button" data-m="${id}">${name}</button>`).join("")}</span></div>` : ""}
@@ -321,7 +326,7 @@ async function lectMap(box, mem, hooks = {}) {
     if (!z) return;
     if (z === "fit") { fit(); closePop(); draw(); } else zoomAt(W / 2, H / 2, z === "in" ? 1.6 : 1 / 1.6);
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); }, { signal: live.signal });
 
   const size = () => {
     if (!cv.isConnected) return ro.disconnect();
@@ -333,7 +338,7 @@ async function lectMap(box, mem, hooks = {}) {
   };
   const ro = new ResizeObserver(size);
   ro.observe(wrap);
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw, { signal: live.signal });
   const caption = () => {
     const own = pts.filter(p => !p.g).length, glot = pts.length - own;
     note.innerHTML = `${pts.length} lect${pts.length === 1 ? "" : "s"} with a known place${pts.length < all.length ? ` (of ${all.length})` : ""}: `

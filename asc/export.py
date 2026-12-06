@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from .schema import *  # noqa: F401,F403
-from .derive import lect_files, index_json, sources_json, sources_full_json
+from .derive import lect_files, index_json, sources_json, sources_full_json, edge
 from .geo import reference_coordinates
 
 
@@ -75,14 +75,84 @@ def segments_json(D, lites):
     return {"seg": seg, "lects": out}
 
 
+# ---------------------------------------------------------------- packing (site/js/data.js unpacks)
+#
+# site_files() gives every file with its rows in full, as the pages read them. As written to
+# disk, a correspondence row is in one place only: <child lect>/rows.json ({row id: row}), and
+# again in rows.json ({lect: {row id: row}}) for the pages that need the rows of many lects.
+# Everywhere else a row is {"$r": "<child lect>|<row id>"} plus whatever that place adds to it
+# (via, conflict, alt_via). Until 6 Dec 2026 each file had its rows in full: a row was written
+# ten times on average (one 2,474 times), 180 MB in all.
+ROW_REF = "$r"
+ROWS_FILE = "rows.json"
+# The fields every phoneme record of a lect file has; a blank one is left out of the file.
+PHONEME_BLANKS = ("source_symbol", "place", "manner", "voicing", "rounding", "source_id", "page", "reason",
+                  "notes", "status", "via_source_id", "via_page", "via_note")
+PHONEME_LISTS = ("absent_from", "allophones", "inferred_fields")
+
+
+def rows_by_lect(D):
+    """{lect: {row id: the row as edge() writes it}} for every row of the build."""
+    out = {}
+    for r in D["corrs"]:
+        out.setdefault(r["child_lect_id"], {})[r["id"]] = edge(r)
+    return out
+
+
+def pack_rows(obj, rows, only=None):
+    """obj with each row it repeats replaced by a reference. A record is a row when it has
+    every field of the row with the same value; what it has besides stays next to the
+    reference. A record that changes a field of its row (a fusion's parent) stays as it is.
+    only: refer to this lect's rows alone (a lect file is read with its own rows.json)."""
+    if isinstance(obj, list):
+        return [pack_rows(x, rows, only) for x in obj]
+    if not isinstance(obj, dict):
+        return obj
+    row = rows.get(obj.get("child_lect_id"), {}).get(obj.get("correspondence_id")) if "correspondence_id" in obj else None
+    if row is not None and (only is None or obj["child_lect_id"] == only) \
+            and all(k in obj and obj[k] == v for k, v in row.items()):
+        return {ROW_REF: f'{obj["child_lect_id"]}|{obj["correspondence_id"]}',
+                **{k: pack_rows(v, rows, only) for k, v in obj.items() if k not in row}}
+    return {k: pack_rows(v, rows, only) for k, v in obj.items()}
+
+
+def pack_phoneme(p):
+    """A phoneme record of a lect file without its blank fields (unpackPhoneme puts them back).
+    Only for a record that has all of them: the unpacked record must be the one packed."""
+    if not all(k in p for k in PHONEME_BLANKS + PHONEME_LISTS):
+        raise ValueError(f"phoneme record {p.get('id')} lacks one of the fields the site fills in")
+    return {k: v for k, v in p.items()
+            if not ((k in PHONEME_BLANKS and v == "") or (k in PHONEME_LISTS and v == []))}
+
+
+def pack_files(files, D):
+    """{path: record} as written to disk, from site_files()."""
+    rows = rows_by_lect(D)
+    out = {}
+    for path, obj in files.items():
+        if "/" in path:
+            out[path] = pack_rows(obj, rows)
+        elif path[:-5] in D["lects"]:
+            lite = dict(obj)
+            lite["phonemes"] = [pack_phoneme(p) for p in obj["phonemes"]]
+            out[path] = pack_rows(lite, rows, only=path[:-5])
+        else:
+            out[path] = obj
+    for L, own in rows.items():
+        out[f"{L}/{ROWS_FILE}"] = own
+    out[ROWS_FILE] = rows
+    return out
+
+
 def write_site(D, out_dir, site_dir):
-    """Write data/ (compact JSON, one folder per lect for its phonemes) and copy the viewer."""
+    """Write data/ (compact JSON, packed; one folder per lect for its rows and its phonemes) and
+    copy the viewer. Returns the files as site_files() gives them (unpacked)."""
     out_dir = Path(out_dir)
     data = out_dir / "data"
     if data.exists():
         shutil.rmtree(data)
     files = site_files(D)
-    for rel, obj in files.items():
+    for rel, obj in pack_files(files, D).items():
         p = data / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -292,7 +292,9 @@ async function pageIndex(params) {
   };
   app.querySelector("#q").value = state.q;
   app.querySelector("#hideempty").checked = state.hideEmpty;
-  app.querySelector("#q").addEventListener("input", e => { state.q = e.target.value; draw(); });
+  // The list is redrawn once the reader pauses, not at every key (as on the Segments page).
+  let typing;
+  app.querySelector("#q").addEventListener("input", e => { state.q = e.target.value; clearTimeout(typing); typing = setTimeout(draw, 150); });
   app.querySelector("#hideempty").addEventListener("change", e => { state.hideEmpty = e.target.checked; draw(); });
   const showalt = app.querySelector("#showalt");
   showalt.checked = state.alt;

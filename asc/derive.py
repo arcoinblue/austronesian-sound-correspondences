@@ -233,14 +233,14 @@ def coverage(L, D):
         return None
     par = D["inventory"][P]
     stated = D["entered_pairs"].get(L, set()) & set(par)
-    implied = {r["parent_phoneme"] for r in D["corrs"]
-               if r["child_lect_id"] == L and r["derivation"] == "implied-retention"} - stated
+    implied = {r["parent_phoneme"] for r in D["corrs"].of(L)
+               if r["derivation"] == "implied-retention"} - stated
     return {"stated": len(stated), "implied": len(implied), "parent_size": len(par)}
 
 
 def data_status(L, D):
     """What the lect page and the index say about the data behind a lect."""
-    rows = [r for r in D["corrs"] if r["child_lect_id"] == L]
+    rows = [r for r in D["corrs"].of(L)]
     if D["inv_status"][L] == "sourced":
         return "sourced"
     if D["lects"][L]["changes_only_flag"]:
@@ -258,7 +258,7 @@ def lect_full(L, D):
     cov = coverage(L, D)
     index_status = data_status(L, D)
     used_sources = sorted({p["source_id"] for p in inv.values() if p["source_id"]})
-    corr_sources = sorted({r["source_id"] for r in D["corrs"] if r["child_lect_id"] == L})
+    corr_sources = sorted({r["source_id"] for r in D["corrs"].of(L)})
     has_alt = any(a["parent_id"] == L for v in D["lects"].values() for a in v["alt_parent_list"])
     phonemes = []
     for s, ph in inv.items():
@@ -362,12 +362,12 @@ def lect_full(L, D):
         "alt_daughters": sorted(({"lect_id": k, "source_id": a["source_id"]} for k, v in D["lects"].items()
                                  for a in v["alt_parent_list"] if a["parent_id"] == L), key=lambda x: x["lect_id"]),
         # The rows into this lect as the source states them: the changes that define it.
-        "changes": [edge(r) for r in D["corrs"] if r["child_lect_id"] == L and not r.get("other_predecessor")
+        "changes": [edge(r) for r in D["corrs"].of(L) if not r.get("other_predecessor")
                     and r["derivation"] not in ("implied-retention", "stated-retention")
                     and (r["child_phoneme"] != r["parent_phoneme"] or r["environment"] != "elsewhere")],
         # Rows stated against a lect other than parent_id (loan strata against their donor,
         # reflexes a source states against another stage): listed apart on the lect's page.
-        "other_predecessors": [edge(r) for r in D["corrs"] if r["child_lect_id"] == L and r.get("other_predecessor")],
+        "other_predecessors": [edge(r) for r in D["corrs"].of(L) if r.get("other_predecessor")],
         # Each overlapping subgroup with its other members.
         "overlap_groups": [{"name": g, "members": [m for m in D["overlap"][g] if m != L]} for g in rec["overlap_list"]],
         # Sounds inserted in the daughters: they have no phoneme here to descend from.

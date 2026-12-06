@@ -5,6 +5,7 @@ Read this before touching the sheet, the code or the site. It lists the user's s
 ## 1. Before saying something is done
 
 - **Done means live.** A fix counts when it shows on https://arcoinblue.github.io/austronesian-sound-correspondences/, not when a PR is merged or a cell is written. After a merge or a sheet edit, check the Actions runs: a queued *Build and deploy site* run has been cancelled three times, and each time the site stayed one commit behind while the handoff said the work was live. If the last deploy of `main`'s head did not succeed, run the workflow again (`gh api -X POST repos/arcoinblue/austronesian-sound-correspondences/actions/workflows/pages.yml/dispatches -f ref=main`).
+- **The data files are packed.** A page that reads a new field of a lect or phoneme file gets it through `lectData`/`phonemeData` (`site/js/common.js`), which unpack it; a file read with `json()` directly has row references (`$r`) in it, not rows. After changing `asc/export.py` or `site/js/data.js`, run `tests.test_audit_2026_12_06`: it unpacks every file and compares.
 - **Look at the page.** Open the changed pages in a browser (the built-in browser, or headless Chrome on a local `python3 build.py --out build`), at about 800 px and at full width, and read the console. Most layout and display bugs so far were invisible to `build.py --check` and the unit tests.
 - **Check what a note promises.** If a note says "has its own page, linked from the table", open the page and find the link. The PAn *s note said this about Blust's *c for two days while no link existed.
 - **Re-test the old bug after a neighbouring change.** "Tetun does not appear" was fixed twice and came back in a new form when sourced inventories were added. After touching inventories, `inherit` or the Lects filters, search the Lects page for a lect of each kind: no rows, inventory only, changes only, node only.
@@ -17,7 +18,7 @@ Read this before touching the sheet, the code or the site. It lists the user's s
 - Read the `decisions` tab before starting. The user confirms or reverts decisions there; a reverted decision is an instruction, an open one is not permission to act.
 - Never retype IPA by hand into a tool call for more than a few cells. Generate the rows in Python, NFC-normalised.
 - The Google Sheets connector writes values as if typed: a page range such as `1-4` or `2, 4` becomes a date, and a leading `'` is swallowed. Prefix such cells with `'` (`'1-4`, `''quoted text'`), then diff the next sync against what you meant to write (25 Nov 2026: 30 page cells became dates).
-- Before writing a cell, find its row by key in `cldf/` (sheet row = CSV line number, header = row 1) and read column A of that row in the sheet first. On 24 Nov 2026 an edit meant for PMc (row 19) went into Kosraean (row 20).
+- Before writing a cell, find its row by key with `python3 tools/sheet_row.py <tab> column=value …` (it reads `cldf/`; sheet row = CSV line number, header = row 1) and read column A of that row in the sheet first. On 24 Nov 2026 an edit meant for PMc (row 19) went into Kosraean (row 20).
 
 ## 3. Access (do not report these as blockers before trying)
 
@@ -67,7 +68,7 @@ Read this before touching the sheet, the code or the site. It lists the user's s
 
 ```
 python3 build.py --check          # 0 errors; compare the warning count with STATUS.md
-python3 -m unittest discover tests   # slow (several minutes); let it finish
+python3 -m unittest discover tests   # about three minutes; let it finish
 python3 tools/batches.py check    # when a batch is in data/incoming
 python3 tools/check_glottolog.py  # after lect changes
 ```
