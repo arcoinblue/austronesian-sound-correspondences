@@ -54,7 +54,8 @@ def segments_json(D, lites):
     lects, so each distinct [ipa, url id, class, place, manner, voicing,
     rounding] is written once in "seg", and a lect's "p" lists indexes into it:
     a bare index, or [index, flags] with flags "i" implied, "m" marginal or
-    doubtful. (On 26 Nov 2026 the file with every row written out passed
+    doubtful. "nv": 1 marks a lect whose sources give the consonants only
+    (vowels_stated false); the Frequency view leaves it out of the vowels' count. (On 26 Nov 2026 the file with every row written out passed
     1.5 MB and the deploy failed.)"""
     seg, where, out = [], {}, []
     for L in D["lects"]:
@@ -71,7 +72,10 @@ def segments_json(D, lites):
             flags = ("i" if p.get("implied") else "") + ("m" if p.get("status") else "")
             rows.append([where[key], flags] if flags else where[key])
         if rows:
-            out.append({"l": L, "st": lite.get("inventory_status", ""), "p": rows})
+            rec = {"l": L, "st": lite.get("inventory_status", ""), "p": rows}
+            if lite.get("vowels_stated") is False:
+                rec["nv"] = 1
+            out.append(rec)
     return {"seg": seg, "lects": out}
 
 

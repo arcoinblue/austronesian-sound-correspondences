@@ -244,6 +244,8 @@ table.segs td.big { font-size: 20px; white-space: nowrap; }
 table.segs td.num, table.segs th.num { text-align: right; }
 table.segs .small { font-size: 11.5px; }
 table.segs details.more { display: inline; }
+table.segs td.bar { width: 120px; min-width: 80px; }
+table.segs td.bar span { display: block; height: 10px; background: var(--accent); border-radius: 2px; min-width: 1px; }
 table.segs details.more summary { display: inline; cursor: pointer; color: var(--muted); }
 
 /* A cluttered ancestry split into trees, side by side where they fit. */
