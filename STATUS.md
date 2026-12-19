@@ -14,7 +14,7 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | correspondences | 26230 | plus 13567 implied and 3410 stated retentions generated from lects.inherit |
 | notation_map | 613 |  |
 | allophones | 1418 |  |
-| decisions | 283 | 138 confirmed, 86 open, 59 reverted |
+| decisions | 283 | 147 confirmed, 71 open, 65 reverted |
 
 Lects by `inherit`: (blank) 470, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 246.
 Inventories: edited 39, empty 62, reverse-generated 1126, sourced 217.
@@ -22,7 +22,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 ## Checks
 
-`build.py --check`: 0 error(s), 529 warning(s), 3965 note(s).
+`build.py --check`: 0 error(s), 535 warning(s), 3950 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -31,7 +31,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 98 |
 | a source is never cited | 72 |
 | no page number for the citation | 26 |
-| a reverted decision is not marked as carried out … | 11 |
+| a reverted decision is not marked as carried out … | 17 |
 | repeats the fusion row at … | 8 |
 | an attested lect has symbols that are not IPA | 2 |
 | phoneme … is not in … inventory | 1 |
@@ -44,12 +44,6 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 
 | id | Question | Reading taken | Rows | Comments |
 |---|---|---|---|---|
-| `blevinsgarrett1993-preaspiration` | Blevins & Garrett (1993) derive Ponapeic Nasal Substitution from Proto-Ponapeic geminate preaspiration (TT > hT) and later aspirate nasalisation (hT > NT). How… | As segment rows: PPON *p, *pʷ, *k, *d, *t, *c > h before the same consonant (the first half of a geminate), so PPON has an *h (canonical notation row) found on… | 22 |  |
-| `elbert1974-affricate` | Elbert (1974: 4) calls Puluwatese /c/ 'an alveolar affricate' and says school children 'often pronounce /c/ as [ts], but this may be a fad'. Which IPA symbol? | Keep t͡ʃ (the symbol of the sheet's inventory, after Lynch et al. 2002); [ts] is entered as an allophone. Elbert's remark implies that the usual value is not [… |  |  |
-| `goodenough1995-l` | Goodenough (1995) adds a PMc *L (palatalised lateral), split from *l. How is it entered? | As a phoneme of a Goodenough system on PMc (the user's choice of 24 November 2026), listed against *l (notation_map.phoneme), with Goodenough's other PMc symbo… | 12 |  |
-| `jackson1986-composition` | Jackson (1986), Table 1, states POC > PMC and the reflexes of the PMC consonants in every Micronesian language (most of them repeat Bender et al. 2003a). How a… | POC > PMC as stated. Every other row is restated against the lect's immediate parent through Bender et al.'s chain, as for mc1984-composition: Jackson's PCMC, … | 357 |  |
-| `jackson1986-nauruan` | Jackson (1986: 211) states Nauruan reflexes of POC, which he does not derive from PMC. How are they entered? | Composed to PMc > Nauruan (Nauruan's parent in the main tree), the POC > PMC > NAU path in as_printed, Nathan's symbols mapped to the sheet's (Blumenfeld 2022a… | 30 |  |
-| `oda1977-pua-rows` | Pulo-Annan now has a sourced inventory (Oda 1977: 9). Earlier rows write its reflexes in other ways: Bender et al. (2003a) d; Jackson (1983, 1984) θ ('PUA d is… | d and θ respelled ð in the sheet (the letter in source_form, Jackson's value in the notes), as Puluwatese t͡ʃ was; x, βʷ and f kept as printed, so the build wa… | 8 |  |
 | `ross1988-composition` | Ross (1988) states the North New Guinea languages' consonant reflexes through intermediate reconstructions (PSCH, PHG, PNHG, PMK, PSHG, PHBU, Proto Buang, PNg,… | Languages only (the user's choice of 24 November 2026: hold back the intermediate nodes), each under POc with tree_parent nng (North New Guinea Linkage), its r… | 3482 |  |
 | `ross1988-lects` | How are Ross's (1988) North New Guinea language names matched to Glottolog and to lects? | By Ross's own identifications (§§5.2-5.4 lists, Appendix A) and Glottolog 5.4 names: Silisili = Middle Watut, Sirak = Nafi, Yalu = Aribwaung, Kaiwa = Iwal, Buk… |  |  |
 | `sohnbender1973-schwa` | Sohn & Bender (1973: 17, 19) write the Ulithian mid vowel ė as /ə/ but class it as a mid front rounded vowel (Table II, Figure 4); its usual long realisation i… | Keep ə (the symbol of the source and of the sheet's inventory); the classification is in the note. |  |  |
@@ -110,7 +104,6 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 | `lobel2013-swsabah-languages` | Lobel (2013) Tables 11.13a-c and 11.23 give forms and innovations for 35 Dusunic, Bisaya-Lotud and Murutic languages that were not lects. Which lects, which Gl… | 35 new lects under Proto-Dusunic (16), Proto-Bisaya-Lotud (4) and Proto-Murutic (15), with the level and code of the matching Glottolog languoid, and three lan… | 94 |  |
 | `smith2017a-small-tables` | Smith (2017a): the tables that illustrate single changes with lexemes, and the inventories of the language sketches (gap audit of 26 November 2026). What is en… | Only what the rows of batch smith2017-borneo did not yet say. New lects from tables with a variety that was not a lect: Aoheng (aohe1238, Tables 44-48), Punan … | 67 |  |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Only the cells that were not yet rows. Miri *jʰ > s and *ɡʰ > k (Smith 2023, Table 6). Begak *ɡ > ɡ and ɡk after schwa, and *R > ∅ between vowels (Smith 2023, … | 27 |  |
-| `as2024-historical-chapters` | Adelaar & Schapper (2024), the historical chapters 2, 7, 8, 9, 10, 12, 13 and 36 (gap audit of 26 November 2026): what is entered from their tables? | Three rows: Long Terawan Berawan *bʰ > pp, *dʰ > t͡ʃ, *jʰ > t͡ʃ (Smith 2024, Table 8.1). The other tables summarise works whose rows are already in (PAn > PMP … | 3 |  |
 | `oceanic-small-tables` | The smaller Oceanic tables of the gap audit of 26 November 2026 (Jackson 1983 Tables 22, 25, 29; Jackson 1986 Table 5; Hughes 2020a Table 3; Hughes 2020b Table… | Two new lects, Shark Bay (lore1244) and Tolomako (tolo1255), with the reflexes of POc *m, *b, *p from Lynch (2005b: 400, Table 3): 12 rows, stated against POc,… | 12 |  |
 | `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Two sporadic rows from Yeh (2024: 210): Katripulr *-s > -t in 'to catch' and Kasavakan *ɖ (here *ʐ) > h in 'mountain'. Nothing else. Lin's Tables 4.3-4.23 illu… | 2 |  |
 | `thurgood1999-chamic` | Thurgood (1999), chapters 5 and 6: what is entered for Proto-Chamic and its nine daughters, and what becomes of the Proto-Chamic rows read through Adelaar (200… | A sourced Proto-Chamic inventory (28 consonants, 9 vowels, in Thurgood's symbols) and the daughters' reflexes from the summary tables: consonants in full (pres… | 619 |  |
@@ -122,14 +115,6 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 | `thurgood1999-table58` | Thurgood (1999), second pass (the rime tables 56, 58, 62, 71, 82-88, Haroi register, Tsat tones): what is entered? | Table 58 only: the reflexes of long *-u:- before *-ŋ and *-ʔ in Rade, Jarai, Chru, Northern Roglai, Tsat, Western Cham and Phan Rang Cham (17 rows), and Chru *… | 18 |  |
 | `thurgood1999-rimes` | Thurgood (1999), second pass, second part: what is entered from the rime tables 62, 71 and 82-88, and how are the short and long vowels of Rade, Jarai and Cham… | The vowel of each rime, for the Proto-Chamic vowels that had no rows: long *a: by final (Table 62, seven languages), *ə by final (Table 71, eight languages), *… | 163 |  |
 | `thurgood1999-haroi` | Thurgood (1999), chapter 8, Haroi vowels and restructured register (pp. 197-209): what is entered? | The vowel splits of Table 133 and the pre-Haroi changes of *ə (Tables 130-132), as conditioned rows on Haroi (19 rows): *ə by final and register; *i > ei, e an… | 19 |  |
-| `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | None chosen: Geraghty (1983) gives no communalect that status, and the standing rule (a language with a representative dialect and no proto-language redirects … |  |  |
-| `chart-diphthongs` | Diphthongs given as reflexes (Acehnese ɯə, uə; Haroi ɨa, ei, ou) have no cell in the vowel chart and are listed under 'Unclassified vowels'. Is that how they a… | Yes for now: the standing rule lists what cannot be placed under the chart. No code was changed. |  |  |
-| `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Not entered and not read. Tones and registers are not phonemes in this database, and a row cannot write a tone on a segment. The Haroi register is entered only… |  |  |
-| `audit-grade-column` | Ross's consonant grades (fortis, lenis, secondary nasal) and POC positions are written inside the environment (about 1,590 and 740 rows, 53 spellings of the gr… | Not moved. A grade column would make the grades searchable and cut the number of distinct environments, but it does not resolve the unconditioned splits (most … |  |  |
-| `audit-dialects-under-proto` | 96 dialects stand directly under a proto-language, with no language node and no earlier stage (the four Manggarai dialects under Proto-Manggarai, the Meto dial… | Left as entered from the classification trees (mostly Grimes & Edwards 2026). |  |  |
-| `audit-unused-columns` | Three columns have never been used: lects.competes_with, allophones.system and decisions.instructions (which is not a column of this tab; the answers are writt… | Kept: the build and the site handle all three. |  |  |
-| `garde2015-sa` | Sa (Garde 2015) is added to carry out the reverted decision francoisetal2015-scope. Where does it stand, and how are Garde's labiovelars, f and the long vowels… | Under Proto-North-Central Vanuatu, listed under Central Vanuatu (Garde 2015: 119), with a sourced inventory and no correspondence rows and no inherit (the chap… |  |  |
-| `inherit-respelling-stated` | The rule of 23 November 2026 respells a parent letter carried down into an attested lect (*y > j, *ñ > ɲ, *e > ə) and never carries down *q, *R, *z, *N. It is … | Left as it is: nothing is respelled and nothing is removed (the user, 29 November 2026: an open question). |  |  |
 
 ## Reverted decisions not yet carried out
 
@@ -148,6 +133,12 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `rivierre1993-tones` | Rivierre (1993) derives the high tone of Cèmuhî, Paicî, Drubea, Numèè and Kwênyii from aspirated consonants (from PNC geminates). Is it entered? | Enter the geminate rows with the tone in the note. |
 | `ozannerivierre1995-north` | Ozanne-Rivierre (1995) reconstructs Proto-North (Bril's PNNC) with *k > *c, *q > *k, *t > alveolar *t and *s > *t, aspirates from PNC geminates, and the subgro… | Add Proto-North and the Figure 1 subgroups, restating the northern rows. |
 | `rehg1984-dialects` | Rehg (1984: 281-282) describes the Kiti dialect (Glottolog kiti1240) and Ngatikese (Ngatik; Glottolog ngat1248, 'Ngatik Men's Creole', a separate language ther… | Kiti and Ngatikese as dialects (tree_parent pohn1238) with their own rows; the Main dialect (Glottolog pona1249) as the representative dialect of Pohnpeian. |
+| `goodenough1995-l` | Goodenough (1995) adds a PMc *L (palatalised lateral), split from *l. How is it entered? | Notes only, on PMc *l; or *L in the default PMc inventory.; in the main system as a dubious/marginal protophoneme |
+| `jackson1986-nauruan` | Jackson (1986: 211) states Nauruan reflexes of POC, which he does not derive from PMC. How are they entered? | Not entered (Nathan's data is superseded by Blumenfeld 2022a, b and Hughes 2020b).; add as notes |
+| `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
+| `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Enter the rows with the tone in the note, as the alternative of rivierre1993-tones (which the user reverted, so that alternative stands there; its rows are not… |
+| `audit-dialects-under-proto` | 96 dialects stand directly under a proto-language, with no language node and no earlier stage (the four Manggarai dialects under Proto-Manggarai, the Meto dial… | 1. Where the proto-language is the ancestor of one language's dialects only (Proto-Manggarai), retype it as an earlier stage Pre-X with the language's Glottoco… |
+| `audit-unused-columns` | Three columns have never been used: lects.competes_with, allophones.system and decisions.instructions (which is not a column of this tab; the answers are writt… | Drop instructions from the schema and the documentation; keep competes_with and allophones.system for the cases they were made for. |
 
 <!-- END GENERATED -->
 
