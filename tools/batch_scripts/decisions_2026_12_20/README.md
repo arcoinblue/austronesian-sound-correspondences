@@ -108,3 +108,14 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
   before *u (and *i medially): a cell's condition decides which (`vowel` in the column spec).
 - 176 rows are deleted (archived in `data/migrations/decisions_2026_12_20_sch_removed.csv`), 176 appended, 321 changed
   in place. Apply with `max_deletions` 176, `archive` empty, `allow_append` on.
+
+## Tenth step: `apply10_ngero.py` (Ross 1988, Table 26: the Ngero family)
+
+- New lects `pngv` Proto-Ngero-Vitiaz (nger1241; Ross's PNg/Vitiaz, 'POC/PVZ' in Table 27) under POc, listed under
+  the North New Guinea linkage, and `png` Proto-Ngero (nger1240) under it. PNg/Vitiaz has the POC consonants with
+  their grades; PNg has the rows of Ross's PNg line.
+- The eight Ngero varieties are restated against PNg. For *pw, *bw and *mw Ross prints no PNg value (for *bw he
+  prints PNg *mw, taken as a slip): those 19 reflexes are stated against PNg/Vitiaz (`parent_lect_id` pngv); the *pw
+  column is entered for the first time.
+- 172 rows are deleted (archived in `data/migrations/decisions_2026_12_20_ngero_removed.csv`), 162 appended, 151
+  changed in place. Apply with `max_deletions` 172, `archive` empty, `allow_append` on.
