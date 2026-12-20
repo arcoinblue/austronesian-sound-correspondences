@@ -144,3 +144,13 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
 - Labu's 13 rows of Holzknecht (1994) name POC in `parent_lect_id` (decision holzknecht1994-labu is still owed).
 - 559 rows are deleted (archived in `data/migrations/decisions_2026_12_20_hg_removed.csv`), 501 appended, 273 changed
   in place. Apply with `max_deletions` 559, `archive` empty, `allow_append` on.
+
+## Thirteenth step: `apply13_shg.py` (Ross 1988, Table 24: Kaiwa and Hote)
+
+- New lects `pshg` Proto-South Huon Gulf (sout2878) under `phg` and `phbu` Proto-Hote-Buang (no Glottocode: Glottolog
+  has no clade of this membership) under it. Kaiwa is restated against PSHG; Hote, Misim and Yamap against PHBU.
+- **Not done: Proto Buang.** The twelve Buang varieties are listed under `phbu` (`tree_parent`); their rows (Tables 24
+  and 25) stay composed from POC. The Proto Buang line of p. 142 is shifted against the PHBU line and eight of its
+  columns were never entered; it needs its own careful reading.
+- 71 rows are deleted (archived in `data/migrations/decisions_2026_12_20_shg_removed.csv`), 99 appended, 22 changed in
+  place. Apply with `max_deletions` 71, `archive` empty, `allow_append` on.
