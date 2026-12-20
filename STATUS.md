@@ -9,20 +9,20 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1455 | 365 dialect, 44 earlier-stage, 24 group, 735 language, 9 linkage, 278 proto-language |
+| lects | 1460 | 365 dialect, 44 earlier-stage, 24 group, 735 language, 9 linkage, 283 proto-language |
 | phonemes | 5606 |  |
-| correspondences | 26127 | plus 13519 implied and 3485 stated retentions generated from lects.inherit |
-| notation_map | 615 |  |
+| correspondences | 26011 | plus 13419 implied and 3485 stated retentions generated from lects.inherit |
+| notation_map | 620 |  |
 | allophones | 1419 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 477, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 40, empty 70, reverse-generated 1128, sourced 217.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 894 groups.
+Lects by `inherit`: (blank) 482, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
+Inventories: edited 40, empty 70, reverse-generated 1133, sourced 217.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 865 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 497 warning(s), 3843 note(s).
+`build.py --check`: 0 error(s), 496 warning(s), 3677 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 98 |
 | a reflex is not in the lect's sourced inventory | 77 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 33 |
+| a reverted decision is not marked as carried out … | 32 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
@@ -71,7 +71,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `holzknecht1994-labu` | How are Holzknecht's (1994) Markham and Lower-Markham innovations entered? | Add Markham and Lower Markham as groups (Glottolog mark1257, lowe1411) under POC; or compose the innovations onto every Markham language.; accept Holzknecht's … |
 | `reid1994-negritos` | Where do Reid's (1994) Alta and Arta go, and against what are their reflexes stated? | Put the Alta languages under a Meso-Cordilleran node (Glottolog meso1254), as Reid's (1994: 452) genetic argument suggests.; wait for Himes' Meso-Cordilleran |
 | `ross1988-ppt` | Ross (1988) prints the Papuan Tip consonant correspondences (Tables 28-30) as POC > PPT > language, and for the Central Papuan family as POC > PPT > PCP > lang… | Compose every row POC > language as in the North New Guinea batch; or add Proto Central Papuan as a node.; add all intermediate nodes unless contradictory; sam… |
-| `ross1988-nws` | Ross (1988) prints the North-West Solomonic consonant correspondences (Table 32) as POC > PNS > (PNN, PCH, PNGe, PYS) > language. Against which stage are the r… | A Proto-North-West Solomonic node (PNS) with the languages stated against it, as for Proto-Papuan Tip; or nodes for PNN, PCH, PNGe and PYS as well. |
 | `song2025-ch7` | Song (2025) chapter 7 (Tables 7.1-7.8) gives the evidence for Toda-Truku, Toda and Truku as changes of Proto-Toda-Truku, Proto-Toda and Proto-Truku. How are th… | Make Toda-Truku, Toda and Truku proto-languages (Song writes PTo-TR and PTR forms) and state these changes once on each. |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Enter the Manggarai (*ay > a/i, *aw > o, *uy > i) and Lamaholot (*ay > a/e, *aw > a/o, *uy > i) rows of Smith (2025) Table 7 on Proto-Manggarai and Proto-Lamah… |
 | `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Enter the lexical irregularities as sporadic rows: Lin's PAN *d > PAS *t in *duSa, *qaRidaŋ, *kudəm and *d > *k in *dapa, *dəRuŋ (pp. 147-150), and his harmony… |
