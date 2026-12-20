@@ -14,7 +14,7 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | correspondences | 26230 | plus 13567 implied and 3410 stated retentions generated from lects.inherit |
 | notation_map | 613 |  |
 | allophones | 1418 |  |
-| decisions | 283 | 170 confirmed, 36 open, 77 reverted |
+| decisions | 283 | 172 confirmed, 33 open, 78 reverted |
 
 Lects by `inherit`: (blank) 470, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 246.
 Inventories: edited 39, empty 62, reverse-generated 1126, sourced 217.
@@ -22,7 +22,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 ## Checks
 
-`build.py --check`: 0 error(s), 547 warning(s), 3915 note(s).
+`build.py --check`: 0 error(s), 548 warning(s), 3912 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a reflex is not in the lect's sourced inventory | 129 |
 | a work cited in notes has no sources row | 98 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 29 |
+| a reverted decision is not marked as carried out … | 30 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
 | an attested lect has symbols that are not IPA | 2 |
@@ -44,7 +44,6 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 
 | id | Question | Reading taken | Rows | Comments |
 |---|---|---|---|---|
-| `adelaar2012-symbols` | Which IPA for the Malagasy affricates tr and ts and the paragogic vowels? | tr = ʈ͡ʂ (a retroflex affricate, Adelaar 2012: §4), ts = t͡s; Ruud's SBM final r and the Sorabe geminated r as ʈ͡ʂ, as Adelaar reads them; the paragogic (whisp… | 9 |  |
 | `adelaar2013-classification` | Is a subgrouping of the Malagasy dialects entered? | No: all lects sit directly under Proto-Malagasy. Adelaar (2013) rejects Dez's (1963) li/ti division on methodological and distributional grounds (li and ti are… | 25 |  |
 | `goodenough1992-vowels` | How are Goodenough's (1992) PMc > Chuukese vowel changes entered? | As rows of Chuukese against Proto-Chuukic (Goodenough's PTk, which keeps the PMc vowels and the central [ɨ] of *u as ɨ, as Jackson's 1984 rows have it), deriva… | 69 |  |
 | `bugenhagen1994-mangap` | How is Bugenhagen's (1994) Mangap-Mbula entered beside Ross's (1988) consonant rows? | Table 1 as Mangap's sourced inventory (prenasalised stops ᵐb ⁿd ᵑɡ beside oral b d ɡ, y = j); Table 3 and the voiced-stop statement (p. 51) as rows against POC… | 78 |  |
@@ -70,8 +69,6 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 | `lobel2013-swsabah-languages` | Lobel (2013) Tables 11.13a-c and 11.23 give forms and innovations for 35 Dusunic, Bisaya-Lotud and Murutic languages that were not lects. Which lects, which Gl… | 35 new lects under Proto-Dusunic (16), Proto-Bisaya-Lotud (4) and Proto-Murutic (15), with the level and code of the matching Glottolog languoid, and three lan… | 94 |  |
 | `smith2017a-small-tables` | Smith (2017a): the tables that illustrate single changes with lexemes, and the inventories of the language sketches (gap audit of 26 November 2026). What is en… | Only what the rows of batch smith2017-borneo did not yet say. New lects from tables with a variety that was not a lect: Aoheng (aohe1238, Tables 44-48), Punan … | 67 |  |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Only the cells that were not yet rows. Miri *jʰ > s and *ɡʰ > k (Smith 2023, Table 6). Begak *ɡ > ɡ and ɡk after schwa, and *R > ∅ between vowels (Smith 2023, … | 27 |  |
-| `oceanic-small-tables` | The smaller Oceanic tables of the gap audit of 26 November 2026 (Jackson 1983 Tables 22, 25, 29; Jackson 1986 Table 5; Hughes 2020a Table 3; Hughes 2020b Table… | Two new lects, Shark Bay (lore1244) and Tolomako (tolo1255), with the reflexes of POc *m, *b, *p from Lynch (2005b: 400, Table 3): 12 rows, stated against POc,… | 12 |  |
-| `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Two sporadic rows from Yeh (2024: 210): Katripulr *-s > -t in 'to catch' and Kasavakan *ɖ (here *ʐ) > h in 'mountain'. Nothing else. Lin's Tables 4.3-4.23 illu… | 2 |  |
 | `geraghty1983-communalects-rows` | Geraghty (1983) Table 15 states the reflexes of Proto-Eastern Oceanic, which is not a node. Against what are the 38 communalects stated, and which lects carry … | Against Proto-Central Pacific (the user's comment on decision geraghty1983-communalects: 'listing them under PCP'), composed: PEO *nt, *nr, *ŋk, *q, *mw are PC… | 1605 |  |
 | `lynch2002h-table3-rows` | Lynch (2002h) Table 3 (p. 315): which cells are entered now that the PDF is at hand and a row can name its predecessor? | The cells that were not rows: Mota (all seven columns; nine rows), Loniu *bw, *pw and medial and final *mw, Manam and Dobu *pw > p, Nemi's cross-over reflexes … | 25 |  |
 | `ross1992-table2` | Ross (1992) Table 2 (decision ross1992-tables, reverted by the user): how are its PAn phonemes and its phonetic symbols entered? | As rows of source ross1992 on eight lects (Proto-Atayal, Saisiyat, Thao, Proto-Bunun, Proto-Amis-Sakizaya for Ross's Amis, Proto-Rukai, Proto-Puyuma, Proto-Pai… | 246 |  |
@@ -112,6 +109,7 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `adelaar1992-pm` | How are Adelaar's (1992) Proto-Malayic innovations entered? | Wait for Adelaar (1992) itself; enter the 1994a PML column as a separate set of rows. |
 | `adelaar2012-pseb` | How are Adelaar's (2012) Proto-South East Barito and Proto-Malagasy placed, and his PAN etyma entered? | Move Ma'anyan (and Samihim, Dusun Witu) under PSEB, restating Smith's rows; or list Ma'anyan as a proposed daughter of PSEB through alt_parents; enter Proto-Ea… |
 | `adelaar2012-dialects` | Which Malagasy varieties are entered, and with which Glottocodes? | A separate Old South Betsimisaraka (Flacourt) lect; Betsileo, Antaisaka and Tanala as dialects of Plateau Malagasy and Tesaka; Glottolog's Malagasic subgroups … |
+| `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Enter the lexical irregularities as sporadic rows: Lin's PAN *d > PAS *t in *duSa, *qaRidaŋ, *kudəm and *d > *k in *dapa, *dəRuŋ (pp. 147-150), and his harmony… |
 | `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
 | `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Enter the rows with the tone in the note, as the alternative of rivierre1993-tones (which the user reverted, so that alternative stands there; its rows are not… |
 | `audit-dialects-under-proto` | 96 dialects stand directly under a proto-language, with no language node and no earlier stage (the four Manggarai dialects under Proto-Manggarai, the Meto dial… | 1. Where the proto-language is the ancestor of one language's dialects only (Proto-Manggarai), retype it as an earlier stage Pre-X with the language's Glottoco… |
