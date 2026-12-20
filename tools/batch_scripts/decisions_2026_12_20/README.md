@@ -60,3 +60,9 @@ state the Admiralty lects under either EAdm or WAdm within Adm'). Nothing is rea
   against Proto-Admiralty, named in `parent_lect_id` (28 rows).
 - 325 rows are deleted (archived in `data/migrations/decisions_2026_12_20_adm_removed.csv`), 303 appended, 104 changed
   in place. Apply with `max_deletions` 325, `archive` empty, `allow_append` on.
+
+## Fifth step: `apply5.py` (cells, one notation row)
+
+`ross1988-mm-lects` (reverted): Notsi, Tabar, Lihir, Sursurunga, Tangga, Konomala, Minigir, Tolai, Label, Bilur, Kandas,
+Ramoaaina and Siar are listed under Proto-New Ireland (`tree_parent` pni; `parent_id` stays poc). PWAd *z gets a
+notation row that charts it as a voiced alveolar fricative.
