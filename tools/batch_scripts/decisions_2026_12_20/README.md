@@ -82,3 +82,16 @@ contradictory'). The table is in `ross1988_2026_11_26b/ross1988_t32.py`; p. 221 
   POC *j in the environment ('from POC *y'): Kia has zero for the first and z for the second.
 - 421 rows are deleted (archived in `data/migrations/decisions_2026_12_20_nws_removed.csv`), 305 appended, 431 changed
   in place. Apply with `max_deletions` 421, `archive` empty, `allow_append` on.
+
+## Eighth step: `apply8_pcp.py` (Ross 1988, Table 30: Central Papuan)
+
+`ross1988-ppt` (reverted: 'accept Central Papuan node under Papuan Tip'). The table is in
+`ross1988_2026_11_26/ross1988_pt_data.py`.
+
+- New lect `pcpap` Proto-Central Papuan (cent2070; `pcp` is Proto-Central Pacific) under `ppt`, with the 22 rows
+  PPT > PCP of the table's heading.
+- The sixteen Central Papuan varieties (and the language nodes Sinaugoro and Keapara) move under it and are restated
+  against PCP. PPT *l before *i, *u is the vowel *i in PCP: those 14 cells stay against PPT (`parent_lect_id` ppt).
+- Tables 28 and 29 print no line between PPT and the languages, so the other Papuan Tip rows are unchanged.
+- 114 rows are deleted (archived in `data/migrations/decisions_2026_12_20_pcp_removed.csv`), 87 appended, 346 changed
+  in place. Apply with `max_deletions` 114, `archive` empty, `allow_append` on.
