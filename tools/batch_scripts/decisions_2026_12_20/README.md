@@ -25,3 +25,10 @@ They reach the sheet through **Actions → Apply a migration to the sheet** (`al
 | `adelaar2013-classification` (reverted) | Six groups after Glottolog 5.4 under Proto-Malagasy. |
 
 The decisions that need a source PDF, code, or a choice by the user are listed in the handoff of 20 December 2026.
+
+## Second step: `apply2.py` (cells only)
+
+`audit-dialects-under-proto`, option 1, in the scope the user chose on 20 December 2026 (classification-tree nodes
+only): Proto-Manggarai, Proto-Maderi-Praiwatana, the six Meto nodes, Proto-West Tetun and Proto-Manusela of Grimes &
+Edwards (2026) are earlier stages Pre-X (name, type, old name in `alt_names`, `clade` cleared). Glottocodes unchanged;
+the issues are in the decision's notes.
