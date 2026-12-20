@@ -9,7 +9,7 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1451 | 365 dialect, 34 earlier-stage, 23 group, 734 language, 9 linkage, 286 proto-language |
+| lects | 1451 | 365 dialect, 44 earlier-stage, 23 group, 734 language, 9 linkage, 276 proto-language |
 | phonemes | 5605 |  |
 | correspondences | 26125 | plus 13567 implied and 3485 stated retentions generated from lects.inherit |
 | notation_map | 613 |  |
@@ -22,7 +22,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 ## Checks
 
-`build.py --check`: 0 error(s), 500 warning(s), 3878 note(s).
+`build.py --check`: 0 error(s), 499 warning(s), 3878 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 98 |
 | a reflex is not in the lect's sourced inventory | 77 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 36 |
+| a reverted decision is not marked as carried out … | 35 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
@@ -83,7 +83,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `thurgood1999-haroi` | Thurgood (1999), chapter 8, Haroi vowels and restructured register (pp. 197-209): what is entered? | 1. Enter the Haroi vowel inventory of Tables 128-129 (p. 198: eleven simple vowels i ɨ u, ɪ ʊ, e ə o, ɛ ɔ, a; seventeen diphthongs and triphthongs ia iau ɨi ɨa… |
 | `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
 | `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Enter the rows with the tone in the note, as the alternative of rivierre1993-tones (which the user reverted, so that alternative stands there; its rows are not… |
-| `audit-dialects-under-proto` | 96 dialects stand directly under a proto-language, with no language node and no earlier stage (the four Manggarai dialects under Proto-Manggarai, the Meto dial… | 1. Where the proto-language is the ancestor of one language's dialects only (Proto-Manggarai), retype it as an earlier stage Pre-X with the language's Glottoco… |
 | `audit-unused-columns` | Three columns have never been used: lects.competes_with, allophones.system and decisions.instructions (which is not a column of this tab; the answers are writt… | Drop instructions from the schema and the documentation; keep competes_with and allophones.system for the cases they were made for. |
 
 <!-- END GENERATED -->
