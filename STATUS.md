@@ -9,33 +9,32 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1444 | 366 dialect, 34 earlier-stage, 16 group, 733 language, 9 linkage, 286 proto-language |
-| phonemes | 5604 |  |
-| correspondences | 26230 | plus 13567 implied and 3410 stated retentions generated from lects.inherit |
+| lects | 1451 | 365 dialect, 34 earlier-stage, 23 group, 734 language, 9 linkage, 286 proto-language |
+| phonemes | 5605 |  |
+| correspondences | 26125 | plus 13567 implied and 3485 stated retentions generated from lects.inherit |
 | notation_map | 613 |  |
-| allophones | 1418 |  |
+| allophones | 1419 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 470, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 246.
-Inventories: edited 39, empty 62, reverse-generated 1126, sourced 217.
+Lects by `inherit`: (blank) 473, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
+Inventories: edited 39, empty 69, reverse-generated 1126, sourced 217.
 Unconditioned splits (several regular reflexes in one environment, one source, no condition): 894 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 561 warning(s), 3879 note(s).
+`build.py --check`: 0 error(s), 500 warning(s), 3878 note(s).
 
 | Warnings | Count |
 |---|---|
 | no glottocode | 180 |
-| a reflex is not in the lect's sourced inventory | 129 |
 | a work cited in notes has no sources row | 98 |
+| a reflex is not in the lect's sourced inventory | 77 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 43 |
+| a reverted decision is not marked as carried out … | 36 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
-| an attested lect has symbols that are not IPA | 2 |
-| phoneme … is not in … inventory | 1 |
 | the notes of … describe allophones | 1 |
+| an attested lect has symbols that are not IPA | 1 |
 | representative is set, but the language has rows of its own | 1 |
 
 ## Open decisions
@@ -61,21 +60,14 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `rivierre1993-tones` | Rivierre (1993) derives the high tone of Cèmuhî, Paicî, Drubea, Numèè and Kwênyii from aspirated consonants (from PNC geminates). Is it entered? | Enter the geminate rows with the tone in the note. |
 | `ozannerivierre1995-north` | Ozanne-Rivierre (1995) reconstructs Proto-North (Bril's PNNC) with *k > *c, *q > *k, *t > alveolar *t and *s > *t, aspirates from PNC geminates, and the subgro… | Add Proto-North and the Figure 1 subgroups, restating the northern rows. |
 | `rehg1984-dialects` | Rehg (1984: 281-282) describes the Kiti dialect (Glottolog kiti1240) and Ngatikese (Ngatik; Glottolog ngat1248, 'Ngatik Men's Creole', a separate language ther… | Kiti and Ngatikese as dialects (tree_parent pohn1238) with their own rows; the Main dialect (Glottolog pona1249) as the representative dialect of Pohnpeian. |
-| `goodenough1995-l` | Goodenough (1995) adds a PMc *L (palatalised lateral), split from *l. How is it entered? | Notes only, on PMc *l; or *L in the default PMc inventory.; in the main system as a dubious/marginal protophoneme |
-| `jackson1986-nauruan` | Jackson (1986: 211) states Nauruan reflexes of POC, which he does not derive from PMC. How are they entered? | Not entered (Nathan's data is superseded by Blumenfeld 2022a, b and Hughes 2020b).; add as notes |
 | `ross1988-composition` | Ross (1988) states the North New Guinea languages' consonant reflexes through intermediate reconstructions (PSCH, PHG, PNHG, PMK, PSHG, PHBU, Proto Buang, PNg,… | Intermediate nodes for every reconstruction Ross prints; or rows as printed with no IPA mapping.; add intermediate nodes as well |
-| `goodenoughsugita1980-symbols` | Goodenough & Sugita (1980: xiv-xvii) describe Chuukese ch as 'usually retroflex', w as an unrounded bilabial glide (rounded only next to back rounded vowels) a… | β̞ (unrounded bilabial glide) for w, pˠ and mˠ for the labiovelars; t͡ʃ for ch.; keep the retroflex affricate |
 | `mayer2025-pck-vowels` | Mayer (2025: 72-74, Table 2.16) proposes Proto-Chuukic vowels *i *ʉ *u *e *o *æ *a *ɔ, with *e > ə, ɞ (e) in Central Chuukic, and gives cognates for them (Tabl… | Enter the proposal as a second vowel system of Proto-Chuukic (system Mayer), with the vowel rows of Woleaian and the other Chuukic lects of Table 2.17 against … |
-| `jacksonmarck1991-dialects` | How are the dialects of Jackson & Marck (1991) entered: the southern EL (Elle) and LN (Elle-Enne) dialects and Tanapag (Enne)? | Make EL and LN dialect lects under Carolinian; or treat Tanapag as a separate language (Talaabog), as Ellis (2012: 10-11) prefers.; separate Tanapag as a langu… |
 | `blust1991-gcp` | How are Blust's (1991) Greater Central Philippines members entered? | Add them as lects with their *R row (they would be treated as assumed-unchanged, having fewer than 13 phonemes known); add the six microgroups as nodes.; add a… |
 | `grimes1987-tree` | Are the families of Grimes & Grimes (1987) entered as groups under Proto-South Sulawesi? | Enter Makassar, Bugis, Northern South Sulawesi, Toraja-Sa'dan and Masenrempulu as `group` nodes (tree_parent) after Grimes & Grimes and Glottolog, with Mills's… |
-| `mills1975-lects` | Which lects carry Mills's (1975) language groups Mass., PUS and Seko, and the Makasar dialects? | Separate lects for Duri Cakke (cakk1237), Duri Kalosi (kalo1260), Seko Padang (seko1243) and Seko Tengah (seko1242, if Lemo is there); a Massenrempulu language… |
-| `tryon2010-santo` | Tryon (2010: 289) says the Santo languages 'appear more closely related to each other than to languages from any island outside Santo and so to constitute a Sa… | A `group` Santo (Espiritu Santo) under PNCV holding Sakao, Tamambo and Araki. |
 | `adelaar1994a-tamanic` | How are Adelaar's (1994a) Tamanic data and classification entered? | Put Pre-Tamanic under PSS and restate its rows; or add a Tamanic-Bugis group under PSS with Bugis and Pre-Tamanic.; restate the final consonant mergers to indi… |
 | `adelaar1992-pm` | How are Adelaar's (1992) Proto-Malayic innovations entered? | Wait for Adelaar (1992) itself; enter the 1994a PML column as a separate set of rows. |
 | `adelaar2012-pseb` | How are Adelaar's (2012) Proto-South East Barito and Proto-Malagasy placed, and his PAN etyma entered? | Move Ma'anyan (and Samihim, Dusun Witu) under PSEB, restating Smith's rows; or list Ma'anyan as a proposed daughter of PSEB through alt_parents; enter Proto-Ea… |
 | `adelaar2012-dialects` | Which Malagasy varieties are entered, and with which Glottocodes? | A separate Old South Betsimisaraka (Flacourt) lect; Betsileo, Antaisaka and Tanala as dialects of Plateau Malagasy and Tesaka; Glottolog's Malagasic subgroups … |
-| `adelaar2013-classification` | Is a subgrouping of the Malagasy dialects entered? | Enter a Northern-Central-Eastern group and a Southwestern group; or Glottolog's Malagasic subgroups (North-Central, Southwestern).; follow Glottolog until new … |
 | `holzknecht1994-labu` | How are Holzknecht's (1994) Markham and Lower-Markham innovations entered? | Add Markham and Lower Markham as groups (Glottolog mark1257, lowe1411) under POC; or compose the innovations onto every Markham language.; accept Holzknecht's … |
 | `reid1994-negritos` | Where do Reid's (1994) Alta and Arta go, and against what are their reflexes stated? | Put the Alta languages under a Meso-Cordilleran node (Glottolog meso1254), as Reid's (1994: 452) genetic argument suggests.; wait for Himes' Meso-Cordilleran |
 | `ross1988-ppt` | Ross (1988) prints the Papuan Tip consonant correspondences (Tables 28-30) as POC > PPT > language, and for the Central Papuan family as POC > PPT > PCP > lang… | Compose every row POC > language as in the North New Guinea batch; or add Proto Central Papuan as a node.; add all intermediate nodes unless contradictory; sam… |
