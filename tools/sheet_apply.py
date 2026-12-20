@@ -67,8 +67,8 @@ def plan_tab(table, sheet_rows, target_header, target_recs, allow_append=False):
     sh = [clean(h) for h in (sheet_rows[0] if sheet_rows else [])]
     while sh and not sh[-1]:
         sh.pop()
-    # An optional column the sheet does not have, in the middle of the table (decisions.instructions; the
-    # sync writes it blank), is left out if it is blank: it could not be added at the end.
+    # An optional column the sheet does not have, in the middle of the table (none at present; the
+    # sync writes such a column blank), is left out if it is blank: it could not be added at the end.
     renamed_sh = [RENAMES.get(table, {}).get(h, h) for h in sh]
     for c in [c for c in cols if c in build.OPTIONAL_COLUMNS.get(table, []) and c not in renamed_sh]:
         i = cols.index(c)

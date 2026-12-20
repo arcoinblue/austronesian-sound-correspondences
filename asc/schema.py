@@ -365,7 +365,7 @@ TABLES = {
     "allophones": ["lect_id", "phoneme", "system", "allophone", "environment", "source_id", "page",
                    "notes"] + VIA,
     # Readings taken during data entry that the user has still to confirm (or has).
-    "decisions": ["id", "batch", "question", "chosen_reading", "alternatives", "instructions",
+    "decisions": ["id", "batch", "question", "chosen_reading", "alternatives",
                   "status", "source_id", "page", "notes", "comments", "applied"],
 }
 DECISION_STATUS = {"open", "confirmed", "reverted"}
@@ -381,8 +381,12 @@ OPTIONAL_COLUMNS = {
     "phonemes": VIA + ["status"],
     "correspondences": ["system"] + VIA + CORR_EXTRA + ["parent_lect_id"],
     "notation_map": ["place", "manner", "voicing"] + VIA,
-    "decisions": ["instructions", "comments", "applied"],
+    "decisions": ["comments", "applied"],
 }
+# Columns the schema once had and has dropped. A CSV that still carries one loads: the column is ignored
+# (with a warning if it has text). decisions.instructions was never a column of the sheet and never
+# used; the user's answers are in comments (decision audit-unused-columns, 20 Dec 2026).
+LEGACY_COLUMNS = {"decisions": ["instructions"]}
 CANONICAL = "canonical"   # notation system that only spells the site's own symbols
 # A canonical notation_map row with phoneme and symbol both blank is the lect's
 # default: every phoneme of the lect without a canonical row of its own is

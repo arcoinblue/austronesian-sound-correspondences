@@ -294,7 +294,7 @@ A row whose phoneme is not in the lect's inventory is reported and not shown. (A
 
 ### `decisions.csv`
 
-A reading taken during data entry that the user has still to confirm: how a table was read, a classification chosen, a code corrected. One row per decision; rows of `correspondences` that depend on it name it in `decision`. The open ones are listed in `STATUS.md` and in the build's notes. To settle one, change its `status` in the sheet (and the rows, if the other reading wins), or write what should be done in `instructions`.
+A reading taken during data entry that the user has still to confirm: how a table was read, a classification chosen, a code corrected. One row per decision; rows of `correspondences` that depend on it name it in `decision`. The open ones are listed in `STATUS.md` and in the build's notes. To settle one, change its `status` in the sheet (and the rows, if the other reading wins), and write what should be done in `comments`.
 
 | column | required | values |
 |---|---|---|
@@ -303,11 +303,10 @@ A reading taken during data entry that the user has still to confirm: how a tabl
 | `question` | yes | what had to be decided |
 | `chosen_reading` | | what was entered |
 | `alternatives` | | the other reading(s) |
-| `instructions` | | optional: the user's answer or directions, in their words, for the next data-entry session to carry out |
 | `status` | yes | `open` · `confirmed` · `reverted` |
 | `source_id`, `page` | | where the question arises |
 | `notes` | | |
-| `comments` | | optional: the user's comments on the decision, free text; read by the next session with `instructions`, and shown beside open decisions in `STATUS.md` |
+| `comments` | | optional: the user's comments on the decision, free text; read by the next session, and shown beside open decisions in `STATUS.md` |
 | `applied` | | *optional last column (27 Nov 2026).* For a `reverted` decision: the date on which the reversal was carried out in the data (`2026-11-23`), with a word on what was done if that helps. Blank on a reverted decision means the work is still owed: the build warns, and `STATUS.md` lists it under *Reverted decisions not yet carried out*. |
 
 ---

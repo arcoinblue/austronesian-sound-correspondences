@@ -73,6 +73,8 @@ def load(data_dir: Path, rep: Report):
             raw = raw[1:]
         reader = csv.DictReader(raw.splitlines())
         header = reader.fieldnames or []
+        legacy = [c for c in LEGACY_COLUMNS.get(name, []) if c in header]
+        header = [c for c in header if c not in legacy]
         absent = [c for c in OPTIONAL_COLUMNS.get(name, []) if c not in header]
         if header != [c for c in cols if c not in absent]:
             missing = [c for c in cols if c not in header and c not in absent]
@@ -84,6 +86,9 @@ def load(data_dir: Path, rep: Report):
                 rep.warn(f"{name}.csv", "columns are in a different order from the documented schema")
         for i, row in enumerate(reader, start=2):
             row = {k: (v or "").strip() for k, v in row.items() if k is not None}
+            for c in legacy:
+                if row.pop(c, ""):
+                    rep.warn(f"{name}.csv:{i}", f"column '{c}' is no longer part of the table; its text is ignored")
             for c in absent:
                 row[c] = ""
             if not any(row.values()):

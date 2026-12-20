@@ -1029,12 +1029,15 @@ class TestV3Layout(unittest.TestCase):
         self.assertTrue(any("status 'maybe'" in e for e in bad.errors))
 
     def test_decisions_comments_column(self):
-        # The sheet has `comments` as its last column and no `instructions` column.
-        def m(d):
+        # The user's answers are in `comments`. A file that still has the dropped column `instructions`
+        # (decision audit-unused-columns, 20 Dec 2026) loads: the column is ignored, with a warning if it has text.
+        def m(d, legacy_text=""):
             p = d / "decisions.csv"
             rows = list(csv.reader(p.read_text(encoding="utf-8").splitlines()))
-            i = rows[0].index("instructions")
-            rows = [r[:i] + r[i + 1:] for r in rows]
+            self.assertNotIn("instructions", rows[0])
+            i = rows[0].index("alternatives") + 1
+            rows = [r[:i] + ["instructions" if n == 0 else (legacy_text if n == 1 else "")] + r[i:]
+                    for n, r in enumerate(rows)]
             rows[1][rows[0].index("comments")] = "Check p. 21 first."
             buf = io.StringIO()
             csv.writer(buf, lineterminator="\n").writerows(rows)
@@ -1052,6 +1055,17 @@ class TestV3Layout(unittest.TestCase):
             self.assertFalse(any("different order" in w for w in rep.warnings))
             self.assertEqual(D["decisions"]["example-merger"]["comments"], "Check p. 21 first.")
             self.assertIn("Check p. 21 first.", build.status_md(tables, D, rep))
+            self.assertNotIn("instructions", D["decisions"]["example-merger"])
+            self.assertFalse(any("no longer part of the table" in w for w in rep.warnings))
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            for f in FIXTURE.glob("*.csv"):
+                shutil.copy(f, d / f.name)
+            m(d, legacy_text="Do it.")
+            rep = build.Report()
+            build.load(d, rep)
+            self.assertFalse(rep.fatal)
+            self.assertTrue(any("'instructions' is no longer part of the table" in w for w in rep.warnings))
 
     def test_decisions_table_may_be_missing(self):
         rep = run(lambda d: [(d / "decisions.csv").unlink(),
