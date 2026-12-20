@@ -32,3 +32,13 @@ The decisions that need a source PDF, code, or a choice by the user are listed i
 only): Proto-Manggarai, Proto-Maderi-Praiwatana, the six Meto nodes, Proto-West Tetun and Proto-Manusela of Grimes &
 Edwards (2026) are earlier stages Pre-X (name, type, old name in `alt_names`, `clade` cleared). Glottocodes unchanged;
 the issues are in the decision's notes.
+
+## Third step: `apply3.py` (appends rows; no deletion)
+
+From the PDFs in `Downloads/austdic`, read on 20 December 2026:
+
+- `jackson1986-composition` (confirmed, 'add Mapian as a lect'): Mapian (`mapi1250`) under Proto-Chuukic with the 24
+  rows of the MAP row of Jackson (1986: 202-203, Table 1), read from the page images.
+- `audit-s1-not-entered` (reverted), first half: ten rows of Marck (2000) carry Walworth's (2014) objection and page
+  in their notes. Their status stays `sporadic`: `disputed` would stop the stated-unchanged retention of
+  Proto-Marquesic *a and Proto-Tahitic *u. Li's (1985) Table 2 is still owed.
