@@ -42,3 +42,21 @@ From the PDFs in `Downloads/austdic`, read on 20 December 2026:
 - `audit-s1-not-entered` (reverted), first half: ten rows of Marck (2000) carry Walworth's (2014) objection and page
   in their notes. Their status stays `sporadic`: `disputed` would stop the stated-unchanged retention of
   Proto-Marquesic *a and Proto-Tahitic *u. Li's (1985) Table 2 is still owed.
+
+## Fourth step: `apply4_adm.py` (Ross 1988, Table 36: the Admiralties)
+
+`ross1988-adm` (reverted: 'PEAd and PWAd as nodes') and `ross1988-adm-lects` (confirmed: 'accept St. Matthias group;
+state the Admiralty lects under either EAdm or WAdm within Adm'). Nothing is read again: the table is in
+`ross1988_2026_11_26b/ross1988_t36.py`.
+
+- New lects: `pwad` Proto-Western Admiralty (west2532), `pead` Proto-Eastern Admiralty (east2459), both under `padm`
+  with the rows of Ross's PWAd and PEAd lines (31 and 32 rows), and the group `st-matthias` (stma1240) for Mussau and
+  Tenis.
+- The 31 Admiralties varieties move under `pwad` or `pead`, and each cell is restated against the phoneme that the
+  PWAd or PEAd line has for that column and position (`WEST`, `EAST` in the script). Two columns that merge in the
+  intermediate stage give one row with both cells in `as_printed`.
+- A zero reflex of a phoneme that PWAd or PEAd has already lost is no longer a row (120 cells). A reflex where the
+  intermediate line has zero (medial *k > ʔ in six languages) or no value (POC *d; lenis *s in the east) stays
+  against Proto-Admiralty, named in `parent_lect_id` (28 rows).
+- 325 rows are deleted (archived in `data/migrations/decisions_2026_12_20_adm_removed.csv`), 303 appended, 104 changed
+  in place. Apply with `max_deletions` 325, `archive` empty, `allow_append` on.
