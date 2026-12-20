@@ -66,3 +66,19 @@ state the Admiralty lects under either EAdm or WAdm within Adm'). Nothing is rea
 `ross1988-mm-lects` (reverted): Notsi, Tabar, Lihir, Sursurunga, Tangga, Konomala, Minigir, Tolai, Label, Bilur, Kandas,
 Ramoaaina and Siar are listed under Proto-New Ireland (`tree_parent` pni; `parent_id` stays poc). PWAd *z gets a
 notation row that charts it as a voiced alveolar fricative.
+
+## Seventh step: `apply7_nws.py` (Ross 1988, Table 32: North-West Solomonic)
+
+`ross1988-nws` (reverted), with the user's comment on `ross1988-ppt` ('add all intermediate nodes unless
+contradictory'). The table is in `ross1988_2026_11_26b/ross1988_t32.py`; p. 221 was looked at again for the PYS line.
+
+- New lects: `pnwsol` Proto-North-West Solomonic (nort3225; `pns` and `pnws` are taken) under POc, listed under the
+  Meso-Melanesian linkage, and under it `pnn` Proto-Nehan-North Bougainville (neha1246), `pch` Proto-Choiseul
+  (choi1242), `pnge` Proto-New Georgia (newg1239), `pys` Proto-Ysabel (sant1458), each with the rows of Ross's line.
+- The 31 varieties are restated against the line printed above them; the Piva/Banoni and Mono-Alu/Torau languages
+  against PNS itself. One reflex stays composed from POC (Halia *mw > m: no PNS or PNN value).
+- PYS fortis '*s-; *-h-': the Ysabel languages have s in the fortis column and -h- in the lenis one, so their fortis
+  cells are stated against PYS *s and their lenis cells against *h. PYS *j from POC *y is kept apart from *j from
+  POC *j in the environment ('from POC *y'): Kia has zero for the first and z for the second.
+- 421 rows are deleted (archived in `data/migrations/decisions_2026_12_20_nws_removed.csv`), 305 appended, 431 changed
+  in place. Apply with `max_deletions` 421, `archive` empty, `allow_append` on.
