@@ -95,3 +95,16 @@ contradictory'). The table is in `ross1988_2026_11_26b/ross1988_t32.py`; p. 221 
 - Tables 28 and 29 print no line between PPT and the languages, so the other Papuan Tip rows are unchanged.
 - 114 rows are deleted (archived in `data/migrations/decisions_2026_12_20_pcp_removed.csv`), 87 appended, 346 changed
   in place. Apply with `max_deletions` 114, `archive` empty, `allow_append` on.
+
+## Ninth step: `ross_nodes.py` and `apply9_sch.py` (Ross 1988, Table 21: the Schouten chain)
+
+`ross1988-composition` (reverted: 'add intermediate nodes as well'), first of the North New Guinea tables. `ross_nodes.py`
+is the method of the earlier steps as a library (class `Restate`), for Tables 22-27.
+
+- New lect `psch` Proto-Schouten (scho1242) under POc, listed under the North New Guinea linkage, with the 34 rows of
+  Ross's PSCH line. PSCH *pw, which has no POC source, is a manual-add phoneme, and its column, left out so far, is
+  entered; PSCH *z (lenis *s) is charted as a fricative by an override row.
+- The thirteen languages are restated against PSCH (489 reflexes). Lenis *p is PSCH *v, but *w before *o and zero
+  before *u (and *i medially): a cell's condition decides which (`vowel` in the column spec).
+- 176 rows are deleted (archived in `data/migrations/decisions_2026_12_20_sch_removed.csv`), 176 appended, 321 changed
+  in place. Apply with `max_deletions` 176, `archive` empty, `allow_append` on.
