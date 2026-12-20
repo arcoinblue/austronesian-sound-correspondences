@@ -111,7 +111,7 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
 
 ## Tenth step: `apply10_ngero.py` (Ross 1988, Table 26: the Ngero family)
 
-- New lects `pngv` Proto-Ngero-Vitiaz (nger1241; Ross's PNg/Vitiaz, 'POC/PVZ' in Table 27) under POc, listed under
+- New lects `pngv` Proto-Ngero-Vitiaz (nger1241; Ross's PNg/Vitiaz) under POc, listed under
   the North New Guinea linkage, and `png` Proto-Ngero (nger1240) under it. PNg/Vitiaz has the POC consonants with
   their grades; PNg has the rows of Ross's PNg line.
 - The eight Ngero varieties are restated against PNg. For *pw, *bw and *mw Ross prints no PNg value (for *bw he
@@ -119,3 +119,16 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
   column is entered for the first time.
 - 172 rows are deleted (archived in `data/migrations/decisions_2026_12_20_ngero_removed.csv`), 162 appended, 151
   changed in place. Apply with `max_deletions` 172, `archive` empty, `allow_append` on.
+
+## Eleventh step: `apply11_vitiaz.py` (Ross 1988, Table 27: the Vitiaz linkage)
+
+- New lects under `pngv`: `pvz` Proto-Vitiaz (viti1243; Ross's PVZ line, which has one *r for POC *r and *R where
+  Table 26's PNg/Vitiaz keeps them apart), and under it `pswnb` Proto-South-West New Britain (PSB, sout2874), `pap`
+  Proto-Arawe-Pasismanua (PAP, araw1269; rows against PVZ as tabulated, listed under `pswnb`), `pmgn` Proto-Mengen
+  (PMGN, meng1266) and `pbel` Proto-Bel (PBEL, bell1262). `pngv`'s note and alternative names are corrected.
+- The 37 varieties are restated against their line; the eleven 'residual Vitiaz' languages hang from `pvz`. Six
+  reflexes with no value on the group's line are stated against PVZ (`parent_lect_id` pvz). The copies of the *k cells
+  that stood for *q in the PSB, PAP, PMGN and PBEL languages are replaced by the merger rows of those lines.
+- Mangap's 78 rows from Bugenhagen (1994) name POC in `parent_lect_id` (decision bugenhagen1994-mangap is next).
+- 539 rows are deleted (archived in `data/migrations/decisions_2026_12_20_vitiaz_removed.csv`), 349 appended, 709
+  changed in place. Apply with `max_deletions` 539, `archive` empty, `allow_append` on.
