@@ -132,3 +132,15 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
 - Mangap's 78 rows from Bugenhagen (1994) name POC in `parent_lect_id` (decision bugenhagen1994-mangap is next).
 - 539 rows are deleted (archived in `data/migrations/decisions_2026_12_20_vitiaz_removed.csv`), 349 appended, 709
   changed in place. Apply with `max_deletions` 539, `archive` empty, `allow_append` on.
+
+## Twelfth step: `apply12_hg.py` (Ross 1988, Tables 22 and 23: Huon Gulf, first part)
+
+- New lects `phg` Proto-Huon Gulf (huon1245) under POc, listed under the North New Guinea linkage; `pnhg`
+  Proto-North Huon Gulf (nort2858) and `pmk` Proto-Markham (mark1257) under it. The PHG line is Table 22's, with *ñ,
+  final *-r and final *-k from *-q added from Table 23; PHG *c (no POC source) is a manual-add phoneme.
+- Numbami is restated against PHG, Yabem, Bukawa and Kela against PNHG, the fifteen languages of Table 23 against PMK.
+  A PNHG value that holds word-finally only (*-ʔ, *-ŋ) is the parent of a reflex only when the cell prints a final
+  reflex (`adapt`). Five PMK columns with no POC source are entered for the first time, read from the page image.
+- Labu's 13 rows of Holzknecht (1994) name POC in `parent_lect_id` (decision holzknecht1994-labu is still owed).
+- 559 rows are deleted (archived in `data/migrations/decisions_2026_12_20_hg_removed.csv`), 501 appended, 273 changed
+  in place. Apply with `max_deletions` 559, `archive` empty, `allow_append` on.
