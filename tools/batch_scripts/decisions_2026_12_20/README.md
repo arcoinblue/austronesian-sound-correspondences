@@ -1,0 +1,27 @@
+# Decisions of 19-20 December 2026: the part that needs no source
+
+The user settled every open decision in the `decisions` tab on 19-20 December 2026 (55 on the first two
+syncs, the last 33 by 20:15 KST on the 20th). `apply.py` carries out the ones that can be done from the
+tables alone and edits a copy of them (row numbers kept):
+
+    python3 tools/batch_scripts/decisions_2026_12_20/apply.py cldf /tmp/out   # then copy /tmp/out/*.csv to cldf/
+
+They reach the sheet through **Actions → Apply a migration to the sheet** (`allow_append` on, `archive`
+`data/migrations/decisions_2026_12_20_removed.csv`, `max_deletions` as the dry run prints; dry run first).
+
+| Decision | What was done |
+|---|---|
+| `bender2016-ipa`, `roddy2007-symbols`, `vandenberg2014-symbols`, `mayer2025-woleaian`, `chung2020-chamorro`, `dougherty2024-vowels` (confirmed) | The 208 cells of `eight_sources_2026_11_25/sheet_edits.py`, held since 25 November: Marshallese, Satawalese and Sonsorolese rows respelled to the sourced inventories, orthography notes, Woleaian and Chamorro notes. Chamorro b and d keep their borrowed status (the user's comment). |
+| `jensen1977-vowels` (confirmed, comment) | Yapese ä, ae = a, aː (were æ, æː). |
+| `sakiyama1982-symbols` (confirmed, comment) | Nguluwan ä, ää = a, aː (were ɐ, ɐː). |
+| `goodenoughsugita1980-symbols` (reverted, 'keep the retroflex affricate') | Chuukese w, pw, mw = β̞, pˠ, mˠ; ch stays ʈ͡ʂ. |
+| `ellis2012-symbols` (confirmed, comment) | Carolinian ʈ͡ʂː: a note and a realisation row for the palatalization. |
+| `jacksonmarck1991-dialects` (reverted) | Tanapag is a language; Glottocode kept. |
+| `tryon2010-santo` (reverted) | Group Santo under Northern Vanuatu. |
+| `mills1975-lects` (reverted) | Mills's Mass. is Massenrempulu, `maiw1250` (Glottolog's Maiwa); the lect `duri1242` is renamed. |
+| `goodenough1995-l` (reverted) | PMc *L is in the main inventory, status dubious. |
+| `jackson1986-nauruan` (reverted) | Jackson's 30 Nauruan rows are deleted; Table 4 is a note of Nauruan. |
+| `shibata2020-dialects` (confirmed, 'as inheritance') | 75 retention rows deleted; the five Bunun dialects are stated-unchanged from Shibata (2020). Takibakha *a, *i, *u stay rows (it has e and o beside them). |
+| `adelaar2013-classification` (reverted) | Six groups after Glottolog 5.4 under Proto-Malagasy. |
+
+The decisions that need a source PDF, code, or a choice by the user are listed in the handoff of 20 December 2026.
