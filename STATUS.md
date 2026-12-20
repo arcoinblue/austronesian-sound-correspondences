@@ -9,20 +9,20 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1451 | 365 dialect, 44 earlier-stage, 23 group, 734 language, 9 linkage, 276 proto-language |
+| lects | 1452 | 365 dialect, 44 earlier-stage, 23 group, 735 language, 9 linkage, 276 proto-language |
 | phonemes | 5605 |  |
-| correspondences | 26125 | plus 13567 implied and 3485 stated retentions generated from lects.inherit |
+| correspondences | 26149 | plus 13567 implied and 3485 stated retentions generated from lects.inherit |
 | notation_map | 613 |  |
 | allophones | 1419 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 473, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 39, empty 69, reverse-generated 1126, sourced 217.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 894 groups.
+Lects by `inherit`: (blank) 474, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
+Inventories: edited 39, empty 69, reverse-generated 1127, sourced 217.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 895 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 499 warning(s), 3878 note(s).
+`build.py --check`: 0 error(s), 499 warning(s), 3884 note(s).
 
 | Warnings | Count |
 |---|---|
