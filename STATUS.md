@@ -9,20 +9,20 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1475 | 365 dialect, 44 earlier-stage, 24 group, 735 language, 9 linkage, 298 proto-language |
-| phonemes | 5615 |  |
-| correspondences | 25913 | plus 13292 implied and 3485 stated retentions generated from lects.inherit |
-| notation_map | 635 |  |
+| lects | 1478 | 365 dialect, 44 earlier-stage, 26 group, 735 language, 9 linkage, 299 proto-language |
+| phonemes | 5620 |  |
+| correspondences | 25913 | plus 13322 implied and 3485 stated retentions generated from lects.inherit |
+| notation_map | 636 |  |
 | allophones | 1419 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 497, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 45, empty 70, reverse-generated 1143, sourced 217.
+Lects by `inherit`: (blank) 499, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
+Inventories: edited 46, empty 72, reverse-generated 1143, sourced 217.
 Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 496 warning(s), 3394 note(s).
+`build.py --check`: 0 error(s), 495 warning(s), 3388 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 98 |
 | a reflex is not in the lect's sourced inventory | 79 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 30 |
+| a reverted decision is not marked as carried out … | 29 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
@@ -67,7 +67,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `adelaar1992-pm` | How are Adelaar's (1992) Proto-Malayic innovations entered? | Wait for Adelaar (1992) itself; enter the 1994a PML column as a separate set of rows. |
 | `adelaar2012-pseb` | How are Adelaar's (2012) Proto-South East Barito and Proto-Malagasy placed, and his PAN etyma entered? | Move Ma'anyan (and Samihim, Dusun Witu) under PSEB, restating Smith's rows; or list Ma'anyan as a proposed daughter of PSEB through alt_parents; enter Proto-Ea… |
 | `adelaar2012-dialects` | Which Malagasy varieties are entered, and with which Glottocodes? | A separate Old South Betsimisaraka (Flacourt) lect; Betsileo, Antaisaka and Tanala as dialects of Plateau Malagasy and Tesaka; Glottolog's Malagasic subgroups … |
-| `holzknecht1994-labu` | How are Holzknecht's (1994) Markham and Lower-Markham innovations entered? | Add Markham and Lower Markham as groups (Glottolog mark1257, lowe1411) under POC; or compose the innovations onto every Markham language.; accept Holzknecht's … |
 | `reid1994-negritos` | Where do Reid's (1994) Alta and Arta go, and against what are their reflexes stated? | Put the Alta languages under a Meso-Cordilleran node (Glottolog meso1254), as Reid's (1994: 452) genetic argument suggests.; wait for Himes' Meso-Cordilleran |
 | `song2025-ch7` | Song (2025) chapter 7 (Tables 7.1-7.8) gives the evidence for Toda-Truku, Toda and Truku as changes of Proto-Toda-Truku, Proto-Toda and Proto-Truku. How are th… | Make Toda-Truku, Toda and Truku proto-languages (Song writes PTo-TR and PTR forms) and state these changes once on each. |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Enter the Manggarai (*ay > a/i, *aw > o, *uy > i) and Lamaholot (*ay > a/e, *aw > a/o, *uy > i) rows of Smith (2025) Table 7 on Proto-Manggarai and Proto-Lamah… |

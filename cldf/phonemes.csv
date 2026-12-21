@@ -5614,3 +5614,8 @@ pbuang,k,k,C,velar,plosive,voiceless,,manual-add,ross1988,141-143,"Ross's Proto 
 pbuang,ɡ,g,C,velar,plosive,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *g (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
 pbuang,ɡʷ,gw,C,velar,plosive,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *gw (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
 pbuang,ŋʷ,ŋw,C,velar,nasal,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *ŋw (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
+pmk,i,i,V,front,close,,unrounded,manual-add,holzknecht1994,365,"Holzknecht (1994: 365): 'Proto-Markham had five vowels, *i, *e, *a, *o, *u'. Ross (1988) tabulates the consonants only.",,,,,
+pmk,e,e,V,front,close-mid,,unrounded,manual-add,holzknecht1994,365,"Holzknecht (1994: 365): 'Proto-Markham had five vowels, *i, *e, *a, *o, *u'. Ross (1988) tabulates the consonants only.",,,,,
+pmk,a,a,V,central,open,,unrounded,manual-add,holzknecht1994,365,"Holzknecht (1994: 365): 'Proto-Markham had five vowels, *i, *e, *a, *o, *u'. Ross (1988) tabulates the consonants only.",,,,,
+pmk,o,o,V,back,close-mid,,rounded,manual-add,holzknecht1994,365,"Holzknecht (1994: 365): 'Proto-Markham had five vowels, *i, *e, *a, *o, *u'. Ross (1988) tabulates the consonants only.",,,,,
+pmk,u,u,V,back,close,,rounded,manual-add,holzknecht1994,365,"Holzknecht (1994: 365): 'Proto-Markham had five vowels, *i, *e, *a, *o, *u'. Ross (1988) tabulates the consonants only.",,,,,
