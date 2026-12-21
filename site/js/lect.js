@@ -83,7 +83,14 @@ function pageNode(L) {
   const n = LECTS[L];
   const members = INDEX.lects.filter(l => treeParent(l) === L).sort((a, b) => (a.o ?? 0) - (b.o ?? 0));
   const up = treeParent(n);
-  const kind = { group: "subgroup with no proto-language entered", linkage: "linkage" }[n.type] || n.type;
+  // A grouping that only another classification proposes (lects.alt_parents names it): its
+  // members hang elsewhere in the tree and are listed here as proposed.
+  const proposed = INDEX.lects.flatMap(l => (l.alt_parents || []).filter(a => a.parent_id === L).map(a => ({ l, source_id: a.source_id })))
+    .sort((a, b) => (a.l.o ?? 0) - (b.l.o ?? 0));
+  const altNode = !members.length && proposed.length > 0;
+  const by = [...new Set(proposed.map(a => a.source_id))].map(s => srcLink(s)).join(", ");
+  const kind = altNode ? "proposed grouping"
+    : { group: "subgroup with no proto-language entered", linkage: "linkage" }[n.type] || n.type;
   app.innerHTML = `
     <div class="crumb"><a href="#/lects/">Lects</a>${ancestorsOf(L).map(a => " › " + lectLink(a)).join("")}</div>
     <h1>${esc(n.name)}</h1>
@@ -93,9 +100,12 @@ function pageNode(L) {
       ${n.glottocode ? `<dt>Glottocode</dt><dd><a href="https://glottolog.org/resource/languoid/id/${esc(n.glottocode)}" target="_blank" rel="noopener">${esc(n.glottocode)}</a></dd>` : ""}
       ${up ? `<dt>Listed under</dt><dd>${lectLink(up)}</dd>` : ""}
     </dl>
-    <p class="lede">${esc(n.name)} has no data of its own; it is on its members.</p>
-    <h2>Members</h2>
-    ${members.length ? `<ul>${members.map(m => `<li>${lectLink(m.id)} <span class="muted">${esc(m.type)}</span></li>`).join("")}</ul>` : `<p class="muted">None entered.</p>`}
+    <p class="lede">${altNode ? `${esc(n.name)} is a grouping proposed by ${by}. The tree has its members elsewhere; the data is on them.`
+      : `${esc(n.name)} has no data of its own; it is on its members.`}</p>
+    ${altNode ? "" : `<h2>Members</h2>
+    ${members.length ? `<ul>${members.map(m => `<li>${lectLink(m.id)} <span class="muted">${esc(m.type)}</span></li>`).join("")}</ul>` : `<p class="muted">None entered.</p>`}`}
+    ${proposed.length ? `<h2>Proposed members</h2>
+    <ul>${proposed.map(a => `<li>${lectLink(a.l.id)} <span class="muted">${esc(a.l.type)}; in the tree under ${lectLink(treeParent(a.l) || a.l.parent_id)} (${srcLink(a.source_id)})</span></li>`).join("")}</ul>` : ""}
     <p><a href="#/lects/?q=${encodeURIComponent(n.name)}">Show in the lect list</a></p>`;
 }
 

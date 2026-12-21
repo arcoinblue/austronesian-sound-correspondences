@@ -1395,3 +1395,25 @@ class TestTreeOrder(unittest.TestCase):
         self.assertNotIn("proposed daughter", js)
         self.assertIn("isAlt(x) - isAlt(y) || (x.o ?? 1e9) - (y.o ?? 1e9)", js)
         self.assertIn('id="showalt"', js)
+
+
+class TestAltGroupNode(unittest.TestCase):
+    def test_group_as_alternative_node(self):
+        """A group that only another classification proposes is named in alt_parents (21 Dec 2026):
+        Mills's (1975) Toraja beside the groups of Grimes & Grimes (1987), decision grimes1987-tree."""
+        cols = build.TABLES["lects"]
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator="").writerow(
+            [dict(id="altgrp", name="Proposed Group", type="group", parent_id="pxb").get(c, "") for c in cols])
+        base = [append("lects.csv", buf.getvalue()),
+                set_cells("lects.csv", "id", "samp1234", alt_parents="altgrp:example2026")]
+        rep, D = run(lambda d: [m(d) for m in base], derived=True)
+        self.assertEqual(rep.errors, [])
+        self.assertFalse(any("group with no members" in w for w in rep.warnings), rep.warnings)
+        self.assertEqual(D["lects"]["samp1234"]["alt_parent_list"], [{"parent_id": "altgrp", "source_id": "example2026"}])
+        # without a member of either kind the group is still warned about
+        rep = run(append("lects.csv", buf.getvalue()))
+        self.assertTrue(any("group with no members" in w for w in rep.warnings))
+        # an attested lect is still refused
+        rep = run(set_cells("lects.csv", "id", "samp1234", alt_parents="exam1234:example2026"))
+        self.assertTrue(any("must be reconstructed, a group or a linkage" in e for e in rep.errors), rep.errors)
