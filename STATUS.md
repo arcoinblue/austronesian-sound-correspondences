@@ -11,7 +11,7 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | sources | 336 |  |
 | lects | 1505 | 368 dialect, 44 earlier-stage, 33 group, 747 language, 9 linkage, 304 proto-language |
 | phonemes | 5621 |  |
-| correspondences | 25994 | plus 13750 implied and 3452 stated retentions generated from lects.inherit |
+| correspondences | 26002 | plus 13750 implied and 3452 stated retentions generated from lects.inherit |
 | notation_map | 649 |  |
 | allophones | 1424 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
@@ -22,7 +22,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 ## Checks
 
-`build.py --check`: 0 error(s), 477 warning(s), 3399 note(s).
+`build.py --check`: 0 error(s), 476 warning(s), 3399 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -31,7 +31,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a reflex is not in the lect's sourced inventory | 74 |
 | a source is never cited | 72 |
 | no page number for the citation | 26 |
-| a reverted decision is not marked as carried out … | 15 |
+| a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
@@ -59,7 +59,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Enter the Manggarai (*ay > a/i, *aw > o, *uy > i) and Lamaholot (*ay > a/e, *aw > a/o, *uy > i) rows of Smith (2025) Table 7 on Proto-Manggarai and Proto-Lamah… |
 | `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Enter the lexical irregularities as sporadic rows: Lin's PAN *d > PAS *t in *duSa, *qaRidaŋ, *kudəm and *d > *k in *dapa, *dəRuŋ (pp. 147-150), and his harmony… |
 | `audit-s1-not-entered` | Gap audit of 26 November 2026, §1: Walworth (2014) and Li (1985) have no rows. Are their tables entered? | Mark Marck's rows that Walworth questions as disputed, with her page. Enter Li's (1985) Table 2 for the dialects that are lects, from enlarged page images. |
-| `thurgood1999-table58` | Thurgood (1999), second pass (the rime tables 56, 58, 62, 71, 82-88, Haroi register, Tsat tones): what is entered? | 1. Table 56 (*-i-, p. 120) has no Proto-Chamic column: its rows are, by their order and reflexes, *-ih, *-im, *-iʔ, *-it, *-il, *-in, *-iŋ, *-ip. If that readi… |
 | `thurgood1999-rimes` | Thurgood (1999), second pass, second part: what is entered from the rime tables 62, 71 and 82-88, and how are the short and long vowels of Rade, Jarai and Cham… | 1. Write the breve (ă, IPA extra-short) or write the unmarked vowel of Rade, Jarai and Cham as long (a:) where the language has the contrast; either would also… |
 | `thurgood1999-haroi` | Thurgood (1999), chapter 8, Haroi vowels and restructured register (pp. 197-209): what is entered? | 1. Enter the Haroi vowel inventory of Tables 128-129 (p. 198: eleven simple vowels i ɨ u, ɪ ʊ, e ə o, ɛ ɔ, a; seventeen diphthongs and triphthongs ia iau ɨi ɨa… |
 | `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
