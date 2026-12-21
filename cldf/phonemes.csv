@@ -5610,3 +5610,7 @@ psch,z,z,C,alveolar,fricative,voiced,,override,ross1988,126-128,"Ross's PSCH *z 
 pngv,pʷ,pw,C,bilabial,plosive,voiceless,,manual-add,ross1988,166,"Ross's PNg/Vitiaz *pw (Tables 26-27), for which he prints no POC source; the daughters' rows need it.",,,,,
 png,z,z,C,alveolar,fricative,voiced,,override,ross1988,165-166,"Ross's PNg *z is the lenis grade of POC *s, and the reflex of *j (Table 26); he does not describe it, and it is charted as the voiced counterpart of *s, not as the palatal affricate that z is in the PAn orthography.",,,,,
 phg,c,c,C,palatal,plosive,voiceless,,manual-add,ross1988,136-142,"Ross's PHG *c (Table 22 *-c, Tables 23 and 24 *c), for which he prints no POC source; the daughters' rows need it. Charted like POC *c.",,,,,
+pbuang,k,k,C,velar,plosive,voiceless,,manual-add,ross1988,141-143,"Ross's Proto Buang *k (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
+pbuang,ɡ,g,C,velar,plosive,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *g (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
+pbuang,ɡʷ,gw,C,velar,plosive,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *gw (Table 24), for which he prints no source; the daughters' rows need it.",,,,,
+pbuang,ŋʷ,ŋw,C,velar,nasal,voiced,,manual-add,ross1988,141-143,"Ross's Proto Buang *ŋw (Table 24), for which he prints no source; the daughters' rows need it.",,,,,

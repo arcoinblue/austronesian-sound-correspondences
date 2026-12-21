@@ -154,3 +154,14 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
   columns were never entered; it needs its own careful reading.
 - 71 rows are deleted (archived in `data/migrations/decisions_2026_12_20_shg_removed.csv`), 99 appended, 22 changed in
   place. Apply with `max_deletions` 71, `archive` empty, `allow_append` on.
+
+## Fourteenth step: `apply14_buang.py` (Ross 1988, Table 24 pp. 140-143 and Table 25: Proto Buang)
+
+- New lect `pbuang` Proto-Buang (buan1245) under `phbu`, 36 rows; the twelve Buang varieties are restated against it.
+- Thirteen columns are entered for the first time, read from 150-260 dpi crops: Proto Buang *k-, *-k-, *-k, *ɣ, *g,
+  *gw, *s, *j (pp. 141-142) and the five columns of p. 143, where Table 24 ends (the 24 November transcription
+  stopped at p. 142). Kaiwa, Hote, PSHG and PHBU get their *ŋ and *ñ rows from p. 143.
+- The readings of the merger lines are in the script's docstring and in the row notes. ŋ̄ is entered as ɴ (ḡ was ɢ).
+- `ross1988-composition` is marked applied.
+- 490 rows are deleted (archived in `data/migrations/decisions_2026_12_20_buang_removed.csv`), 649 appended. Apply
+  with `max_deletions` 490, `archive` empty, `allow_append` on.
