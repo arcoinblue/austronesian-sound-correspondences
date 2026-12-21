@@ -165,3 +165,14 @@ is the method of the earlier steps as a library (class `Restate`), for Tables 22
 - `ross1988-composition` is marked applied.
 - 490 rows are deleted (archived in `data/migrations/decisions_2026_12_20_buang_removed.csv`), 649 appended. Apply
   with `max_deletions` 490, `archive` empty, `allow_append` on.
+
+## Fifteenth step: `apply15_labu_mangap.py` (decisions holzknecht1994-labu and bugenhagen1994-mangap)
+
+- Holzknecht (1994): groups `upper-markham` (uppe1423) and `watut` (watu1246) and the node `plmk` Proto-Lower Markham
+  (lowe1411; 5 rows from §5.1, `inherit` assumed-unchanged) under `pmk`. The Markham lects keep `parent_id` pmk and
+  take their subgroup as `tree_parent`. Labu's 13 rows composed from POC become 11 rows against Proto-Markham and one
+  loan row against Bukawa (`parent_lect_id` buga1250). `pmk` gets Holzknecht's five vowels (manual-add).
+- Bugenhagen (1994): 50 of Mangap's rows are stated against Proto-Vitiaz, 3 rows of POC *R and *ñ are merged into
+  those of PVZ *r and *n, and 25 stay against POC (*d and *dr, *c, the vowels).
+- 16 rows are deleted (13 archived in `data/migrations/decisions_2026_12_20_labu_removed.csv`), 16 appended. Apply
+  with `max_deletions` 16, `archive` empty, `allow_append` on.
