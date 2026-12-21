@@ -9,29 +9,29 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1478 | 365 dialect, 44 earlier-stage, 26 group, 735 language, 9 linkage, 299 proto-language |
+| lects | 1480 | 365 dialect, 44 earlier-stage, 26 group, 736 language, 9 linkage, 300 proto-language |
 | phonemes | 5620 |  |
-| correspondences | 25913 | plus 13322 implied and 3485 stated retentions generated from lects.inherit |
-| notation_map | 636 |  |
-| allophones | 1419 |  |
+| correspondences | 25979 | plus 13359 implied and 3476 stated retentions generated from lects.inherit |
+| notation_map | 637 |  |
+| allophones | 1423 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 499, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 46, empty 72, reverse-generated 1143, sourced 217.
+Lects by `inherit`: (blank) 499, assumed-unchanged 656, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 252.
+Inventories: edited 46, empty 72, reverse-generated 1145, sourced 217.
 Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 495 warning(s), 3388 note(s).
+`build.py --check`: 0 error(s), 488 warning(s), 3400 note(s).
 
 | Warnings | Count |
 |---|---|
 | no glottocode | 180 |
 | a work cited in notes has no sources row | 98 |
-| a reflex is not in the lect's sourced inventory | 79 |
+| a reflex is not in the lect's sourced inventory | 78 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 29 |
 | no page number for the citation | 26 |
+| a reverted decision is not marked as carried out … | 23 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
@@ -49,11 +49,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 
 | id | Question | To do (the alternative, and the comments) |
 |---|---|---|
-| `landdayak-tables` | Land Dayak Tables 50-51 (pp. 141-142). | enter Table 51 with '/' read as 'or'; add a Bidayuh (super)lect (bida1240); follow Table 51 and add notes from Table 52; keep the rest |
-| `malayic-glottal` | Malayic cells such as 'aʔ; a', 'u; (uʔ)', 'r; ʔ' (Tables 59-60): Smith ties final glottal stops to particular lexemes (Figures 60-61, p. 196). | aʔ as the regular reflex of *-a, as Table 60 lists it first |
-| `malayic-phonetic` | Table 60 prints some vowels phonetically: Seberuang ow, ey; Iban ʊu̯, ɪi̯, ʊə̯, ɪə̯; Mualang oə̯, ɛə̯. The text calls these allophonic (pp. 185-186: /kutu/ [ku… | the printed phonetic forms |
-| `malayic-r` | Malayic *R: Tables 59 prints ɣ (Keninjal, Seberuang, Mualang) and ɹˠ (Seberuang, final), but Figure 56 (p. 185) gives these as phonetic values of /r/. | ɣ as printed |
-| `kayanic-held` | Kayanic and Kayan-Murik-Merap: intermediate stages above the microgroups Kayan, Murik-Merap and Segai-Modang. | enter Proto-Kayanic and Proto-Kayan-Murik-Merap as nodes |
 | `barlowross2025-tree` | Barlow & Ross (2025) propose Proto-Tomoip-New Ireland, with Tomoip and Proto-New Ireland as coordinate branches; Ross (1988) derived Tomoip from New Ireland. A… | Add Proto-Tomoip-New Ireland (and Proto-New Ireland) under POc with the split rows of Tables 4-5, and Tomoip under it. |
 | `bril2020-pnnc` | Bril (2020) gives the reflexes with an intermediate Proto-North New Caledonian (PNNC, after Ozanne-Rivierre 1995), where PNC *k > *c, *q > *k, *ṯ > *t (Ext. no… | Add PNNC under PNC with the four changes of Tableau 7 and move the northern lects under it; add Paimboa Zuanga (gon) as a lect with the pa-bo rows. |
 | `bril2020-vowels` | Bril's vowel and diphthong correspondences (Tableaux 1-3: *u > i, e; *ai > e, ɛ, ɨ, i; *au, *ua, *ia > ɔ in Zuanga-Yuanga): enter them? | Give PNC its POc vowels (inherit) and enter Tableaux 1-2 as rows. |
@@ -77,7 +72,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `thurgood1999-haroi` | Thurgood (1999), chapter 8, Haroi vowels and restructured register (pp. 197-209): what is entered? | 1. Enter the Haroi vowel inventory of Tables 128-129 (p. 198: eleven simple vowels i ɨ u, ɪ ʊ, e ə o, ɛ ɔ, a; seventeen diphthongs and triphthongs ia iau ɨi ɨa… |
 | `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
 | `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Enter the rows with the tone in the note, as the alternative of rivierre1993-tones (which the user reverted, so that alternative stands there; its rows are not… |
-| `audit-unused-columns` | Three columns have never been used: lects.competes_with, allophones.system and decisions.instructions (which is not a column of this tab; the answers are writt… | Drop instructions from the schema and the documentation; keep competes_with and allophones.system for the cases they were made for. |
 
 <!-- END GENERATED -->
 
