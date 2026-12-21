@@ -642,9 +642,6 @@
             "datatype": "string"
           },
           {
-            "name": "instructions"
-          },
-          {
             "name": "status",
             "datatype": "string"
           },

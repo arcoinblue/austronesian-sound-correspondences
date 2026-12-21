@@ -71,7 +71,7 @@ def read_raw(data_dir):
                     # TRUE is the old assumed-unchanged; a value already in the new vocabulary
                     # (a lect added after the migration) is kept as it is.
                     r[i] = "assumed-unchanged" if v.upper() in ("TRUE", "YES") else (v if v in build.INHERIT else "")
-        unknown = [c for c in header if c not in cols]
+        unknown = [c for c in header if c not in cols and c not in build.LEGACY_COLUMNS.get(name, [])]
         if unknown:
             sys.exit(f"{name}.csv: unknown column(s) {unknown}")
         out[name] = [{c: dict(zip(header, r)).get(c, "") for c in cols} for r in rows[1:]]

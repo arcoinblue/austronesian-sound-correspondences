@@ -74,6 +74,9 @@ def read_records(path):
     if not path.exists() and path.stem in build.OPTIONAL_TABLES:
         return list(build.TABLES[path.stem]), []
     rows = list(csv.reader(io.StringIO(path.read_text(encoding="utf-8"))))
+    drop = [i for i, c in enumerate(rows[0]) if c in build.LEGACY_COLUMNS.get(path.stem, [])]
+    if drop:   # a column the schema has dropped (decisions.instructions)
+        rows = [[v for i, v in enumerate(r) if i not in drop] for r in rows]
     return rows[0], rows[1:]
 
 

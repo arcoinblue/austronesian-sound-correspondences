@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,11 +149,29 @@ class TestSheetApply(unittest.TestCase):
                              self.cldf, allow_append=True)
 
     def test_blank_optional_column_missing_in_the_middle_is_left_out(self):
+        # No table has such a column since decisions.instructions was dropped (20 Dec 2026); the rule is kept
+        # for the next one, and tried here with a column added to the schema for the test.
+        cols = build.TABLES["decisions"]
+        i = cols.index("alternatives") + 1
+        with mock.patch.dict(build.TABLES, {"decisions": cols[:i] + ["extra"] + cols[i:]}), \
+                mock.patch.dict(build.OPTIONAL_COLUMNS, {"decisions": ["extra"] + build.OPTIONAL_COLUMNS["decisions"]}):
+            sheet = {t: grid(self.cldf / f"{t}.csv") for t in build.TABLES}
+            g = sheet["decisions"]
+            with open(self.cldf / "decisions.csv", "w", newline="", encoding="utf-8") as f:
+                csv.writer(f, lineterminator="\n").writerows(
+                    [r[:i] + ["extra" if n == 0 else ""] + r[i:] for n, r in enumerate(g)])
+            plans = sheet_apply.plan(sheet, self.cldf)
+            self.assertNotIn("extra", plans["decisions"]["header"])
+            self.assertFalse(plans["decisions"]["header_change"] or plans["decisions"]["updates"])
+
+    def test_dropped_column_in_the_tables_is_ignored(self):
+        # cldf/decisions.csv written before 20 Dec 2026 still has `instructions`; the sheet never had it.
         sheet = {t: grid(self.cldf / f"{t}.csv") for t in build.TABLES}
         g = sheet["decisions"]
-        i = g[0].index("instructions")
-        self.assertTrue(all(not r[i] for r in g[1:]))
-        sheet["decisions"] = [r[:i] + r[i + 1:] for r in g]
+        i = g[0].index("alternatives") + 1
+        with open(self.cldf / "decisions.csv", "w", newline="", encoding="utf-8") as f:
+            csv.writer(f, lineterminator="\n").writerows(
+                [r[:i] + ["instructions" if n == 0 else ""] + r[i:] for n, r in enumerate(g)])
         plans = sheet_apply.plan(sheet, self.cldf)
         self.assertNotIn("instructions", plans["decisions"]["header"])
         self.assertFalse(plans["decisions"]["header_change"] or plans["decisions"]["updates"])
