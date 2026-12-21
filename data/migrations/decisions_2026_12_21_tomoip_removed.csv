@@ -1,0 +1,5 @@
+id,child_lect_id,parent_phoneme,child_phoneme,environment,status,blank_type,evidence_count,source_id,page,notes,system,via_source_id,via_page,via_note,conditioning,evidence_total,derivation,variety,stratum,lexical_scope,examples,source_form,as_printed,locator,decision,parent_lect_id
+tomo-br25-43,tomo1244,q,k,fortis (unlenited),regular,,,barlowross2025,351-352,"*k, *kʷ and *q merged, then split into k and the lenis h (p. 349). *q merged with *k (Table 3).",,,,,stated,,,,,,,,*q > (merged with *k),Table 3,,
+tomo-br25-44,tomo1244,q,h,"#_, V_V, lenis",regular,,,barlowross2025,351-352,"Lenis reflex, initial and medial (printed h-h-Ø). *q merged with *k (Table 3).",,,,,stated,,,,,,,,*q > (merged with *k),Table 3,,
+tomo-br25-45,tomo1244,q,∅,"_#, lenis",regular,,,barlowross2025,351-352,"Lenis reflex, final (printed h-h-Ø). *q merged with *k (Table 3).",,,,,stated,,,,,,,,*q > (merged with *k),Table 3,,
+tomo-br25-50,tomo1244,q,∅,_#,regular,,,barlowross2025,330,"Final consonant deletion, the earliest change after POc (§3.1); a Tomoip form that keeps a POc final consonant is a loan (p. 330).",,,,,,,,,,,,,final consonant deletion,§3.1,,
