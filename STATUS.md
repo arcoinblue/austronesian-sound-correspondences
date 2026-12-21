@@ -9,20 +9,20 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1474 | 365 dialect, 44 earlier-stage, 24 group, 735 language, 9 linkage, 297 proto-language |
-| phonemes | 5611 |  |
-| correspondences | 25754 | plus 13290 implied and 3485 stated retentions generated from lects.inherit |
-| notation_map | 634 |  |
+| lects | 1475 | 365 dialect, 44 earlier-stage, 24 group, 735 language, 9 linkage, 298 proto-language |
+| phonemes | 5615 |  |
+| correspondences | 25913 | plus 13292 implied and 3485 stated retentions generated from lects.inherit |
+| notation_map | 635 |  |
 | allophones | 1419 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 496, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 44, empty 70, reverse-generated 1143, sourced 217.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 805 groups.
+Lects by `inherit`: (blank) 497, assumed-unchanged 654, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
+Inventories: edited 45, empty 70, reverse-generated 1143, sourced 217.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 497 warning(s), 3470 note(s).
+`build.py --check`: 0 error(s), 496 warning(s), 3394 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 98 |
 | a reflex is not in the lect's sourced inventory | 79 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 31 |
+| a reverted decision is not marked as carried out … | 30 |
 | no page number for the citation | 26 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
@@ -60,7 +60,6 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `rivierre1993-tones` | Rivierre (1993) derives the high tone of Cèmuhî, Paicî, Drubea, Numèè and Kwênyii from aspirated consonants (from PNC geminates). Is it entered? | Enter the geminate rows with the tone in the note. |
 | `ozannerivierre1995-north` | Ozanne-Rivierre (1995) reconstructs Proto-North (Bril's PNNC) with *k > *c, *q > *k, *t > alveolar *t and *s > *t, aspirates from PNC geminates, and the subgro… | Add Proto-North and the Figure 1 subgroups, restating the northern rows. |
 | `rehg1984-dialects` | Rehg (1984: 281-282) describes the Kiti dialect (Glottolog kiti1240) and Ngatikese (Ngatik; Glottolog ngat1248, 'Ngatik Men's Creole', a separate language ther… | Kiti and Ngatikese as dialects (tree_parent pohn1238) with their own rows; the Main dialect (Glottolog pona1249) as the representative dialect of Pohnpeian. |
-| `ross1988-composition` | Ross (1988) states the North New Guinea languages' consonant reflexes through intermediate reconstructions (PSCH, PHG, PNHG, PMK, PSHG, PHBU, Proto Buang, PNg,… | Intermediate nodes for every reconstruction Ross prints; or rows as printed with no IPA mapping.; add intermediate nodes as well |
 | `mayer2025-pck-vowels` | Mayer (2025: 72-74, Table 2.16) proposes Proto-Chuukic vowels *i *ʉ *u *e *o *æ *a *ɔ, with *e > ə, ɞ (e) in Central Chuukic, and gives cognates for them (Tabl… | Enter the proposal as a second vowel system of Proto-Chuukic (system Mayer), with the vowel rows of Woleaian and the other Chuukic lects of Table 2.17 against … |
 | `blust1991-gcp` | How are Blust's (1991) Greater Central Philippines members entered? | Add them as lects with their *R row (they would be treated as assumed-unchanged, having fewer than 13 phonemes known); add the six microgroups as nodes.; add a… |
 | `grimes1987-tree` | Are the families of Grimes & Grimes (1987) entered as groups under Proto-South Sulawesi? | Enter Makassar, Bugis, Northern South Sulawesi, Toraja-Sa'dan and Masenrempulu as `group` nodes (tree_parent) after Grimes & Grimes and Glottolog, with Mills's… |
