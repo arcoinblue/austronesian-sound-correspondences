@@ -9,29 +9,29 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1500 | 365 dialect, 44 earlier-stage, 36 group, 745 language, 9 linkage, 301 proto-language |
+| lects | 1505 | 368 dialect, 44 earlier-stage, 33 group, 747 language, 9 linkage, 304 proto-language |
 | phonemes | 5621 |  |
-| correspondences | 26061 | plus 13583 implied and 3476 stated retentions generated from lects.inherit |
-| notation_map | 646 |  |
+| correspondences | 25994 | plus 13750 implied and 3452 stated retentions generated from lects.inherit |
+| notation_map | 649 |  |
 | allophones | 1424 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 509, assumed-unchanged 666, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 252.
-Inventories: edited 46, empty 82, reverse-generated 1155, sourced 217.
+Lects by `inherit`: (blank) 507, assumed-unchanged 675, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 250.
+Inventories: edited 46, empty 80, reverse-generated 1162, sourced 217.
 Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 483 warning(s), 3402 note(s).
+`build.py --check`: 0 error(s), 477 warning(s), 3399 note(s).
 
 | Warnings | Count |
 |---|---|
-| no glottocode | 180 |
+| no glottocode | 181 |
 | a work cited in notes has no sources row | 98 |
-| a reflex is not in the lect's sourced inventory | 78 |
+| a reflex is not in the lect's sourced inventory | 74 |
 | a source is never cited | 72 |
 | no page number for the citation | 26 |
-| a reverted decision is not marked as carried out … | 18 |
+| a reverted decision is not marked as carried out … | 15 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
@@ -55,10 +55,7 @@ A reverted decision is an instruction. When it has been carried out, write the d
 | `ozannerivierre1995-north` | Ozanne-Rivierre (1995) reconstructs Proto-North (Bril's PNNC) with *k > *c, *q > *k, *t > alveolar *t and *s > *t, aspirates from PNC geminates, and the subgro… | Add Proto-North and the Figure 1 subgroups, restating the northern rows. |
 | `rehg1984-dialects` | Rehg (1984: 281-282) describes the Kiti dialect (Glottolog kiti1240) and Ngatikese (Ngatik; Glottolog ngat1248, 'Ngatik Men's Creole', a separate language ther… | Kiti and Ngatikese as dialects (tree_parent pohn1238) with their own rows; the Main dialect (Glottolog pona1249) as the representative dialect of Pohnpeian. |
 | `adelaar1992-pm` | How are Adelaar's (1992) Proto-Malayic innovations entered? | Wait for Adelaar (1992) itself; enter the 1994a PML column as a separate set of rows. |
-| `adelaar2012-pseb` | How are Adelaar's (2012) Proto-South East Barito and Proto-Malagasy placed, and his PAN etyma entered? | Move Ma'anyan (and Samihim, Dusun Witu) under PSEB, restating Smith's rows; or list Ma'anyan as a proposed daughter of PSEB through alt_parents; enter Proto-Ea… |
-| `adelaar2012-dialects` | Which Malagasy varieties are entered, and with which Glottocodes? | A separate Old South Betsimisaraka (Flacourt) lect; Betsileo, Antaisaka and Tanala as dialects of Plateau Malagasy and Tesaka; Glottolog's Malagasic subgroups … |
 | `reid1994-negritos` | Where do Reid's (1994) Alta and Arta go, and against what are their reflexes stated? | Put the Alta languages under a Meso-Cordilleran node (Glottolog meso1254), as Reid's (1994: 452) genetic argument suggests.; wait for Himes' Meso-Cordilleran |
-| `song2025-ch7` | Song (2025) chapter 7 (Tables 7.1-7.8) gives the evidence for Toda-Truku, Toda and Truku as changes of Proto-Toda-Truku, Proto-Toda and Proto-Truku. How are th… | Make Toda-Truku, Toda and Truku proto-languages (Song writes PTo-TR and PTR forms) and state these changes once on each. |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Enter the Manggarai (*ay > a/i, *aw > o, *uy > i) and Lamaholot (*ay > a/e, *aw > a/o, *uy > i) rows of Smith (2025) Table 7 on Proto-Manggarai and Proto-Lamah… |
 | `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Enter the lexical irregularities as sporadic rows: Lin's PAN *d > PAS *t in *duSa, *qaRidaŋ, *kudəm and *d > *k in *dapa, *dəRuŋ (pp. 147-150), and his harmony… |
 | `audit-s1-not-entered` | Gap audit of 26 November 2026, §1: Walworth (2014) and Li (1985) have no rows. Are their tables entered? | Mark Marck's rows that Walworth questions as disputed, with her page. Enter Li's (1985) Table 2 for the dialects that are lects, from enlarged page images. |
