@@ -9,29 +9,29 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 336 |  |
-| lects | 1478 | 365 dialect, 44 earlier-stage, 26 group, 735 language, 9 linkage, 299 proto-language |
-| phonemes | 5620 |  |
-| correspondences | 25913 | plus 13322 implied and 3485 stated retentions generated from lects.inherit |
-| notation_map | 636 |  |
-| allophones | 1419 |  |
+| lects | 1505 | 368 dialect, 44 earlier-stage, 33 group, 747 language, 9 linkage, 304 proto-language |
+| phonemes | 5621 |  |
+| correspondences | 26002 | plus 13750 implied and 3452 stated retentions generated from lects.inherit |
+| notation_map | 649 |  |
+| allophones | 1424 |  |
 | decisions | 283 | 192 confirmed, 91 reverted |
 
-Lects by `inherit`: (blank) 499, assumed-unchanged 655, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 251.
-Inventories: edited 46, empty 72, reverse-generated 1143, sourced 217.
+Lects by `inherit`: (blank) 507, assumed-unchanged 675, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 250.
+Inventories: edited 46, empty 80, reverse-generated 1162, sourced 217.
 Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 495 warning(s), 3388 note(s).
+`build.py --check`: 0 error(s), 476 warning(s), 3399 note(s).
 
 | Warnings | Count |
 |---|---|
-| no glottocode | 180 |
+| no glottocode | 181 |
 | a work cited in notes has no sources row | 98 |
-| a reflex is not in the lect's sourced inventory | 79 |
+| a reflex is not in the lect's sourced inventory | 74 |
 | a source is never cited | 72 |
-| a reverted decision is not marked as carried out … | 29 |
 | no page number for the citation | 26 |
+| a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
@@ -49,35 +49,20 @@ A reverted decision is an instruction. When it has been carried out, write the d
 
 | id | Question | To do (the alternative, and the comments) |
 |---|---|---|
-| `landdayak-tables` | Land Dayak Tables 50-51 (pp. 141-142). | enter Table 51 with '/' read as 'or'; add a Bidayuh (super)lect (bida1240); follow Table 51 and add notes from Table 52; keep the rest |
-| `malayic-glottal` | Malayic cells such as 'aʔ; a', 'u; (uʔ)', 'r; ʔ' (Tables 59-60): Smith ties final glottal stops to particular lexemes (Figures 60-61, p. 196). | aʔ as the regular reflex of *-a, as Table 60 lists it first |
-| `malayic-phonetic` | Table 60 prints some vowels phonetically: Seberuang ow, ey; Iban ʊu̯, ɪi̯, ʊə̯, ɪə̯; Mualang oə̯, ɛə̯. The text calls these allophonic (pp. 185-186: /kutu/ [ku… | the printed phonetic forms |
-| `malayic-r` | Malayic *R: Tables 59 prints ɣ (Keninjal, Seberuang, Mualang) and ɹˠ (Seberuang, final), but Figure 56 (p. 185) gives these as phonetic values of /r/. | ɣ as printed |
-| `kayanic-held` | Kayanic and Kayan-Murik-Merap: intermediate stages above the microgroups Kayan, Murik-Merap and Segai-Modang. | enter Proto-Kayanic and Proto-Kayan-Murik-Merap as nodes |
-| `barlowross2025-tree` | Barlow & Ross (2025) propose Proto-Tomoip-New Ireland, with Tomoip and Proto-New Ireland as coordinate branches; Ross (1988) derived Tomoip from New Ireland. A… | Add Proto-Tomoip-New Ireland (and Proto-New Ireland) under POc with the split rows of Tables 4-5, and Tomoip under it. |
 | `bril2020-pnnc` | Bril (2020) gives the reflexes with an intermediate Proto-North New Caledonian (PNNC, after Ozanne-Rivierre 1995), where PNC *k > *c, *q > *k, *ṯ > *t (Ext. no… | Add PNNC under PNC with the four changes of Tableau 7 and move the northern lects under it; add Paimboa Zuanga (gon) as a lect with the pa-bo rows. |
 | `bril2020-vowels` | Bril's vowel and diphthong correspondences (Tableaux 1-3: *u > i, e; *ai > e, ɛ, ɨ, i; *au, *ua, *ia > ɔ in Zuanga-Yuanga): enter them? | Give PNC its POc vowels (inherit) and enter Tableaux 1-2 as rows. |
 | `rivierre1993-tones` | Rivierre (1993) derives the high tone of Cèmuhî, Paicî, Drubea, Numèè and Kwênyii from aspirated consonants (from PNC geminates). Is it entered? | Enter the geminate rows with the tone in the note. |
 | `ozannerivierre1995-north` | Ozanne-Rivierre (1995) reconstructs Proto-North (Bril's PNNC) with *k > *c, *q > *k, *t > alveolar *t and *s > *t, aspirates from PNC geminates, and the subgro… | Add Proto-North and the Figure 1 subgroups, restating the northern rows. |
 | `rehg1984-dialects` | Rehg (1984: 281-282) describes the Kiti dialect (Glottolog kiti1240) and Ngatikese (Ngatik; Glottolog ngat1248, 'Ngatik Men's Creole', a separate language ther… | Kiti and Ngatikese as dialects (tree_parent pohn1238) with their own rows; the Main dialect (Glottolog pona1249) as the representative dialect of Pohnpeian. |
-| `mayer2025-pck-vowels` | Mayer (2025: 72-74, Table 2.16) proposes Proto-Chuukic vowels *i *ʉ *u *e *o *æ *a *ɔ, with *e > ə, ɞ (e) in Central Chuukic, and gives cognates for them (Tabl… | Enter the proposal as a second vowel system of Proto-Chuukic (system Mayer), with the vowel rows of Woleaian and the other Chuukic lects of Table 2.17 against … |
-| `blust1991-gcp` | How are Blust's (1991) Greater Central Philippines members entered? | Add them as lects with their *R row (they would be treated as assumed-unchanged, having fewer than 13 phonemes known); add the six microgroups as nodes.; add a… |
-| `grimes1987-tree` | Are the families of Grimes & Grimes (1987) entered as groups under Proto-South Sulawesi? | Enter Makassar, Bugis, Northern South Sulawesi, Toraja-Sa'dan and Masenrempulu as `group` nodes (tree_parent) after Grimes & Grimes and Glottolog, with Mills's… |
-| `adelaar1994a-tamanic` | How are Adelaar's (1994a) Tamanic data and classification entered? | Put Pre-Tamanic under PSS and restate its rows; or add a Tamanic-Bugis group under PSS with Bugis and Pre-Tamanic.; restate the final consonant mergers to indi… |
 | `adelaar1992-pm` | How are Adelaar's (1992) Proto-Malayic innovations entered? | Wait for Adelaar (1992) itself; enter the 1994a PML column as a separate set of rows. |
-| `adelaar2012-pseb` | How are Adelaar's (2012) Proto-South East Barito and Proto-Malagasy placed, and his PAN etyma entered? | Move Ma'anyan (and Samihim, Dusun Witu) under PSEB, restating Smith's rows; or list Ma'anyan as a proposed daughter of PSEB through alt_parents; enter Proto-Ea… |
-| `adelaar2012-dialects` | Which Malagasy varieties are entered, and with which Glottocodes? | A separate Old South Betsimisaraka (Flacourt) lect; Betsileo, Antaisaka and Tanala as dialects of Plateau Malagasy and Tesaka; Glottolog's Malagasic subgroups … |
 | `reid1994-negritos` | Where do Reid's (1994) Alta and Arta go, and against what are their reflexes stated? | Put the Alta languages under a Meso-Cordilleran node (Glottolog meso1254), as Reid's (1994: 452) genetic argument suggests.; wait for Himes' Meso-Cordilleran |
-| `song2025-ch7` | Song (2025) chapter 7 (Tables 7.1-7.8) gives the evidence for Toda-Truku, Toda and Truku as changes of Proto-Toda-Truku, Proto-Toda and Proto-Truku. How are th… | Make Toda-Truku, Toda and Truku proto-languages (Song writes PTo-TR and PTR forms) and state these changes once on each. |
 | `smith2023-2025-tables` | Smith (2023) Tables 6-7 and Smith (2025) Table 7, and the other tables of the gap audit of 26 November 2026 read with them (Robinson & Lobel 2013 Tables 4, 10;… | Enter the Manggarai (*ay > a/i, *aw > o, *uy > i) and Lamaholot (*ay > a/e, *aw > a/o, *uy > i) rows of Smith (2025) Table 7 on Proto-Manggarai and Proto-Lamah… |
 | `formosan-leftovers` | The Formosan leftovers of the gap audit of 26 November 2026 (Lin 2022 Tables 4.3-4.38, 7.1-7.5; Shibata 2020 Table 5.6; Tseng 2023 Tables 3.2.x, 4.2.x, 6.4; Ye… | Enter the lexical irregularities as sporadic rows: Lin's PAN *d > PAS *t in *duSa, *qaRidaŋ, *kudəm and *d > *k in *dapa, *dəRuŋ (pp. 147-150), and his harmony… |
 | `audit-s1-not-entered` | Gap audit of 26 November 2026, §1: Walworth (2014) and Li (1985) have no rows. Are their tables entered? | Mark Marck's rows that Walworth questions as disputed, with her page. Enter Li's (1985) Table 2 for the dialects that are lects, from enlarged page images. |
-| `thurgood1999-table58` | Thurgood (1999), second pass (the rime tables 56, 58, 62, 71, 82-88, Haroi register, Tsat tones): what is entered? | 1. Table 56 (*-i-, p. 120) has no Proto-Chamic column: its rows are, by their order and reflexes, *-ih, *-im, *-iʔ, *-it, *-il, *-in, *-iŋ, *-ip. If that readi… |
 | `thurgood1999-rimes` | Thurgood (1999), second pass, second part: what is entered from the rime tables 62, 71 and 82-88, and how are the short and long vowels of Rade, Jarai and Cham… | 1. Write the breve (ă, IPA extra-short) or write the unmarked vowel of Rade, Jarai and Cham as long (a:) where the language has the contrast; either would also… |
 | `thurgood1999-haroi` | Thurgood (1999), chapter 8, Haroi vowels and restructured register (pp. 197-209): what is entered? | 1. Enter the Haroi vowel inventory of Tables 128-129 (p. 198: eleven simple vowels i ɨ u, ɪ ʊ, e ə o, ɛ ɔ, a; seventeen diphthongs and triphthongs ia iau ɨi ɨa… |
 | `fijian-nodes-representative` | Fijian, Lauan, Lomaiviti, Namosi-Naitasiri-Serua (languages) and Kadavu (dialect) are nodes without rows and without a representative (batch geraghty1983-commu… | Fijian > Bau (the standard language; its communalect is in Table 15). Kadavu > Tavuki. Lauan, Lomaiviti and Namosi-Naitasiri-Serua > the communalect entered fi… |
 | `thurgood1999-tones` | Thurgood (1999), chapter 8: the tones of Tsat (Tables 145-154) and Phan Rang Cham, and the registers of Western Cham. Are they entered? | Enter the rows with the tone in the note, as the alternative of rivierre1993-tones (which the user reverted, so that alternative stands there; its rows are not… |
-| `audit-unused-columns` | Three columns have never been used: lects.competes_with, allophones.system and decisions.instructions (which is not a column of this tab; the answers are writt… | Drop instructions from the schema and the documentation; keep competes_with and allophones.system for the cases they were made for. |
 
 <!-- END GENERATED -->
 
