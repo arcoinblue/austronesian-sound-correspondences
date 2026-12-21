@@ -175,8 +175,9 @@ def _lects(rep, t, sources):
         for a in r["alt_parent_list"]:
             if a["parent_id"] not in lects:
                 rep.error(w, f"alt_parents names {a['parent_id']!r}, which is not a lect")
-            elif lects[a["parent_id"]]["type"] not in RECONSTRUCTED:
-                rep.error(w, f"alt_parents {a['parent_id']!r} is a {lects[a['parent_id']]['type']}, must be reconstructed")
+            elif lects[a["parent_id"]]["type"] not in RECONSTRUCTED | GROUP_TYPES:
+                rep.error(w, f"alt_parents {a['parent_id']!r} is a {lects[a['parent_id']]['type']}, must be "
+                             "reconstructed, a group or a linkage")
             elif a["parent_id"] == p:
                 rep.warn(w, f"alt_parents repeats parent_id {p!r}")
             if not a["source_id"]:
@@ -270,14 +271,16 @@ def _lects(rep, t, sources):
     for L, r in lects.items():
         if r["tree_parent_id"]:
             tree_kids[r["tree_parent_id"]].append(L)
+    # A group that only another classification proposes has its members in their alt_parents.
+    alt_members = {a["parent_id"] for r in lects.values() for a in r["alt_parent_list"]}
     for r in lects.values():
         r["tree_children"] = sorted(tree_kids.get(r["id"], []))
         if r.get("_code_differs"):
             tp = lects.get(r["tree_parent_id"])
             if not (tp and tp["glottocode"] == r["glottocode"] and r["tree_parent_id"] != r["parent_id"]):
                 rep.warn(r["_where"], f"lect id should be its Glottocode ({r['glottocode']})")
-        if r["type"] in GROUP_TYPES and not r["tree_children"]:
-            rep.warn(r["_where"], "group with no members (no lect has it as tree_parent)")
+        if r["type"] in GROUP_TYPES and not r["tree_children"] and r["id"] not in alt_members:
+            rep.warn(r["_where"], "group with no members (no lect has it as tree_parent or names it in alt_parents)")
         rp = r["representative"]
         if rp and lects[rp]["tree_parent_id"] != r["id"]:
             rep.error(r["_where"], f"representative {rp!r} is not listed under this language "
