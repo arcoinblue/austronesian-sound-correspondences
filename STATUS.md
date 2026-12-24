@@ -11,30 +11,29 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | sources | 355 |  |
 | lects | 1807 | 445 dialect, 44 earlier-stage, 54 group, 905 language, 14 linkage, 345 proto-language |
 | phonemes | 7114 |  |
-| correspondences | 30777 | plus 15569 implied and 3841 stated retentions generated from lects.inherit |
+| correspondences | 30824 | plus 15572 implied and 3841 stated retentions generated from lects.inherit |
 | notation_map | 696 |  |
 | allophones | 1518 |  |
 | decisions | 314 | 192 confirmed, 31 open, 91 reverted |
 
 Lects by `inherit`: (blank) 696, assumed-unchanged 749, assumed-unchanged (automatic, fewer than 13 phonemes known) 87, stated-unchanged 275.
 Inventories: edited 46, empty 122, reverse-generated 1356, sourced 283.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 858 groups.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 860 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 509 warning(s), 4077 note(s).
+`build.py --check`: 0 error(s), 509 warning(s), 4083 note(s).
 
 | Warnings | Count |
 |---|---|
 | no glottocode | 191 |
 | a work cited in notes has no sources row | 110 |
-| a reflex is not in the lect's sourced inventory | 82 |
+| a reflex is not in the lect's sourced inventory | 83 |
 | a source is never cited | 73 |
 | no page number for the citation | 26 |
 | a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
 | lect id is not its Glottocode | 1 |
-| group with no members … | 1 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
 | representative is set, but the language has rows of its own | 1 |
