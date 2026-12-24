@@ -9,27 +9,27 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | Table | Rows | |
 |---|---|---|
 | sources | 346 |  |
-| lects | 1575 | 377 dialect, 44 earlier-stage, 35 group, 790 language, 9 linkage, 320 proto-language |
+| lects | 1574 | 377 dialect, 44 earlier-stage, 34 group, 790 language, 9 linkage, 320 proto-language |
 | phonemes | 6424 |  |
-| correspondences | 27834 | plus 13948 implied and 3452 stated retentions generated from lects.inherit |
+| correspondences | 27870 | plus 13927 implied and 3452 stated retentions generated from lects.inherit |
 | notation_map | 670 |  |
 | allophones | 1461 |  |
 | decisions | 297 | 192 confirmed, 14 open, 91 reverted |
 
-Lects by `inherit`: (blank) 562, assumed-unchanged 695, assumed-unchanged (automatic, fewer than 13 phonemes known) 68, stated-unchanged 250.
-Inventories: edited 46, empty 88, reverse-generated 1189, sourced 252.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 828 groups.
+Lects by `inherit`: (blank) 561, assumed-unchanged 695, assumed-unchanged (automatic, fewer than 13 phonemes known) 68, stated-unchanged 250.
+Inventories: edited 46, empty 87, reverse-generated 1189, sourced 252.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 829 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 494 warning(s), 3505 note(s).
+`build.py --check`: 0 error(s), 495 warning(s), 3504 note(s).
 
 | Warnings | Count |
 |---|---|
 | no glottocode | 181 |
 | a work cited in notes has no sources row | 109 |
 | a reflex is not in the lect's sourced inventory | 80 |
-| a source is never cited | 72 |
+| a source is never cited | 73 |
 | no page number for the citation | 26 |
 | a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
