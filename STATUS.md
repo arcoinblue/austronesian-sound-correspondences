@@ -11,10 +11,10 @@ The state of the Austronesian Sound Correspondences database. The generated part
 | sources | 355 |  |
 | lects | 1807 | 445 dialect, 44 earlier-stage, 54 group, 905 language, 14 linkage, 345 proto-language |
 | phonemes | 7114 |  |
-| correspondences | 30824 | plus 15572 implied and 3841 stated retentions generated from lects.inherit |
+| correspondences | 30830 | plus 15572 implied and 3841 stated retentions generated from lects.inherit |
 | notation_map | 696 |  |
 | allophones | 1518 |  |
-| decisions | 314 | 192 confirmed, 31 open, 91 reverted |
+| decisions | 325 | 192 confirmed, 42 open, 91 reverted |
 
 Lects by `inherit`: (blank) 696, assumed-unchanged 749, assumed-unchanged (automatic, fewer than 13 phonemes known) 87, stated-unchanged 275.
 Inventories: edited 46, empty 122, reverse-generated 1356, sourced 283.
@@ -22,7 +22,7 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 ## Checks
 
-`build.py --check`: 0 error(s), 509 warning(s), 4083 note(s).
+`build.py --check`: 0 error(s), 483 warning(s), 4094 note(s).
 
 | Warnings | Count |
 |---|---|
@@ -30,7 +30,6 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 | a work cited in notes has no sources row | 110 |
 | a reflex is not in the lect's sourced inventory | 83 |
 | a source is never cited | 73 |
-| no page number for the citation | 26 |
 | a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
 | lect id is not its Glottocode | 1 |
@@ -75,6 +74,17 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 | `mead1998-finals` | Table 14 (p. 79) gives Proto-Bungku-Tolaki five contrasts in final position, three of them mergers with cover symbols (-Q, -N, -D). | In the note only; Mead calls the analysis provisional. The final consonants are entered as lost in the languages. |  |  |
 | `zorc1977-tree` | Zorc's tree of the Bisayan dialects (p. 32) has five branches. Which nodes are entered? | Proto-Bisayan under Central Philippines, with South, Central and West Bisayan and their named subgroups as groups; his Cebuan branch is the language Cebuano wi… |  |  |
 | `zorc1977-ceb-variants` | Table 55 separates dialectal variants by a vertical line (ə\|u for seven dialect names, l\|Ø for Cebuano). How are they entered? | Two rows with unknown conditions, and the distribution in the notes. |  |  |
+| `audit-tontemboan-dialects` | Sneddon (1978: 43-46) separates the Matana'i and Makela'i dialects of Tontemboan: *b after a vowel is Mtn w, Mkl ʔb; *d between vowels Mtn r, Mkl d; final *d M… | Not yet: one lect, the dialects named in the notes only. The standing rule (identifiable sub-dialects get their own lects) says yes; Sneddon warns that his sou… |  |  |
+| `audit-cluster-inventory-retentions` | Anderbeck (2007) gives one phoneme chart for the whole Lampungic cluster (Tables 2 and 4, pp. 14, 16). It is cited for 298 identity rows (*p > p ...) in the 23… | Left as they are; only the locator of the 68 vowel rows was corrected (Table 4, p. 16). |  |  |
+| `audit-pshwng-ts` | Proto-SHWNG has *t > *s / _*i (Kamholz 2024: 181, change 4), a merger with *s. Kamholz (2014: 48-49) says the palatalised *t was still distinct from *s (*ts): … | Both left as they are: the Proto-SHWNG row as Kamholz (2024) prints it, the language rows as Kamholz (2014) states them. |  |  |
+| `audit-reprint-pages` | 307 rows cite the pages of a reprint or of an author's copy, while the source record has the original's page range: Li 1977, 1979, 1981, 1988, 2003, 2004 (Sele… | Left as they are; the source notes explain the pagination. |  |  |
+| `audit-zorc-u-o` | Zorc's Table 55 gives *ə > u/o for eleven dialects (Bulalakawnon to Capiznon). A slant line separates phonologically conditioned variants (p. 204). They are en… | Left as they are. |  |  |
+| `audit-zorc-schwa-value` | Zorc (1977, §8.5) says that *ə is kept as a high back unrounded vowel in Kinaray-a, Pandan, Gimaras, Kuyonon, Semirara and parts of Cebuano, Boholano, Northern… | Left as ə. |  |  |
+| `audit-lateral-flap-symbol` | The retroflex lateral flap of Sangir and Tonsawang is written 𝼈 (U+1DF08, Unicode 14), which most fonts lack (five correspondences, one allophone). | Left as it is. |  |  |
+| `audit-marck-thy` | Four rows from Marck (2000: 23-24) have the orthographic reflexes thy (Pukapuka) and hy (North Auckland Māori, Moriori); the source gives no phonetic value. At… | Left as printed. |  |  |
+| `audit-source-conflicts` | For 48 lect and phoneme pairs two sources give different regular reflexes (Pulo-Annan *f: f in Jackson 1984, ð in Jackson 1986 and Bender et al. 2003a; both as… | Nothing changed. |  |  |
+| `audit-pl-publisher` | Books and chapters of Pacific Linguistics have the publisher 'Pacific Linguistics' in 36 source records and 'The Australian National University' in 13 (Zorc 19… | Left as they are. |  |  |
+| `audit-as-printed` | `as_printed` is blank in 38% of the correspondences, and in nearly all 4,700 rows of the two batches of 24 December 2026, which were not compared row by row wi… | Not filled in. |  |  |
 
 ## Reverted decisions not yet carried out
 
