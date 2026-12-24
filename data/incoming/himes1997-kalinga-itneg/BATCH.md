@@ -1,0 +1,7 @@
+# himes1997-kalinga-itneg
+
+**Source.** Himes, Ronald S. 1997. Reconstructions in Kalinga-Itneg. *Oceanic Linguistics* 36(1): 102-134. Read directly; §2 from the page images.
+
+**Entered.** Proto-Central Cordilleran and Proto-Kalinga-Itneg with their inventory, Itneg, Proto-Kalinga and ten Kalinga communities.
+
+**Not entered.** The spirant allophones of the voiced stops, whose values Himes does not give (p. 110); pronouns and lexical innovations (§§3-4).
