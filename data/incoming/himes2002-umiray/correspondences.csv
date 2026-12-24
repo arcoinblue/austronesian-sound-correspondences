@@ -1,0 +1,10 @@
+id,child_lect_id,parent_phoneme,child_phoneme,environment,status,blank_type,evidence_count,source_id,page,notes,system,via_source_id,via_page,via_note,conditioning,evidence_total,derivation,variety,stratum,lexical_scope,examples,source_form,as_printed,locator,decision,parent_lect_id
+c72cb1be2c2,umir1236,a,e,"[b,d,ɡ]_",regular,,,himes2002,278-280,"*batu > beto 'stone', *ɡayat > ɡeyet 'slice'. In some communities of Rizal a palatalised stop + a.",,,,,,,composed,,,,,,,§§3.2-3.3,,
+c8fd7f19ae3,umir1236,a,e,"[w,j]_",regular,,,himes2002,278-280,*kawayan > kaweyen 'bamboo'.,,,,,,,composed,,,,,,,§§3.2-3.3,,
+c053756ec1b,umir1236,i,i,elsewhere,regular,,,himes2002,278-280,,,,,,,,composed,,,,,,,§§3.2-3.3,,
+cedaac059c3,umir1236,u,u,elsewhere,regular,,,himes2002,278-280,,,,,,,,composed,,,,,,,§§3.2-3.3,,
+cf94cf71823,umir1236,d,d,#_,regular,,,himes2002,278-280,,,,,,,,composed,,,,,,,§§3.2-3.3,,
+cbef3cf0269,umir1236,d,d,_#,regular,,,himes2002,278-280,,,,,,,,composed,,,,,,,§§3.2-3.3,,
+c37e03d7a81,umir1236,d,l,V_V,regular,,,himes2002,278-280,"Also from PPh *j, merged with *d; d is kept between i and a.",,,,,,,composed,,,,,,,§§3.2-3.3,,
+cc9d6cc3774,umir1236,∅,w,u_a,regular,,,himes2002,278-280,A glide separates a high and a low vowel: *luhaq > luwe 'tear'.,,,,,,,,,,,,,,§3.2.4,,
+cc21785bf31,umir1236,∅,j,i_a,regular,,,himes2002,278-280,*bihaR > biyeɡ 'sated'.,,,,,,,,,,,,,,§3.2.4,,

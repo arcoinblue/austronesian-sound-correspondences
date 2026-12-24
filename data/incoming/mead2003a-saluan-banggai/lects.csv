@@ -1,0 +1,9 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+psaluanbanggai,Proto-Saluan-Banggai,,proto-language,salu1251,,pecel,,"Eastern Sulawesi, Banggai and Togian Islands",,"Of Mead's twelve changes from PMP, those that Proto-Celebic and Proto-Eastern Celebic already carry (*h > ∅, *d > *r, *-ay, *-aw, *j > *y, *ə > *o, *-iq > *-eq, antepenultimate *a > *o) are not repeated. Mead's *Z is the Proto-Celebic *j. Final *-ɡ > *-k (p. 83) is not a row, since Proto-Eastern Celebic has no *ɡ in the data.",,,Saluan-Banggai,,,,,assumed-unchanged,,,mead2003a,83,,,
+pwsaluanbanggai,Proto-Western Saluan-Banggai,,proto-language,west2571,,psaluanbanggai,,,,,,,Western Saluan-Banggai,,,,,assumed-unchanged,,,mead2003a,83,,,
+pesaluanbanggai,Proto-Eastern Saluan-Banggai,,proto-language,east2491,,psaluanbanggai,,,,,,,Eastern Saluan-Banggai,,,,,assumed-unchanged,,,mead2003a,83,,,
+psaluanic,Proto-Saluanic,,proto-language,salu1252,,pwsaluanbanggai,,,,Saluan and Bobongko.,,,Saluanic,,,,,assumed-unchanged,,,mead2003a,83,,,
+andi1257,Andio,,language,andi1257,bzb,pwsaluanbanggai,,,,,,,,,,,,assumed-unchanged,,,mead2003a,83,,,
+bobo1255,Bobongko,,language,bobo1255,bgb,psaluanic,,,,,,,,,,,,assumed-unchanged,,,mead2003a,83,,,
+bala1315,Balantak,,language,bala1315,blz,pesaluanbanggai,,,,,,,,,,,,assumed-unchanged,,,mead2003a,83,,,
+bang1368,Banggai,,language,bang1368,bgz,pesaluanbanggai,,,,,,,,,,,,assumed-unchanged,,,mead2003a,83,,,

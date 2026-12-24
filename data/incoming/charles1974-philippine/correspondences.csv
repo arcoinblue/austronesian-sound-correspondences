@@ -1,0 +1,5 @@
+id,child_lect_id,parent_phoneme,child_phoneme,environment,status,blank_type,evidence_count,source_id,page,notes,system,via_source_id,via_page,via_note,conditioning,evidence_total,derivation,variety,stratum,lexical_scope,examples,source_form,as_printed,locator,decision,parent_lect_id
+ca08ca9c179,taga1270,d,l,V_V,regular,,,charles1974,473,"Stated for *(d,j), which Proto-Greater Central Philippine has merged.",,,,,,,composed,,,,,,,§3.2.2,,
+c09328da94a,taga1270,d,r,l_,regular,,,charles1974,473,"The cluster *l(d,j); the *l is lost.",,,,,,,composed,,,,,,,§3.2.2,,
+c3fcce2401e,mong1342,d,j,V_V,regular,,,charles1974,"459, 473","Stated for *(d,j).",,,,,,,composed,,,,,,,,,
+c970ec7351b,mong1342,a,o,first syllable of reduplicated monosyllables,regular,,,charles1974,"459, 473",,,,,,,,composed,,,,,,,,,
