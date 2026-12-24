@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from .schema import *  # noqa: F401,F403
+from .schema import implied_ipa
 from .derive import lect_files, index_json, sources_json, sources_full_json, edge
 from .geo import reference_coordinates
 
@@ -26,6 +27,7 @@ def site_files(D):
     out["sources_full.json"] = sources_full_json(D)
     out["segments.json"] = segments_json(D, lites)
     out["map.json"] = map_json(D, lites)
+    out["changes.json"] = changes_json(D, lites)
     return out
 
 
@@ -77,6 +79,88 @@ def segments_json(D, lites):
                 rec["nv"] = 1
             out.append(rec)
     return {"seg": seg, "lects": out}
+
+
+# The rows the Changes page lists: what a source states, against the stage it states it. A row
+# restated against another stage (composed) and a retention the build assumes (implied-retention)
+# are left out; a retention the source states (a row of its own, or its "unchanged unless listed":
+# stated-retention) is in. (The user's choices of 24 Dec 2026.)
+CHANGE_DERIVATIONS = {"as-stated", "stated-retention"}
+CHANGE_STATUS = {"sporadic": "s", "loan-stratum": "b", "disputed": "d"}
+ENV_ELSEWHERE = {"elsewhere", "unconditioned"}
+
+
+def changes_json(D, lites):
+    """Every stated step between a lect and its predecessor, for the Changes page (#/changes/),
+    which groups the rows by change (*p > f) and searches them by segment, features and
+    environment. One row per correspondence, as a list of indexes:
+
+        [from, to, child lect, predecessor lect, environment, source, page, flags(, system)]
+
+    "seg" has each distinct [symbol, class, place, manner, voicing, rounding] once (a phoneme
+    as its own lect's inventory reads it: the same letter with another value is another entry),
+    "lects", "env" and "src" the ids and strings the rows point into. An environment of "" is
+    an unconditioned change: the lect's only reflex of that phoneme in its source, entered as
+    "elsewhere" (as soleRows() of the site reads it). Flags: "r" a retention (see retained()
+    below), "u" a retention generated from the source's statement that what it does not list is
+    unchanged (always with "r"), "s" sporadic, "b" borrowed (loan-stratum), "d" disputed, "l" lexically
+    conditioned, "k" conditions unknown, "f" one member of a fused cluster, "o" stated against
+    a stage that is not the lect's predecessor. The system is there only for a phoneme of a
+    reconstruction system other than the predecessor's default one (pan:c@Blust)."""
+    feats = {}
+    for lite in lites.values():
+        for p in lite["phonemes"] + lite["stray_phonemes"] + [q for s in lite["systems"] for q in s["phonemes"]]:
+            feats.setdefault(p["id"], p)
+    tables = {k: ([], {}) for k in ("seg", "lects", "env", "src")}
+
+    def idx(table, key):
+        items, where = tables[table]
+        if key not in where:
+            where[key] = len(items)
+            items.append(list(key) if isinstance(key, tuple) else key)
+        return where[key]
+
+    def seg(pid, symbol):
+        p = feats.get(pid)
+        return idx("seg", (symbol,) + (tuple(p.get(k, "") for k in ("class", "place", "manner", "voicing", "rounding"))
+                                       if p else ("",) * 5))
+
+    def retained(r):
+        """The reflex is the predecessor's sound: the source says so (stated-retention), the symbol
+        is the same, or it is the reconstruction's letter in IPA (*y > j) with the same place and
+        manner. A letter of the reconstruction orthography (PROTO_ORTHO: *e a schwa, *j a velar)
+        that the reflex's lect reads as another sound is a change, though the symbol is the same."""
+        if r.get("derivation") == "stated-retention":
+            return True
+        old, new = feats.get(r["parent_phoneme_id"]), feats.get(r["child_phoneme_id"])
+        value = lambda p: (p["place"], p["manner"])
+        known = bool(old and new and all(x and x != UNKNOWN for x in value(old) + value(new)))
+        if r["parent_phoneme"] == r["child_phoneme"]:
+            letter = PROTO_ORTHO.get(r["parent_phoneme"])
+            return not (known and letter and (old["class"],) + value(old) == letter[:3] and value(old) != value(new))
+        return known and implied_ipa(r["parent_phoneme"], old) == r["child_phoneme"] and value(old) == value(new)
+
+    reflexes = Counter((r["child_lect_id"], r["parent_phoneme_id"], r["source_id"]) for r in D["corrs"])
+    rows = []
+    for r in D["corrs"]:
+        if (r.get("derivation") or "as-stated") not in CHANGE_DERIVATIONS or not r["child_phoneme"]:
+            continue
+        parent_lect, _, rest = r["parent_phoneme_id"].partition(":")
+        system = rest.rpartition("@")[2] if "@" in rest else ""
+        env = r["environment"]
+        if env in ENV_ELSEWHERE and not r.get("fusion") \
+                and reflexes[(r["child_lect_id"], r["parent_phoneme_id"], r["source_id"])] == 1:
+            env = ""
+        flags = ("r" if retained(r) else "") + ("u" if r.get("derivation") == "stated-retention" else "") \
+            + CHANGE_STATUS.get(r["status"], "") + {"lexical": "l", "unknown": "k"}.get(r.get("conditioning"), "") \
+            + ("f" if r.get("fusion") else "") + ("o" if r.get("other_predecessor") else "")
+        row = [seg(r["parent_phoneme_id"], r["parent_phoneme"]), seg(r["child_phoneme_id"], r["child_phoneme"]),
+               idx("lects", r["child_lect_id"]), idx("lects", parent_lect), idx("env", env),
+               idx("src", r["source_id"]), r["page"], flags]
+        if system:
+            row.append(system)
+        rows.append(row)
+    return {**{k: v[0] for k, v in tables.items()}, "rows": rows}
 
 
 # ---------------------------------------------------------------- packing (site/js/data.js unpacks)

@@ -297,6 +297,33 @@ details.morelects[open]::before { content: ", "; }
 .maplegend { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; font-size: 12.5px; margin: 6px 0 0; }
 .mapleg { font: inherit; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border: 1px solid transparent;
   border-radius: 0; background: none; color: var(--fg); white-space: nowrap; }
+/* Changes page: the two search boxes with ">" between them, and an entry's rows under it. */
+.chq label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.chq input[type=search] { min-width: 0; width: 12.5em; font-family: var(--ipa); }
+.chq #cenv { width: 14em; }
+.charrow { font-family: var(--ipa); font-size: 18px; color: var(--muted); }
+#ccount { font-size: 13px; margin-left: auto; }
+table.changes > tbody > tr > td.big { width: 6.5em; }
+table.changes > tbody > tr > td:nth-child(2) { width: 24%; font-size: 14.5px; }
+table.changes .chenv { font-family: var(--ipa); font-size: .88em; color: var(--muted); }
+table.changes .chopen { margin-left: 6px; padding: 0 8px; font-size: 12px; }
+table.changes tr.chdetail > td { padding: 0 0 14px 28px; border-bottom-color: var(--fg); }
+table.chrows { font-size: 14.5px; }
+table.chrows th { border-bottom-color: var(--line); }
+table.chrows td:last-child { width: 24%; }
+table.chrows .chfrom { font-size: .92em; }
+table.chrows .chfrom a { color: var(--muted); }
+@media (max-width: 640px) {
+  .chq label { flex: 1 1 100%; }
+  .chq input[type=search], .chq #cenv { flex: 1; width: auto; }
+  .charrow { display: none; }
+  table.changes > tbody > tr > td:nth-child(2), table.changes > tbody > tr > th:nth-child(2) { display: none; }
+  table.changes > tbody > tr > td.big { width: auto; font-size: 17px; }
+  table.changes tr.chdetail > td { padding-left: 8px; }
+  table.chrows .chfrom { display: none; }
+  table.chrows td, table.chrows th { padding: 5px 6px; }
+}
+
 button.mapleg { cursor: pointer; }
 button.mapleg:hover, button.mapleg.on { border-color: var(--line); background: var(--soft); }
 .mapleg.none { opacity: .45; }
