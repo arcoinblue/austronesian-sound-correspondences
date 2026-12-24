@@ -8,31 +8,32 @@ The state of the Austronesian Sound Correspondences database. The generated part
 
 | Table | Rows | |
 |---|---|---|
-| sources | 336 |  |
-| lects | 1505 | 368 dialect, 44 earlier-stage, 33 group, 747 language, 9 linkage, 304 proto-language |
-| phonemes | 5621 |  |
-| correspondences | 26002 | plus 13750 implied and 3452 stated retentions generated from lects.inherit |
-| notation_map | 649 |  |
-| allophones | 1424 |  |
-| decisions | 283 | 192 confirmed, 91 reverted |
+| sources | 346 |  |
+| lects | 1575 | 377 dialect, 44 earlier-stage, 35 group, 790 language, 9 linkage, 320 proto-language |
+| phonemes | 6424 |  |
+| correspondences | 27834 | plus 13948 implied and 3452 stated retentions generated from lects.inherit |
+| notation_map | 670 |  |
+| allophones | 1461 |  |
+| decisions | 297 | 192 confirmed, 14 open, 91 reverted |
 
-Lects by `inherit`: (blank) 507, assumed-unchanged 675, assumed-unchanged (automatic, fewer than 13 phonemes known) 73, stated-unchanged 250.
-Inventories: edited 46, empty 80, reverse-generated 1162, sourced 217.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 826 groups.
+Lects by `inherit`: (blank) 562, assumed-unchanged 695, assumed-unchanged (automatic, fewer than 13 phonemes known) 68, stated-unchanged 250.
+Inventories: edited 46, empty 88, reverse-generated 1189, sourced 252.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 828 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 476 warning(s), 3399 note(s).
+`build.py --check`: 0 error(s), 494 warning(s), 3505 note(s).
 
 | Warnings | Count |
 |---|---|
 | no glottocode | 181 |
-| a work cited in notes has no sources row | 98 |
-| a reflex is not in the lect's sourced inventory | 74 |
+| a work cited in notes has no sources row | 109 |
+| a reflex is not in the lect's sourced inventory | 80 |
 | a source is never cited | 72 |
 | no page number for the citation | 26 |
 | a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
+| lect id is not its Glottocode | 1 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
 | representative is set, but the language has rows of its own | 1 |
@@ -41,7 +42,22 @@ Unconditioned splits (several regular reflexes in one environment, one source, n
 
 From the `decisions` tab. Confirm or revert one by changing its `status` in the sheet.
 
-None.
+| id | Question | Reading taken | Rows | Comments |
+|---|---|---|---|---|
+| `adelaar1992-symbols` | Adelaar's Proto-Malayic *r, *j and *h are *R, *z and *q (*h word-finally) of the Proto-Malayic in the sheet, which follows Smith (2017a). How are his isolects … | Against the symbols in use, with Adelaar's spellings as a notation system. Smith's daughters stay as they are; Adelaar's *q > *h outside final position is ther… |  |  |
+| `adelaar1992-schwa` | Now that Adelaar (1992) has been read: did Proto-Malayic keep *ə in final closed syllables? | Yes in Adelaar: Jakartanese keeps ə there and the loss is a separate change of the other isolects (pp. 32-42). Entered as *ə > a / _C# on Standard Malay, Seraw… |  |  |
+| `blust2003b-selau` | Blust gives an inventory of Selau (p t c k b (d) g m n ŋ s l r w, a e i o u and a non-phonemic ə, p. 146), and Ross (1988) supplies the consonant rows. Which i… | None is entered: the inventory stays generated, because Ross's symbols for the dialect differ. Blust's vowel developments are rows against POc. |  |  |
+| `clark2009-tree` | Clark's sample languages are entered under Proto-North-Central Vanuatu. The comment on `ncv-tree` asks for Lynch's arrangement (Northern Vanuatu, Central Vanua… | No. The PNCV inventory is entered as asked; the languages are listed under the existing groups (Santo, Central Vanuatu), which still stand under PNCV, and thei… |  |  |
+| `clark2009-symbols` | Clark writes PNCV *q for the prenasalised velar stop and *g for the velar nasal, which clash with POc *q and with ɡ elsewhere in the database. | Entered as *ɡ and *ŋ; Clark's letters are the notation system 'Clark'. |  |  |
+| `elkins1974-manobo` | Where does Proto-Manobo go, and what happens to the group `manobo` made on 21 December 2026 from Blust (1991)? | Proto-Manobo is under Proto-Greater Central Philippine, listed under the group `manobo`. tools/batch_scripts/ten_sources_2026_12_24/apply_edits.py then replace… |  |  |
+| `himes2006-kalamian` | Where does Proto-Kalamian go? | Under PMP, with Himes's Proto-Philippines changes restated against PMP. |  |  |
+| `mcginn2003-rejang` | McGinn proposes that Rejang subgroups with Bukar-Sadong (Land Dayak). Is a node entered? | No: he calls it far from proven (p. 47) and gives two objections (p. 48). Proto-Rejang is directly under PMP, with Land Dayak not even as an alternative parent. |  |  |
+| `mead2003a-saluan` | Saluan (salu1253) is under Proto-Celebic with five rows from Zobel (2020). Where does it go now? | Under Proto-Saluanic, through apply_edits.py: Zobel's five rows then name Proto-Celebic as their predecessor, and Mead's changes are added. |  |  |
+| `mead2003a-nodes` | Mead's tree in 'Evidence for a Celebic supergroup' (fig. 3, p. 135) and his fig. 2 give a chain of nodes. Which are entered? | Proto-Saluan-Banggai with its western and eastern branches and Proto-Saluanic, under the Proto-Eastern Celebic of Grimes & Edwards; Proto-Muna-Buton also goes … |  |  |
+| `sneddon1978-pmp` | Sneddon gives no list of changes from Proto-Philippines to Proto-Minahasan. What is entered above it? | *R > *h, which he states, and *R > ∅ word-initially from his examples; everything else is an implied retention where Proto-Minahasan has the same phoneme, and … |  |  |
+| `sneddon1984-schwa` | How is PPh *e (schwa) in final syllables entered for Proto-Sangiric? | *u before final *p and *m; *a, *e or *i elsewhere in final syllables, with the conditions unknown; *ə in other syllables. |  |  |
+| `vandenberg2003-ambiguous` | PMP *k and *z give PMB *s, and PMP *s gives PMB *s or *h; Table 4 lists the languages against PMP only. How are the daughters stated? | Against Proto-Muna-Buton: the language's reflex of PMP *k other than s is entered as that of PMB *k, ∅ from PMP *s (Kaimbulawa, Cia-Cia, Lasalimu) as that of P… |  |  |
+| `vandenberg1991-muna` | Van den Berg (1991) states Muna from PMP; van den Berg (2003) reconstructs Proto-Muna-Buton between them. How are the 1991 rows entered? | Restated against Proto-Nuclear Muna-Buton (`composed`), with the conditions of 1991. The coalescence of vowels around lost *j and *R (tables pp. 14-15) is not … |  |  |
 
 ## Reverted decisions not yet carried out
 
