@@ -7,6 +7,7 @@
 //   #/lects/<lect>/          page 3 (inventory)
 //   #/lects/<lect>/<ph>/     page 2 (phoneme)
 //   #/segments/[?q=…]        every lect's phonemes, searchable
+//   #/changes/[?from=…&to=…&env=…]   the stated sound changes, grouped and searchable
 //   #/sources/ and #/sources/<id>/
 //   #/about/                 what the site is and how to cite it
 
@@ -36,12 +37,13 @@ async function route() {
   const parts = path.split("/").filter(Boolean);
   try {
     // An address the site does not have (#/foo/, #/lects/pan/_S/extra/) says so.
-    if ((parts.length && !["lects", "segments", "sources", "about"].includes(parts[0]))
+    if ((parts.length && !["lects", "segments", "changes", "sources", "about"].includes(parts[0]))
         || parts.length > (parts[0] === "lects" ? 3 : parts[0] === "sources" ? 2 : 1))
       throw new Error(`No page at ${path}`);
     if (parts[0] === "about") pageAbout();
     else if (parts[0] === "sources") await pageSources(parts[1] && decodeURIComponent(parts[1]));
     else if (parts[0] === "segments") await pageSegments(new URLSearchParams(query || ""));
+    else if (parts[0] === "changes") await pageChanges(new URLSearchParams(query || ""));
     else if (parts[0] !== "lects" || parts.length === 1) await pageIndex(new URLSearchParams(query || ""));
     else if (parts.length === 2) await pageLect(decodeURIComponent(parts[1]), new URLSearchParams(query || ""));
     else await pagePhoneme(decodeURIComponent(parts[1]), parts[2]);

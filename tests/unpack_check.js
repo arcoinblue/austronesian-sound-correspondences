@@ -8,7 +8,7 @@ const rd=f=>JSON.parse(fs.readFileSync(f,"utf8"));
 const all=rd(NEW+"/rows.json");
 const eq=(a,b)=>{ if(a===b)return true; if(typeof a!==typeof b||a===null||b===null)return false; if(Array.isArray(a)){ if(!Array.isArray(b)||a.length!==b.length)return false; return a.every((x,i)=>eq(x,b[i])); } if(typeof a!=="object")return false; const ka=Object.keys(a),kb=Object.keys(b); if(ka.length!==kb.length)return false; return ka.every(k=>k in b&&eq(a[k],b[k])); };
 let n=0,bad=0,perlect=0,global=0,rowfiles=0;
-const shared=new Set(["index.json","sources.json","sources_full.json","segments.json","map.json"]);
+const shared=new Set(["index.json","sources.json","sources_full.json","segments.json","map.json","changes.json"]);
 function walk(dir,rel=""){ for(const e of fs.readdirSync(dir,{withFileTypes:true})){ const r=rel?rel+"/"+e.name:e.name; if(e.isDirectory())walk(dir+"/"+e.name,r); else check(r);} }
 function check(rel){
   n++; const o=rd(OLD+"/"+rel), p=rd(NEW+"/"+rel);
