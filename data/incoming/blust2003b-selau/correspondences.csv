@@ -1,0 +1,11 @@
+id,child_lect_id,parent_phoneme,child_phoneme,environment,status,blank_type,evidence_count,source_id,page,notes,system,via_source_id,via_page,via_note,conditioning,evidence_total,derivation,variety,stratum,lexical_scope,examples,source_form,as_printed,locator,decision,parent_lect_id
+c896aed980b,sela1258,t,t͡s,_i,regular,,,blust2003b,146-149,"An alveolar affricate, written c; now in contrast with t. Blust: before high front vowels. Stated against POc.",,,,,,,,,,,,,,,,poc
+c403e8d96a2,sela1258,p,∅,V_V,regular,,,blust2003b,146-149,*tupa > tua 'derris root'. Stated against POc.,,,,,,,,,,,,,,,,poc
+c13fe0af5a7,sela1258,k,∅,V_V,regular,,,blust2003b,146-149,*ikan > iana 'fish'. Stated against POc.,,,,,,,,,,,,,,,,poc
+c3ae86a14b7,sela1258,i,∅,_#,regular,,,blust2003b,146-149,Stated against POc.,,,,,,,,,,,,,,,,poc
+cdd6f9012d7,sela1258,u,∅,_#,regular,,,blust2003b,146-149,*kutu > wut 'louse'. Stated against POc.,,,,,,,,,,,,,,,,poc
+cab8f439cea,sela1258,i,ə,C_C,regular,,,blust2003b,146-149,In complementary distribution with zero; not phonemic in Blust's analysis. *lima > ləma 'five'. Stated against POc.,,,,,,,,,,,,,,,,poc
+cb29676366c,sela1258,u,ə,C_C,regular,,,blust2003b,146-149,*qatun > atən 'bonito'. Stated against POc.,,,,,,,,,,,,,,,,poc
+c293b386eb4,sela1258,a,a,elsewhere,regular,,,blust2003b,146-149,Stated against POc.,,,,,,,,,,,,,,,,poc
+c9af09b3a2b,sela1258,e,e,elsewhere,regular,,,blust2003b,146-149,Stated against POc.,,,,,,,,,,,,,,,,poc
+cede439e2c9,sela1258,o,o,elsewhere,regular,,,blust2003b,146-149,Stated against POc.,,,,,,,,,,,,,,,,poc

@@ -1,0 +1,11 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+pmunabuton,Proto-Muna-Buton,PMB,proto-language,muna1246,,pecel,,"Muna, Buton and the Tukang Besi Islands, Southeast Sulawesi","Van den Berg's symbols. *w was probably [β], *R [ʁ] or [ɣ], *q a voiceless uvular plosive (p. 95).","Van den Berg states the changes from PMP (Table 4, p. 94); those that Proto-Celebic or Proto-Eastern Celebic already carry (*ə > *o, *-ay, *-aw, *h, *d > *r) are not repeated. PMP *z is the *j of Proto-Celebic. Mead (2003: 135) has a Southeastern Celebic node above it (decision mead2003a-nodes).",,,Muna-Buton,,,,,assumed-unchanged,,,,,,,
+pnucmunabuton,Proto-Nuclear Muna-Buton,PNMB,proto-language,nucl1573,,pmunabuton,,,,,,,Nuclear Muna-Buton,,,,,assumed-unchanged,,,vandenberg2003,94,,,
+munic,Munic,,group,muni1256,,pnucmunabuton,,,,"Van den Berg (2003: 88-90): Muna, Busoa, Kaimbulawa, Pancana, Liabuku, Kioko. No proto-language is reconstructed.",,,,,,,,,,,,,,,
+butonic,Butonic,,group,buto1237,,pnucmunabuton,,,,"Van den Berg (2003: 88-90): Cia-Cia, Kumbewaha, Lasalimu. No proto-language is reconstructed.",,,,,,,,,,,,,,,
+tuka1248,Tukang Besi North,Tukang Besi,language,tuka1248,khc,pmunabuton,,,,"Entered under the northern language, which Donohue (1999), van den Berg's source, describes; van den Berg writes only 'Tukang Besi'.",,,,,,,,,,,,,,,
+muna1247,Muna,Wuna,language,muna1247,mnb,pnucmunabuton,,,,,,,,,,,,,,,,,,munic,
+buso1238,Busoa,,language,buso1238,bup,pnucmunabuton,,,,,,,,,,,,,,,,,,munic,
+kaim1241,Kaimbulawa,,language,kaim1241,zka,pnucmunabuton,,,,,,,,,,,,,,,,,,munic,
+ciac1237,Cia-Cia,,language,ciac1237,cia,pnucmunabuton,,,,,,,,,,,,,,,,,,butonic,
+lasa1237,Lasalimu,,language,lasa1237,llm,pnucmunabuton,,,,,,,,,,,,,,,,,,butonic,

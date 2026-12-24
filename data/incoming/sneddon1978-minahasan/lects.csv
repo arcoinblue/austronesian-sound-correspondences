@@ -1,0 +1,9 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+pminahasan,Proto-Minahasan,PMin,proto-language,mina1272,,pmp,,"Minahasa, northern Sulawesi",Sneddon's symbols; g is written ɡ.,"Sneddon does not list the changes from Proto-Philippines; *R > *h is the one he states (pp. 67-69), restated here against PMP.",,,Minahasan,,,,,assumed-unchanged,,,,,,,
+pnminahasan,Proto-North-Minahasan,PNM,proto-language,nort2886,,pminahasan,,,,,,,North Minahasan,,,,,assumed-unchanged,,,,,,,
+pneminahasan,Proto-North-East-Minahasan,PNE,proto-language,nort2887,,pnminahasan,,,,,,,Northeast Minahasan,,,,,assumed-unchanged,,,,,,,
+tomb1243,Tombulu,,language,tomb1243,tom,pneminahasan,,,,Kinilow dialect; Tomohon has ʔ for h (p. 20).,,,,,,,,,,,,,,,
+tons1240,Tonsea,,language,tons1240,txs,pneminahasan,,,,,,,,,,,,,,,,,,,
+tond1251,Tondano,,language,tond1251,tdn,pneminahasan,,,,The Kakas dialect has h between vowels.,,,,,,,,,,,,,,,
+tont1239,Tontemboan,,language,tont1239,tnt,pnminahasan,,,,"Two dialects, Matanai (Mtn) and Makelai (Mkl), from Schwarz and Adriani; Sneddon warns that the sources do not always separate them (p. 44).",,,,,,,,,,,,,,,
+tons1239,Tonsawang,,language,tons1239,tnw,pminahasan,,,,,,,,,,,,,,,,,,,

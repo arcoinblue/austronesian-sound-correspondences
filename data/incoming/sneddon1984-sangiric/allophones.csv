@@ -1,0 +1,10 @@
+lect_id,phoneme,system,allophone,environment,source_id,page,notes,via_source_id,via_page,via_note
+mang1409,m,,mː,ə_,sneddon1984,20,,,,
+mang1409,n,,nː,ə_,sneddon1984,20,,,,
+mang1409,ŋ,,ŋː,ə_,sneddon1984,20,,,,
+mang1409,l,,lː,ə_,sneddon1984,20,,,,
+rata1244,β,,ɸ,_#,sneddon1984,46,,,,
+rata1244,h,,x,_#,sneddon1984,46,,,,
+psangiric,b,,β,"V_V, except after ə",sneddon1984,45,'It is most likely that continuant allophones also occurred in PSan.',,,
+psangiric,d,,r,"V_V, except after ə",sneddon1984,45,'It is most likely that continuant allophones also occurred in PSan.',,,
+psangiric,ɡ,,ɣ,"V_V, except after ə",sneddon1984,45,'It is most likely that continuant allophones also occurred in PSan.',,,

@@ -1,0 +1,14 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+pmanobo,Proto-Manobo,PMb,proto-language,,,pgcph,,"Mindanao, Cagayancillo, Camiguin",Elkins writes the schwa as e and the velar nasal as ng (ə and ŋ here).,"Reconstructed from twelve languages (pp. 601-616). Elkins states no changes from Proto-Philippines; none is entered. His subgrouping (figs. 2-3, pp. 636-637): Northern (Binukid, Cagayano, Kinamigin), Southern (Cotabato, Tasaday, Sarangani, Tagabawa), Western (Western Bukidnon, Ilianen, Obo), Eastern (Dibabawon), Central (Tigwa); the languages are listed directly under Proto-Manobo.",Elkins,Elkins,Manobo,,,,,assumed-unchanged,,,,,,manobo,
+mati1250,Matigsalug Manobo,,language,mati1250,mbt,pmanobo,,,,Language of Elkins's Tigwa (Glottolog 5.4 lists Tigwa as its dialect).,,,,,,,,,,,,,,,tigw1237
+tigw1237,Tigwa,,dialect,tigw1237,,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,mati1250,,,,,,
+binu1244,Binukid,,language,binu1244,bkd,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+sara1327,Sarangani Manobo,,language,sara1327,mbs,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+ilia1236,Ilianen Manobo,,language,ilia1236,mbi,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+diba1242,Dibabawon Manobo,,language,diba1242,mbd,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+cota1241,Cotabato Manobo,,language,cota1241,mta,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",p is a bilabial fricative [ɸ] (n. 3).,,,,,,,,,,,,,,,
+tasa1241,Tasaday,,dialect,tasa1241,,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",p is a bilabial fricative [ɸ] (n. 3).,,,,,,,,,cota1241,,,,,,
+kaga1256,Kagayanen,Cagayano,language,kaga1256,cgc,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",ɫ is l with the tongue tip between the teeth.,,,,,,,,,,,,,,,
+cina1236,Kinamigin,Cinamiguin Manobo,language,cina1236,mkx,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+taga1272,Tagabawa,,language,taga1272,bgs,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,
+obom1235,Obo Manobo,,language,obom1235,obo,pmanobo,,,"Elkins writes e for ə, y for j and ng for ŋ.",,,,,,,,,,,,,,,,

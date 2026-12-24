@@ -1,0 +1,10 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+psangiric,Proto-Sangiric,PSan,proto-language,sang1335,,pmp,,"Sangihe, Talaud, northern Sulawesi, southern Mindanao","Sneddon's symbols; g is written ɡ. t is dental, d alveolar.",Sneddon starts from Proto-Philippines; the changes are restated against PMP (decision ph-no-pph). Glottolog 5.4 joins Sangiric and Minahasan (sang1348); no such node is entered.,,,Sangiric,,,,,assumed-unchanged,,,,,,,
+pnsangiric,Proto-North-Sangiric,,proto-language,nort3174,,psangiric,,,,Established by the metathesis of final *s with a preceding *t (pp. 32-33) and by lexicostatistics (§2.4).,,,North Sangiric,,,,,assumed-unchanged,,,sneddon1984,54,,,
+pssangiric,Proto-South-Sangiric,,proto-language,sout3155,,psangiric,,,,"'The limited number of exclusively shared features' (p. 4); no segmental change is entered for it, since the changes to *ə in Bantik and Ratahan were independent (p. 31).",,,South Sangiric,,,,,assumed-unchanged,,,sneddon1984,54,,,
+sang1336,Sangir,Sangihe;Sangirese,language,sang1336,sxn,pnsangiric,,,,,,,,,,,,,,,,,,,mang1409
+mang1409,Manganitu Sangir,,dialect,mang1409,,pnsangiric,,,,The dialect Sneddon describes (p. 19).,,,,,,,,,sang1336,,,,,,
+sang1337,Sangil,,language,sang1337,snl,pnsangiric,,,,Sarangani dialect; the Mindanao dialect has r where Sarangani has the retroflex flap (p. 45).,,,,,,,,,,,,,,,
+tala1285,Talaud,,language,tala1285,tld,pnsangiric,,,,Salibabu dialect (p. 21).,,,,,,,,,,,,,,,
+bant1286,Bantik,,language,bant1286,bnq,pssangiric,,,,,,,,,,,,,,,,,,,
+rata1244,Ratahan,Toratan,language,rata1244,rth,pssangiric,,,,,,,,,,,,,,,,,,,

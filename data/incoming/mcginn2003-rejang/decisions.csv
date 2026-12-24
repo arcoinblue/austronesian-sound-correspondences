@@ -1,0 +1,2 @@
+id,batch,question,chosen_reading,alternatives,status,source_id,page,notes,comments,applied
+mcginn2003-rejang,mcginn2003-rejang,McGinn proposes that Rejang subgroups with Bukar-Sadong (Land Dayak). Is a node entered?,"No: he calls it far from proven (p. 47) and gives two objections (p. 48). Proto-Rejang is directly under PMP, with Land Dayak not even as an alternative parent.",Give Proto-Rejang `alt_parents` pld:mcginn2003.,open,mcginn2003,42-49,,,

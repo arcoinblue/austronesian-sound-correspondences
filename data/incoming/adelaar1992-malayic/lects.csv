@@ -1,0 +1,7 @@
+id,name,alt_names,type,glottocode,iso639_3,parent_id,subgroup_path,region,orthography_note,notes,default_system,systems,clade,competes_with,latitude,longitude,overlap_groups,inherit,language_id,alt_parents,inherit_source_id,inherit_page,inherit_note,tree_parent,representative
+stan1306,Standard Malay,,language,stan1306,zsm,pmalayic,,,,,,,,,,,,,,,,,,,
+mina1268,Minangkabau,,language,mina1268,min,pmalayic,,,,"Mainly the dialect of Van der Toorn (1891), Thaib and Moussay.",,,,,,,,,,,,,,,
+banj1239,Banjar,,language,banj1239,bjn,pmalayic,,,,,,,,,,,,,,,,,,,banjar-hulu
+banjar-hulu,Banjar Hulu,,dialect,banj1239,,pmalayic,,,,Glottolog 5.4 has no separate code for the dialect.,,,,,,,,,banj1239,,,,,,
+sera1272,Seraway,Serawai,language,sera1272,srj,pmalayic,,,,A Middle Malay isolect; Helfrich (1904). A dialect of Musi in Glottolog 5.4.,,,,,,,,,,,,,,,
+iban-sarawak,Iban (Sarawak),,dialect,iban1264,,pmalayic,,,,"The Iban of Sarawak (Scott 1956, Richards 1981). Smith's (2017a) Iban of the Upper Kapuas is a separate lect with the same Glottocode.",,,,,,,,,,,,,,,
