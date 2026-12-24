@@ -7,3 +7,15 @@
 **After the merge.** `apply_edits.py` moves Cebuano, which is in the sheet, under Proto-Bisayan and adds its rows.
 
 **Not entered.** Bantayan (no reflexes, p. 204) and Alcantaranon (not in Table 55); accent (§8.10); the problem sets of §8.9.
+
+
+## Applied
+
+2026-12-24 05:36 UTC, by the push-batch workflow.
+- sources: sheet rows 348-356
+- lects: sheet rows 1576-1808
+- phonemes: sheet rows 6426-7115
+- correspondences: sheet rows 27872-30778
+- notation_map: sheet rows 672-697
+- allophones: sheet rows 1463-1519
+- decisions: sheet rows 299-315

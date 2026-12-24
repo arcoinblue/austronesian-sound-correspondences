@@ -8,32 +8,33 @@ The state of the Austronesian Sound Correspondences database. The generated part
 
 | Table | Rows | |
 |---|---|---|
-| sources | 346 |  |
-| lects | 1574 | 377 dialect, 44 earlier-stage, 34 group, 790 language, 9 linkage, 320 proto-language |
-| phonemes | 6424 |  |
-| correspondences | 27870 | plus 13927 implied and 3452 stated retentions generated from lects.inherit |
-| notation_map | 670 |  |
-| allophones | 1461 |  |
-| decisions | 297 | 192 confirmed, 14 open, 91 reverted |
+| sources | 355 |  |
+| lects | 1807 | 445 dialect, 44 earlier-stage, 54 group, 905 language, 14 linkage, 345 proto-language |
+| phonemes | 7114 |  |
+| correspondences | 30777 | plus 15569 implied and 3841 stated retentions generated from lects.inherit |
+| notation_map | 696 |  |
+| allophones | 1518 |  |
+| decisions | 314 | 192 confirmed, 31 open, 91 reverted |
 
-Lects by `inherit`: (blank) 561, assumed-unchanged 695, assumed-unchanged (automatic, fewer than 13 phonemes known) 68, stated-unchanged 250.
-Inventories: edited 46, empty 87, reverse-generated 1189, sourced 252.
-Unconditioned splits (several regular reflexes in one environment, one source, no condition): 829 groups.
+Lects by `inherit`: (blank) 696, assumed-unchanged 749, assumed-unchanged (automatic, fewer than 13 phonemes known) 87, stated-unchanged 275.
+Inventories: edited 46, empty 122, reverse-generated 1356, sourced 283.
+Unconditioned splits (several regular reflexes in one environment, one source, no condition): 858 groups.
 
 ## Checks
 
-`build.py --check`: 0 error(s), 495 warning(s), 3504 note(s).
+`build.py --check`: 0 error(s), 509 warning(s), 4077 note(s).
 
 | Warnings | Count |
 |---|---|
-| no glottocode | 181 |
-| a work cited in notes has no sources row | 109 |
-| a reflex is not in the lect's sourced inventory | 80 |
+| no glottocode | 191 |
+| a work cited in notes has no sources row | 110 |
+| a reflex is not in the lect's sourced inventory | 82 |
 | a source is never cited | 73 |
 | no page number for the citation | 26 |
 | a reverted decision is not marked as carried out … | 14 |
 | repeats the fusion row at … | 8 |
 | lect id is not its Glottocode | 1 |
+| group with no members … | 1 |
 | the notes of … describe allophones | 1 |
 | an attested lect has symbols that are not IPA | 1 |
 | representative is set, but the language has rows of its own | 1 |
@@ -58,6 +59,23 @@ From the `decisions` tab. Confirm or revert one by changing its `status` in the 
 | `sneddon1984-schwa` | How is PPh *e (schwa) in final syllables entered for Proto-Sangiric? | *u before final *p and *m; *a, *e or *i elsewhere in final syllables, with the conditions unknown; *ə in other syllables. |  |  |
 | `vandenberg2003-ambiguous` | PMP *k and *z give PMB *s, and PMP *s gives PMB *s or *h; Table 4 lists the languages against PMP only. How are the daughters stated? | Against Proto-Muna-Buton: the language's reflex of PMP *k other than s is entered as that of PMB *k, ∅ from PMP *s (Kaimbulawa, Cia-Cia, Lasalimu) as that of P… |  |  |
 | `vandenberg1991-muna` | Van den Berg (1991) states Muna from PMP; van den Berg (2003) reconstructs Proto-Muna-Buton between them. How are the 1991 rows entered? | Restated against Proto-Nuclear Muna-Buton (`composed`), with the conditions of 1991. The coalescence of vowels around lost *j and *R (tables pp. 14-15) is not … |  |  |
+| `anderbeck2007-parent` | Proto-Lampungic: which predecessor? | Proto-Malayo-Polynesian, against which Anderbeck states the changes; he finds no closer relative (pp. 106-115). |  |  |
+| `anderbeck2007-varieties` | The 23 survey varieties: which get a lect? | All of them, as dialects of Komering, Lampung Api and Lampung Nyo. Those without a Glottocode of their own share the code of their language. |  |  |
+| `himes1997-kalinga` | Which of the Kalinga groups of Himes's figure 3 are entered? | None below Proto-Kalinga, because he says that no sound change supports them. The communities for which he states changes are lects directly under Proto-Kaling… |  |  |
+| `himes1998-pscc` | Himes gives the inventory of Proto-South-Central Cordilleran but no changes from Proto-Cordilleran (Proto-Northern Luzon here). What stands between them? | *R > *l, *j > *ɡ and *ə > *ɨ, read from the forms of Himes (1997, 1998); the other phonemes of his Table 2 are implied retentions. *r of Reid's Proto-Northern … | 3 |  |
+| `himes1998-ibaloy` | Himes describes twelve Ibaloy locales, which differ in the reflexes of *d, *ɡ, *w and in allophones. Are they entered as lects? | No: one lect, with the reflex of the first-named or most widespread variant in the row and the local distribution in its note. |  |  |
+| `himmelmann2001-inventories` | Himmelmann gives no phoneme tables. How are the inventories entered? | Compiled for this database from §3.4 (graphemes, labial fricatives, glottal stops) and from the letters of the word lists. Sounds he calls rare or found in loa… |  |  |
+| `himmelmann2001-tree` | Where do Tomini and Tolitoli go? | Tomini under Proto-Greater Eastern Celebic (as in Glottolog), Tolitoli directly under Proto-Celebic; the groups north and south as Himmelmann has them, tentati… |  |  |
+| `kamholz2014-pmp` | Kamholz (2014) tabulates 25 languages against PMP; the sheet has Proto-SHWNG and its subgroups from Kamholz (2024). How are the reflexes stated? | Against the immediate node, with Proto-SHWNG's mergers already made. Where the languages show a distinction that Proto-SHWNG has lost there (*z in Umar, Yaur a… |  |  |
+| `kamholz2014-tree` | Kamholz (2014: 141) and Kamholz (2024: Table 14.1) differ. Which tree is followed? | That of 2024: no Proto-Ambel-Biga; Proto-Nuclear Cenderawasih Bay is the 2014 Proto-Cenderawasih Bay. Added now: Proto-Biakic, Proto-Southern South Halmahera a… |  |  |
+| `lichtenberk1988-nodes` | Lichtenberk divides Cristobal-Malaitan into three branches (fig. 1, p. 43); Glottolog has Longgu against Malaita-Makira, with Makira, Malaita and Sa'a. Which t… | Lichtenberk's: Central and North Malaitan, South Malaitan-Cristobal ('Are'are-Marau, Sa'a-Ugi, Cristobal) and Longgu. The three stages of Proto-Cristobal-Malai… |  |  |
+| `lichtenberk1988-s` | Lichtenberk merges POC *s and *ns in Proto-Southeast Solomonic; his *ns is *j here. Proto-Southeast Solomonic had only *R > *l. | *j > *s and *q > ∅ are added to Proto-Southeast Solomonic, both as his preferred hypothesis (pp. 53-55). |  |  |
+| `lynch2016-tree` | Where do Lynch's (2016) Malakula groups go in the tree? | Under a group Malakula under Central Vanuatu, with his three divisions and their linkages; the rows stay against POc, as Lynch states them. apply_edits.py list… |  |  |
+| `lynch2016-merge-no-symbol` | Lynch says of twelve western languages only that *d, *dr and *r stay distinct, or which of them merge (p. 411), without giving the reflexes. | Written in the notes of the lects; no rows. |  |  |
+| `mead1998-node` | Mead derives Proto-Bungku-Tolaki from PMP. Which stage is its predecessor in the sheet? | Proto-Eastern Celebic (Grimes & Edwards 2026), whose changes *ə > o, *-iq > *-eq and antepenultimate *a > o Mead states for Proto-Bungku-Tolaki. PMP is named f… |  |  |
+| `mead1998-finals` | Table 14 (p. 79) gives Proto-Bungku-Tolaki five contrasts in final position, three of them mergers with cover symbols (-Q, -N, -D). | In the note only; Mead calls the analysis provisional. The final consonants are entered as lost in the languages. |  |  |
+| `zorc1977-tree` | Zorc's tree of the Bisayan dialects (p. 32) has five branches. Which nodes are entered? | Proto-Bisayan under Central Philippines, with South, Central and West Bisayan and their named subgroups as groups; his Cebuan branch is the language Cebuano wi… |  |  |
+| `zorc1977-ceb-variants` | Table 55 separates dialectal variants by a vertical line (ə\|u for seven dialect names, l\|Ø for Cebuano). How are they entered? | Two rows with unknown conditions, and the distribution in the notes. |  |  |
 
 ## Reverted decisions not yet carried out
 
